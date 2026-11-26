@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicolas Fino - Portfolio</title>
+  <link rel="stylesheet" href="css/classic.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <script src="js/preview.js"></script>
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#accueil">NF<span>.</span></a>
+    <nav class="top__nav">
+      <a href="#projets">Projets</a>
+      <a href="#tanaverse">Tanaverse</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="switch-link" href="index.html">Changer de version</a>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <p class="eyebrow" id="hero-eyebrow"></p>
+      <h1 id="hero-name"></h1>
+      <p class="hero__lead" id="hero-lead"></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projets">Voir mes projets</a>
+        <a class="btn btn--ghost" id="hero-github" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="hero__stats" id="hero-stats"></div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="section__head"><span class="section__num">01</span><h2>Projets</h2></div>
+      <div class="cards" id="projects"></div>
+    </section>
+
+    <section class="section" id="tanaverse">
+      <div class="section__head"><span class="section__num">02</span><h2>Tanaverse</h2></div>
+      <div class="tanaverse">
+        <p class="tanaverse__texte" id="tanaverse-texte"></p>
+        <div class="tanaverse__produits" id="tanaverse-produits"></div>
+        <a class="btn btn--primary tanaverse__lien" id="tanaverse-lien"
+           target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+
+    <section class="section" id="parcours">
+      <div class="section__head"><span class="section__num">03</span><h2>Parcours</h2></div>
+      <ol class="parcours" id="parcours-liste"></ol>
+    </section>
+
+    <section class="section" id="competences">
+      <div class="section__head"><span class="section__num">04</span><h2>Compétences</h2></div>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <section class="section" id="apropos">
+      <div class="section__head"><span class="section__num">05</span><h2>À propos</h2></div>
+      <p class="about" id="about"></p>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section__head"><span class="section__num">06</span><h2>Contact</h2></div>
+      <ul class="links" id="links"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">Nicolas Fino</footer>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="js/profile.js"></script>
+  <script src="js/classic-ui.js"></script>
+  <script src="js/classic-nav.js"></script>
+  <script src="js/classic-reveal.js"></script>
+  <script src="js/classic.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicolas Fino - Bienvenue</title>
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+
+  <main class="split" id="split">
+
+    <!-- Moitie gauche : portfolio classique (apercu = la vraie page) -->
+    <a class="half half--classic" href="classic.html">
+      <iframe class="half__preview" src="classic.html?preview" title="Apercu du portfolio classique" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="half__info">
+        <span class="half__label">Parcours rapide</span>
+        <span class="half__desc">Portfolio classique : projets, compétences, contact</span>
+      </div>
+    </a>
+
+    <!-- Moitie droite : chambre 3D (apercu = la vraie scene) -->
+    <a class="half half--room" href="room.html">
+      <iframe class="half__preview" src="room.html?preview" title="Apercu de la chambre 3D" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="half__info">
+        <span class="half__label">Explorer ma chambre</span>
+        <span class="half__desc">Une pièce 3D à explorer, mes projets sont dans les objets</span>
+      </div>
+    </a>
+
+    <!-- Message d'accueil : au-dessus, disparait tout seul -->
+    <div class="welcome">
+      <h1 class="welcome__title">Bienvenue sur mon portfolio</h1>
+      <p class="welcome__name">Nicolas Fino</p>
+    </div>
+
+  </main>
+
+  <script src="js/intro.js"></script>
+</body>
+</html>
