@@ -20,6 +20,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ENTER_DELAY = 1400;
   const FADE_MS = 600;
+  const FADE_LEAD = 0.58; // la video commence a s'effacer juste avant de franchir le seuil
 
   let playing = false;
   let finished = false;
@@ -84,6 +85,20 @@
     scheduleEnter();
   }
 
+  function maybeEnterAtThreshold() {
+    if (!playing || finished) {
+      return;
+    }
+    const duration = video.duration;
+    if (!isFinite(duration)) {
+      return;
+    }
+    if (duration - video.currentTime <= FADE_LEAD) {
+      preview.classList.add('is-entering');
+      finishVideo();
+    }
+  }
+
   function playDoor() {
     if (playing || finished) {
       return;
@@ -131,7 +146,14 @@
     preview.classList.add('is-playing');
   });
 
-  video.addEventListener('ended', finishVideo);
+  video.addEventListener('timeupdate', maybeEnterAtThreshold);
+
+  video.addEventListener('ended', function () {
+    if (!finished) {
+      finishVideo();
+    }
+    preview.classList.add('is-entering');
+  });
 
   video.addEventListener('error', function () {
     if (playing) {
