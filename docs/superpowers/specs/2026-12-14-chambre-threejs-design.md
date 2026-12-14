@@ -252,7 +252,9 @@ La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'a
 
 **Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique et fait l'autre moitié. Sur mobile, la porte prend tout l'écran.
 
-**Rendu** : bois noyer avec veinage et grain, reflet de vernis, moulures en creux, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, lumière chaude sous le battant, ombre portée, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
+**Perspective** : la porte ne doit pas lire comme un aplat 2D. Le cadre est légèrement incliné (~4°), on voit l'épaisseur du mur et des jambages, le sol part en perspective, une ombre portée marque le retrait, et un parallaxe de quelques pixels suit la souris. Le rendu final Blender aura une vraie géométrie 3D ; la maquette CSS simule cette profondeur.
+
+**Rendu** : bois noyer avec veinage et grain, reflet de vernis, moulures en creux, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, jambage droit, linteau, épaisseur du battant, lumière chaude sous le battant, ombre portée, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
 
 États :
 
@@ -268,6 +270,8 @@ Technique :
 - Calques pré-rendus dans Blender : cadre, battant, plaque, levier, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
 - La poignée est un levier rotatif : `transform-origin` côté plaque, rotation vers le bas avant l'ouverture, retour en position haute après la fermeture. La séquence est pilotée en JS (`is-unlocking` → `is-open`), avec un délai de ~250 ms.
 - Le panneau de droite affiche un aperçu de la pièce (rendu Blender large) derrière le battant ; il est révélé à l'ouverture.
+- Perspective : cadre incliné via `rotateY`, jambages et linteau, ombre portée, sol en perspective, léger flou sur l'aperçu de la pièce.
+- Parallaxe : `pointermove` met à jour `--px` / `--py`, appliqués au cadre ; désactivée si `prefers-reduced-motion`.
 - Aucun WebGL sur l'accueil. Poids cible < 600 Ko pour les images de la porte.
 - Mobile : pas de survol ; la porte s'ouvre au tap, puis bouton « Entrer ».
 - `prefers-reduced-motion` : pas d'ouverture au survol ; clic → fondu simple + message.
@@ -475,6 +479,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
 - La porte d'accueil s'entrouvre au survol, donne envie d'entrer, et reste légère (pas de WebGL sur l'accueil).
 - La poignée s'abaisse visiblement avant que la porte s'ouvre, puis remonte à la fermeture.
+- La porte a une vraie profondeur (perspective, jambages, ombre, parallaxe) et ne lit pas comme un aplat 2D.
 
 ## 14. Annexe — références
 
