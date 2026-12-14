@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nicolas Fino - Bienvenue</title>
   <link rel="stylesheet" href="css/intro.css">
-  <link rel="stylesheet" href="css/door-preview.css">
+  <link rel="stylesheet" href="css/door-preview.css?v=enter">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
         </picture>
         <video class="door-preview__video" id="door-video" muted playsinline preload="none"
                poster="assets/door/door-A-ajar.jpg" aria-hidden="true">
-          <source src="assets/door/door-A-opening.mp4" type="video/mp4">
+          <source src="assets/door/door-A-opening.mp4?v=enter" type="video/mp4">
         </video>
         <button class="door-preview__trigger" id="door-trigger" type="button"
                 aria-label="Ouvrir la porte de ma chambre"></button>
@@ -53,6 +53,7 @@
             <button class="door-preview__close" id="door-close" type="button">Refermer</button>
           </div>
         </div>
+        <div class="door-preview__fade" aria-hidden="true"></div>
       </div>
       <div class="half__info">
         <span class="half__label">Explorer ma chambre</span>
@@ -68,7 +69,7 @@
 
   </main>
 
-  <script src="js/door-preview.js"></script>
+  <script src="js/door-preview.js?v=enter"></script>
   <script src="js/intro.js"></script>
 </body>
 </html>

@@ -241,7 +241,7 @@ export const artworks = [
 - Le nouveau projet vit à la racine avec `package.json`, `vite.config.js`, `src/`.
 - L'ancienne version est conservée intacte sous `room-classic.html` (copie de `room.html` actuelle).
 - `room.html` devient l'expérience Vite **plein écran**, pas la page d'accueil.
-- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche une **porte 3D rendue dans Blender** (poster + vidéo courte) qui s'entrouvre au survol et ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
+- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche une **porte 3D rendue dans Blender** (poster + vidéo courte). Au clic, la caméra traverse la porte et entre dans la pièce, puis enchaîne sur `room.html` en plein écran. La moitié « classique » garde son iframe live.
 - `classic.html` reste la version portfolio complète (projets, compétences, parcours, contact) et n'est pas modifiée en profondeur.
 - Le double-clic ne fonctionnera plus pour la nouvelle chambre (modules ES + assets) ; c'est le prix de la qualité. La version classique et `room-classic.html` restent disponibles en double-clic.
 - Déploiement : `npm run build` → `dist/`, déployable sur un hébergement statique. Configurer `base` si le site n'est pas à la racine.
@@ -259,22 +259,22 @@ La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'a
 États :
 
 - **Repos** : poster de la porte fermée (WebP) + label « Explorer ma chambre ».
-- **Survol / focus** : poster de la porte entrouverte (~10°), filet de lumière, poignée qui s'incline légèrement.
-- **Clic / Entrée** : lecture de la **vidéo** : la poignée descend d'abord (~0,3 s), puis la porte s'ouvre (~1,2 s) et révèle la pièce. Le message « Bienvenue dans ma chambre » apparaît en HTML dans l'embrasure, avec le bouton « Entrer ».
-- **Clic sur « Entrer »** : fondu vers le loader de `room.html` ; la scène 3D se charge seulement maintenant.
-- **Échap / clic à côté** : retour au poster fermé, la vidéo s'arrête.
+- **Survol / focus** : poster de la porte entrouverte (~9°), filet de lumière, poignée qui s'incline légèrement.
+- **Clic / Entrée** : lecture de la **vidéo** (~3,2 s) : la poignée descend d'abord (~0,3 s), puis la porte s'ouvre, la caméra avance dans le cadre et **traverse le seuil** pour entrer dans la pièce. Le dernier plan est à l'intérieur, face au bureau et à l'écran.
+- **Fin de vidéo** : « Bienvenue dans ma chambre » apparaît brièvement, puis un fondu de 0,6 s enchaîne automatiquement sur `room.html`. Le bouton « Entrer » permet d'y aller tout de suite ; « Refermer » ou Échap annule et remet la porte fermée.
+- **Échap / Refermer** : retour au poster fermé, la vidéo s'arrête et l'enchaînement automatique est annulé.
 
 Technique :
 
 - Modèle Blender : porte, cadre, architrave, seuil, poignée levier, charnières, pièce derrière la porte. Textures PBR (bois noyer Poly Haven, laiton), lumières area/spot, haze volumétrique.
-- Animation Blender : le levier pivote vers le bas **avant** l'ouverture, puis le battant tourne sur ses gonds. La séquence est rendue en vidéo (2-3 s, 24 fps).
-- Intégration : `<video muted playsinline preload="none" poster="...">`, poster WebP ~200 Ko, vidéo H.264/WebM < 2 Mo chargée au survol/clic. Fallback poster + lien si la vidéo ne charge pas.
-- Parallaxe légère du conteneur au `pointermove` ; désactivée si `prefers-reduced-motion`.
+- Animation Blender : le levier pivote vers le bas **avant** l'ouverture, puis le battant tourne sur ses gonds ; la caméra avance ensuite à travers l'ouverture (track-to sur une cible animée) et termine dans la pièce. Rendu 76 frames à 24 fps, 1080 × 1350.
+- Intégration : `<video muted playsinline preload="none" poster="...">`, posters WebP/JPEG (40-90 Ko), vidéo H.264 ~580 Ko chargée au clic. Fallback poster ouvert + message si la vidéo échoue.
+- Enchaînement : le JS affiche le message, attend 1,4 s, ajoute un voile de fondu (0,6 s) puis navigue vers `room.html`. `Refermer` / Échap annulent le timer.
 - Aucun WebGL sur l'accueil, aucune iframe 3D. `room.html` est une expérience plein écran séparée avec un lien « Retour au portfolio ».
-- Mobile : tap pour lancer la vidéo, puis bouton « Entrer » ; pas de survol.
-- Accessibilité : porte = `<button>` ou lien, focus visible, Échap, `prefers-reduced-motion`.
+- Mobile : tap pour lancer la vidéo et entrer ; pas de survol.
+- Accessibilité : porte = `<button>`, focus visible, Échap, `prefers-reduced-motion` (poster ouvert + message + entrée automatique sans vidéo).
 
-Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée dans la chambre, garde l'accueil léger, donne un rendu 3D crédible, et ne charge la scène complète qu'après le clic « Entrer ».
+Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée dans la chambre, garde l'accueil léger, donne un rendu 3D crédible, et la caméra passe réellement le seuil avant de charger la scène complète.
 
 ### Navigateurs, fallback et SEO
 
@@ -419,7 +419,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
 - Intégration de l'accueil : la moitié chambre de `index.html` devient la porte 3D rendue (poster fermé/entrouvert, vidéo de l'ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
-- Séquence poignée → porte → message, et retour poignée haute à la fermeture.
+- Séquence poignée → porte → caméra qui entre dans la pièce → message/fondu → `room.html`, et retour poignée haute à la fermeture.
 - **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
 
 ### Phase 5 — Finition, vrais dessins, performance
@@ -477,7 +477,8 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - La version classique en double-clic reste disponible.
 - L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
 - La porte d'accueil est un rendu 3D Blender crédible (poster + vidéo), pas une maquette CSS ni une image générée ; elle reste légère (pas de WebGL sur l'accueil).
-- La vidéo montre la poignée qui descend **avant** l'ouverture de la porte ; la séquence est fluide et lisible.
+- La vidéo montre la poignée qui descend **avant** l'ouverture de la porte, puis la caméra qui traverse le seuil et entre dans la pièce ; la séquence est fluide et lisible.
+- L'arrivée sur `room.html` se fait par un fondu, sans rupture brutale ; `Refermer` / Échap annulent l'entrée.
 - Le poster et la vidéo respectent le budget (poster < 250 Ko, vidéo < 2 Mo) et se chargent à la demande.
 - La porte a une vraie profondeur (perspective, jambages, ombre, parallaxe) et ne lit pas comme un aplat 2D.
 

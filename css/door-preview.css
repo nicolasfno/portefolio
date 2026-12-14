@@ -135,8 +135,8 @@
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 55% 48%, rgba(8, 5, 12, 0.55), transparent 58%),
-    linear-gradient(to top, rgba(8, 5, 12, 0.94) 0%, rgba(8, 5, 12, 0.22) 62%, transparent 82%);
+    radial-gradient(ellipse at 55% 50%, rgba(8, 5, 12, 0.9), rgba(8, 5, 12, 0.64) 60%, rgba(8, 5, 12, 0.34) 100%),
+    linear-gradient(to top, rgba(8, 5, 12, 0.96) 0%, rgba(8, 5, 12, 0.42) 55%, rgba(8, 5, 12, 0.2) 82%);
   transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
@@ -207,6 +207,20 @@
 .door-preview__enter:hover {
   transform: translateY(-1px);
   box-shadow: 0 0 46px rgba(139, 92, 246, 0.62);
+}
+
+.door-preview__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #08050c;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.door-preview.is-entering .door-preview__fade {
+  opacity: 1;
 }
 
 .door-preview__enter:focus-visible,
