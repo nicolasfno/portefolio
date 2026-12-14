@@ -42,6 +42,7 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 - Son ambiant ou musique (pourra être ajouté plus tard).
 - CMS ou back-office.
 - Réécriture du contenu éditorial du portfolio.
+- Faire de la chambre la page d'accueil ou l'expérience principale : elle reste un bonus, une expérience secondaire du portfolio.
 
 ### Anti-objectifs
 
@@ -124,6 +125,8 @@ La composition doit rester lisible même sans néons allumés : c'est la lumièr
 ## 4. Expérience et interface
 
 ### Arrivée
+
+La chambre s'ouvre depuis le poster de l'accueil (`index.html`), pas au chargement du portfolio. L'écran de chargement et l'intro ne concernent donc que `room.html`.
 
 1. Écran de chargement sombre : logo `NF.`, barre de progression, pourcentage, petit texte d'ambiance.
 2. Une fois les assets critiques prêts : bouton « Entrer dans la chambre » (ou fondu automatique après chargement).
@@ -237,25 +240,27 @@ export const artworks = [
 
 - Le nouveau projet vit à la racine avec `package.json`, `vite.config.js`, `src/`.
 - L'ancienne version est conservée intacte sous `room-classic.html` (copie de `room.html` actuelle).
-- `room.html` devient l'entrée du nouveau build Vite.
-- `index.html` et `classic.html` restent fonctionnels ; le lien « Changer de version » pointe vers la nouvelle chambre.
-- Le double-clic ne fonctionnera plus pour la nouvelle version (modules ES + assets) ; c'est le prix de la qualité. La version classique reste disponible en double-clic.
+- `room.html` devient l'expérience Vite **plein écran**, pas la page d'accueil.
+- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche un poster + un bouton « Entrer dans la chambre » qui ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
+- `classic.html` reste la version portfolio complète (projets, compétences, parcours, contact) et n'est pas modifiée en profondeur.
+- Le double-clic ne fonctionnera plus pour la nouvelle chambre (modules ES + assets) ; c'est le prix de la qualité. La version classique et `room-classic.html` restent disponibles en double-clic.
 - Déploiement : `npm run build` → `dist/`, déployable sur un hébergement statique. Configurer `base` si le site n'est pas à la racine.
 
-### Décision ouverte : porte d'entrée
+### Porte d'entrée : décision B
 
-Trois options, à trancher avant le plan :
+La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient un poster (image exportée du rendu final) avec un bouton « Entrer dans la chambre » qui ouvre `room.html` en plein écran. Aucune iframe 3D : la scène ne se charge que si le visiteur clique.
 
-A. **La chambre devient la page d'accueil** (`index.html`), le sélecteur de versions devient une page secondaire (`versions.html`), `classic.html` reste accessible. Recommandé : une seule expérience forte, pas de scène lourde dans une iframe. Le contenu « Parcours » reste dans `classic.html`, accessible via le lien version classique.
-B. **Le sélecteur reste la page d'accueil**, et l'iframe de la chambre affiche un poster + bouton « Entrer » qui ouvre la scène en plein écran. Bon compromis si le concept des deux versions compte.
-C. **Le sélecteur reste la page d'accueil et charge la scène complète dans l'iframe.** Déconseillé : double chargement, contrôles à l'étroit, budget explosé.
+- Pourquoi B plutôt que C : pas de double chargement, pas de scène à l'étroit, pas de contrôles qui volent le scroll de l'accueil, et la chambre garde sa composition plein écran.
+- Pourquoi pas A : la chambre ne doit pas devenir la page d'accueil ni l'expérience principale.
+- Le poster est un asset à produire en fin de projet (`public/room-poster.webp`), avec un placeholder dégradé en attendant.
+- `room.html` contient un lien « Retour au portfolio » vers `index.html`.
 
 ### Navigateurs, fallback et SEO
 
 - Chrome/Edge/Firefox/Safari récents, WebGL2.
 - `classic.html` reste la version accessible et indexable : elle contient déjà le contenu complet en HTML.
 - En cas d'absence de WebGL, `room.html` affiche un poster + un lien clair vers `classic.html`.
-- Si `room.html` devient la porte d'entrée, on ajoute un résumé HTML court (titre, rôle, liens) et un lien vers `classic.html` pour les moteurs et les lecteurs d'écran.
+- `room.html` n'a pas besoin d'être la surface SEO principale : l'accueil et `classic.html` portent le contenu indexable.
 - Mobile : scène allégée (DPR max 1,5, pas de SSAO/DOF, ombres 1024, bloom demi-résolution, moins de poussière).
 
 ### Budget performance
@@ -388,7 +393,8 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
-- **Validation** : parcours complet desktop + mobile, aucun clic mort.
+- Intégration de l'accueil : la moitié chambre de `index.html` devient un poster + bouton « Entrer dans la chambre » ; plus d'iframe 3D.
+- **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
 
 ### Phase 5 — Finition, vrais dessins, performance
 
@@ -425,8 +431,8 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 ## 12. Ce qui reste à fournir par Nicolas
 
 - Les scans/photos de ses dessins (pas urgents : placeholders en attendant).
-- Le choix de la porte d'entrée (A/B/C, recommandé A).
 - D'éventuels visuels réels pour le moniteur/la tablette (sinon placeholders).
+- Validation du poster d'accueil (image du rendu final) avant intégration.
 - Validation des captures à chaque phase.
 - Eventuelles corrections de contenu (textes, projets, liens).
 - La cible de déploiement (GitHub Pages, Netlify, Vercel, autre) et l'URL finale.
@@ -443,6 +449,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - 60 fps desktop, mobile stable, chargement < 8 Mo critiques.
 - Les vrais dessins peuvent être intégrés sans refonte.
 - La version classique en double-clic reste disponible.
+- L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant le clic « Entrer ».
 
 ## 14. Annexe — références
 
