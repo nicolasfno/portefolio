@@ -43,7 +43,7 @@
     clearFadeTimer();
     preview.classList.add('is-entering');
     fadeTimer = setTimeout(function () {
-      window.location.href = enter.getAttribute('href') || 'room.html';
+      window.location.href = enter.getAttribute('href') || 'room/index.html';
     }, FADE_MS);
   }
 
