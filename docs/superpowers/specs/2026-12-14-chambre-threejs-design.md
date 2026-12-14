@@ -241,42 +241,38 @@ export const artworks = [
 - Le nouveau projet vit à la racine avec `package.json`, `vite.config.js`, `src/`.
 - L'ancienne version est conservée intacte sous `room-classic.html` (copie de `room.html` actuelle).
 - `room.html` devient l'expérience Vite **plein écran**, pas la page d'accueil.
-- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche une **porte interactive** (CSS 3D + images pré-rendues) qui s'entrouvre au survol et ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
+- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche une **porte 3D rendue dans Blender** (poster + vidéo courte) qui s'entrouvre au survol et ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
 - `classic.html` reste la version portfolio complète (projets, compétences, parcours, contact) et n'est pas modifiée en profondeur.
 - Le double-clic ne fonctionnera plus pour la nouvelle chambre (modules ES + assets) ; c'est le prix de la qualité. La version classique et `room-classic.html` restent disponibles en double-clic.
 - Déploiement : `npm run build` → `dist/`, déployable sur un hébergement statique. Configurer `base` si le site n'est pas à la racine.
 
-### Porte d'entrée : la porte interactive
+### Porte d'entrée : une porte 3D rendue dans Blender
 
-La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **porte** dans le style de la chambre, pas un poster. Aucune iframe 3D : c'est du HTML/CSS 3D avec des calques pré-rendus dans Blender.
+La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **vraie porte 3D**, pas une maquette CSS ni une image générée : un modèle construit dans Blender, avec un bois noyer texturé, du laiton, un cadre mouluré et une lumière calculée. Pour l'accueil, on utilise un **poster + une vidéo courte** de l'ouverture (plus photoréaliste qu'un WebGL supplémentaire, et plus léger). Le même modèle peut resservir en GLB pour la scène three.js.
 
-**Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique et fait l'autre moitié. Sur mobile, la porte prend tout l'écran.
+**Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre. La caméra est légèrement décalée pour voir l'épaisseur du cadre, les jambages et le sol en perspective. Le panneau de gauche reste le portfolio classique. Sur mobile, la porte prend tout l'écran.
 
-**Perspective** : la porte ne doit pas lire comme un aplat 2D. Le cadre est légèrement incliné (~4°), on voit l'épaisseur du mur et des jambages, le sol part en perspective, une ombre portée marque le retrait, et un parallaxe de quelques pixels suit la souris. Le rendu final Blender aura une vraie géométrie 3D ; la maquette CSS simule cette profondeur.
-
-**Rendu** : bois noyer avec veinage et grain, reflet de vernis, moulures en creux, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, jambage droit, linteau, épaisseur du battant, lumière chaude sous le battant, ombre portée, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
+**Rendu** : bois noyer avec veinage, moulures, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, jambages, linteau, lumière chaude/froide, haze, bloom. Rendu Blender 1080 × 1350 (4:5), Eevee/Cycles.
 
 États :
 
-- **Repos** : porte fermée, fine lumière sous le battant, label « Explorer ma chambre ».
-- **Survol / focus** : le battant s'entrouvre de ~14-16°, la lumière chaude s'intensifie, un filet de lumière apparaît sur la tranche, la poignée s'incline légèrement et brille. Le curseur indique qu'on peut entrer.
-- **Clic / Entrée** : **la poignée s'abaisse d'abord** (levier qui pivote de ~25-30°, 250 ms), puis la porte s'ouvre à ~88-90° (1 s), s'efface presque, révélant un aperçu large et chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
+- **Repos** : poster de la porte fermée (WebP) + label « Explorer ma chambre ».
+- **Survol / focus** : poster de la porte entrouverte (~10°), filet de lumière, poignée qui s'incline légèrement.
+- **Clic / Entrée** : lecture de la **vidéo** : la poignée descend d'abord (~0,3 s), puis la porte s'ouvre (~1,2 s) et révèle la pièce. Le message « Bienvenue dans ma chambre » apparaît en HTML dans l'embrasure, avec le bouton « Entrer ».
 - **Clic sur « Entrer »** : fondu vers le loader de `room.html` ; la scène 3D se charge seulement maintenant.
-- **Échap / clic à côté** : la porte se referme, la poignée reste baissée pendant la fermeture puis remonte.
+- **Échap / clic à côté** : retour au poster fermé, la vidéo s'arrête.
 
 Technique :
 
-- La porte est un `<button>` accessible ; l'entrée finale est un `<a href="room.html">`. Sans JS, un lien de secours reste visible.
-- Calques pré-rendus dans Blender : cadre, battant, plaque, levier, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
-- La poignée est un levier rotatif : `transform-origin` côté plaque, rotation vers le bas avant l'ouverture, retour en position haute après la fermeture. La séquence est pilotée en JS (`is-unlocking` → `is-open`), avec un délai de ~250 ms.
-- Le panneau de droite affiche un aperçu de la pièce (rendu Blender large) derrière le battant ; il est révélé à l'ouverture.
-- Perspective : cadre incliné via `rotateY`, jambages et linteau, ombre portée, sol en perspective, léger flou sur l'aperçu de la pièce.
-- Parallaxe : `pointermove` met à jour `--px` / `--py`, appliqués au cadre ; désactivée si `prefers-reduced-motion`.
-- Aucun WebGL sur l'accueil. Poids cible < 600 Ko pour les images de la porte.
-- Mobile : pas de survol ; la porte s'ouvre au tap, puis bouton « Entrer ».
-- `prefers-reduced-motion` : pas d'ouverture au survol ; clic → fondu simple + message.
+- Modèle Blender : porte, cadre, architrave, seuil, poignée levier, charnières, pièce derrière la porte. Textures PBR (bois noyer Poly Haven, laiton), lumières area/spot, haze volumétrique.
+- Animation Blender : le levier pivote vers le bas **avant** l'ouverture, puis le battant tourne sur ses gonds. La séquence est rendue en vidéo (2-3 s, 24 fps).
+- Intégration : `<video muted playsinline preload="none" poster="...">`, poster WebP ~200 Ko, vidéo H.264/WebM < 2 Mo chargée au survol/clic. Fallback poster + lien si la vidéo ne charge pas.
+- Parallaxe légère du conteneur au `pointermove` ; désactivée si `prefers-reduced-motion`.
+- Aucun WebGL sur l'accueil, aucune iframe 3D. `room.html` est une expérience plein écran séparée avec un lien « Retour au portfolio ».
+- Mobile : tap pour lancer la vidéo, puis bouton « Entrer » ; pas de survol.
+- Accessibilité : porte = `<button>` ou lien, focus visible, Échap, `prefers-reduced-motion`.
 
-Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée dans la chambre, garde l'accueil léger, et donne envie de cliquer sans charger la scène 3D. `room.html` contient un lien « Retour au portfolio » vers `index.html`.
+Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée dans la chambre, garde l'accueil léger, donne un rendu 3D crédible, et ne charge la scène complète qu'après le clic « Entrer ».
 
 ### Navigateurs, fallback et SEO
 
@@ -348,7 +344,8 @@ portefolio/
       build_props.py
       bake_lightmap.py
       export_glb.py
-      render_door.py
+      build_door.py           # modèle + rendu poster/vidéo
+      door_textures/          # bois noyer PBR
     art-atlas.mjs
   docs/
     superpowers/specs/2026-12-14-chambre-threejs-design.md
@@ -365,7 +362,7 @@ portefolio/
 3. **Textures PBR** : HDRI sombre et textures CC0 (Poly Haven, ambientCG) pour bois, tissu, papier, métal, mur. Normal/roughness/AO.
 4. **Dessins** : atlas 2K/4K, cartes individuelles avec UVs, matière papier. Placeholders remplaçables.
 5. **Optimisation** : `gltf-transform` pour Draco/meshopt + KTX2, suppression des nodes inutiles, compression des textures, validation des tailles.
-6. **Porte d'accueil** : rendu Blender en calques (cadre, battant, poignée, aperçu de la pièce), export WebP transparent, intégration CSS 3D. Poids cible < 600 Ko.
+6. **Porte d'accueil** : modèle Blender (porte, cadre, poignée, pièce derrière), animation de la poignée puis du battant, rendu de stills (poster fermé/entrouvert) et d'une vidéo de 2-3 s. Export WebP pour les posters et H.264/WebM pour la vidéo. Poids cible : poster < 250 Ko, vidéo < 2 Mo.
 7. **Chargement** : précharger la coque, la lumière et les assets critiques ; charger les props secondaires et les dessins en progressif. Loader avec progression réelle.
 
 ## 8. Architecture logicielle
@@ -419,7 +416,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
-- Intégration de l'accueil : la moitié chambre de `index.html` devient une porte interactive (survol, ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
+- Intégration de l'accueil : la moitié chambre de `index.html` devient la porte 3D rendue (poster fermé/entrouvert, vidéo de l'ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
 - Séquence poignée → porte → message, et retour poignée haute à la fermeture.
 - **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
 
@@ -477,8 +474,9 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Les vrais dessins peuvent être intégrés sans refonte.
 - La version classique en double-clic reste disponible.
 - L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
-- La porte d'accueil s'entrouvre au survol, donne envie d'entrer, et reste légère (pas de WebGL sur l'accueil).
-- La poignée s'abaisse visiblement avant que la porte s'ouvre, puis remonte à la fermeture.
+- La porte d'accueil est un rendu 3D Blender crédible (poster + vidéo), pas une maquette CSS ni une image générée ; elle reste légère (pas de WebGL sur l'accueil).
+- La vidéo montre la poignée qui descend **avant** l'ouverture de la porte ; la séquence est fluide et lisible.
+- Le poster et la vidéo respectent le budget (poster < 250 Ko, vidéo < 2 Mo) et se chargent à la demande.
 - La porte a une vraie profondeur (perspective, jambages, ombre, parallaxe) et ne lit pas comme un aplat 2D.
 
 ## 14. Annexe — références
