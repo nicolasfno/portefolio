@@ -1,12 +1,17 @@
-# Chambre 3D — design de la refonte
+# Loft 3D — design de la refonte
 
 Date : 2026-12-14
-Statut : proposition à valider
+Statut : validé — direction loft (inspirations fournies par Nicolas)
 Projet : portfolio de Nicolas Fino (`C:\Users\nicol\Documents\portefolio`)
 
 ## 1. Intention
 
-La pièce doit être un autoportrait, pas un décor générique. On doit comprendre en quelques secondes que Nicolas est à la fois **créatif** (dessin, art, code) et **gamer**, sans que l'un écrase l'autre. La pièce doit donner envie d'y rester : bois, papier, lumière chaude, objets vivants, et des néons choisis qui soulignent les volumes au lieu de les remplacer.
+La pièce devient un **loft-atelier industriel nocturne**, en vue isométrique. Ce doit être un autoportrait, pas un décor générique : on doit comprendre en quelques secondes que Nicolas est à la fois **créatif** (dessin, art, code) et **gamer**, sans que l'un écrase l'autre. Le loft doit donner envie d'y rester : brique, acier noir, bois, papier, lumière chaude, grandes vitres sur la ville, objets vivants, et des néons choisis qui soulignent les volumes au lieu de les remplacer.
+
+Inspirations fournies par Nicolas :
+
+- `C:\Users\nicol\Pictures\Predator\loft-de-style-industriel-avec-balcon-intérieur-rendu-3d.webp` — verrière inclinée, brique, mezzanine acier, escalier bois, canapé cuir, plantes, lumière chaude.
+- `C:\Users\nicol\Pictures\Predator\loft-industriel-chic-800x530.webp` — grande verrière acier toute hauteur, vue ville, poutres bois/acier, béton, mezzanine, mur de cadres, ampoules Edison, ambiance industriel chic.
 
 Le prototype actuel (`room.html`) a déjà la bonne structure : une chambre en coupe, des hotspots, des panneaux, des modèles GLB et une boucle de rendu. Il plafonne à cause de :
 
@@ -67,6 +72,10 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 | Papier | ivoire | `#F1E7D3` |
 | Bois | noyer | `#6B4426` |
 | Végétal | sauge | `#3F8F5A` |
+| Brique | brique cuite sombre | `#5A3226` |
+| Acier | structure / menuiseries | `#141317` |
+| Béton | béton ciré sombre | `#2A2730` |
+| Ville nuit | bleu froid | `#2B3F66` |
 
 Règle : **deux teintes de néon maximum + une lumière chaude**. Le violet et le cyan restent des accents ; la lampe, le bois et le papier portent la chaleur. « Deux néons » veut dire deux couleurs, pas deux objets : on peut avoir plusieurs rubans/tubes violet et cyan, mais tout le RGB (PC, clavier, manette) est verrouillé sur ces deux teintes. Pas d'arc-en-ciel.
 
@@ -80,12 +89,18 @@ Règle : **deux teintes de néon maximum + une lumière chaude**. Le violet et l
 - Verre fumé pour le panneau latéral du PC et certains cadres.
 - Néon diffusé : tubes/acryliques opalins, pas des LED nues.
 - Poussière en suspension dans les faisceaux lumineux.
+- **Brique apparente** sombre sur le mur gauche, joints clairs, variations de teinte.
+- **Acier noir mat** : poutres, cadres des grandes vitres, mezzanine, escalier, pieds de bureau.
+- **Béton ciré sombre** pour la zone atelier/gaming (sol ou crédence), en contraste avec le parquet noyer.
+- **Grandes vitres** avec cadre acier noir ; la ville de nuit est un décor émissif/baké derrière, pas du verre transparent coûteux.
+- **Cuir cognac** pour le canapé ou le fauteuil, bois de charpente pour les poutres et l'escalier.
 
 ### Lumière
 
-- **Clé chaude** : lampe de chevet + lampe de bureau, 2700 K, ombres douces.
-- **Fill froid** : lune/ville par la fenêtre, bleu très désaturé.
-- **Accents** : violet sous le lit et derrière l'écran, cyan sous le bureau, néon « NF » sur le mur, RGB du PC et du clavier.
+- **Clé chaude** : lampes de bureau, suspensions Edison au-dessus du bureau/plan de travail, lampe de chevet sur la mezzanine, 2700 K, ombres douces.
+- **Fill froid** : la ville de nuit derrière la verrière, bleu désaturé, plus présente que dans la chambre mais jamais au point de laver la pièce.
+- **Contre-jour** : la verrière découpe les silhouettes (plantes, chaise gaming, structure acier) et donne de la profondeur.
+- **Accents** : violet sous la mezzanine et derrière l'écran, cyan sous le bureau, néon « NF » sur la brique, RGB du PC et du clavier.
 - **Environnement** : HDRI sombre à faible intensité pour les reflets, PMREM.
 - **Baking** : AO + lumière indirecte douce cuites dans un lightmap pour la coque et les gros meubles statiques. Les néons restent dynamiques pour pouvoir changer d'humeur.
 - **Post** : ACES Filmic, bloom subtil, SMAA, vignette, grain fin, légère aberration chromatique sur les bords si nécessaire. DOF uniquement en mode focus.
@@ -111,16 +126,37 @@ Règle : **deux teintes de néon maximum + une lumière chaude**. Le violet et l
 
 Transition : 1,2 s, les lumières se croisent, les textures d'écran se fondent, le bloom suit. Aucun flash brutal. La géométrie ne bouge pas.
 
-### Composition
+### Composition du loft
 
-- Vue « maison de poupée » en coupe, caméra trois-quarts depuis l'avant-droit.
-- Lit à gauche, bureau contre le mur du fond, fenêtre ville à droite.
-- **Mur de dessins au-dessus du bureau**, visible dès l'arrivée.
-- Tableau de liège/projets au-dessus du lit.
-- Rayon et plantes pour casser les lignes droites.
-- La caméra cadre la pièce entière, puis se rapproche des hotspots.
+- **Coupe isométrique** sur deux murs, caméra trois-quarts depuis l'avant-droit, plongée douce (FOV ~30°, pas de vraie orthographique pour garder de la profondeur).
+- **Mur du fond** : grande **verrière acier toute hauteur** (cadres noirs, grille de meneaux) sur la ville de nuit, sur la partie droite ; la partie gauche du fond est en brique.
+- **Mur de gauche** : brique sombre, avec le **mur de dessins** superposés, le tableau de liège et le néon « NF ».
+- **Mezzanine partielle** acier + bois sur l'arrière-gauche : lit, table de nuit, rambarde acier/câbles ; escalier acier/bois le long du mur de gauche.
+- **Sous la mezzanine** : coin gaming (PC vitré, clavier, casque, manette, néons), un peu dans l'ombre, avec les RGB en accents.
+- **Près de la verrière** : bureau principal face à la pièce, écran dos à la ville, tablette graphique + stylet + carnet au premier plan, chaise gaming.
+- **Mur brique** : dessins, liège, étagères, plantes, néon ; lampe rasante pour révéler le papier.
+- **Coin atelier** : chevalet/toile, carnets, palette, lampe d'atelier près du mur de dessins.
+- **Zone détente** : canapé cuir cognac ou fauteuil bas, grand tapis, plante haute, près de la verrière ou au centre-droit.
+- **Sol** : parquet noyer côté bureau/mezzanine, béton ciré sombre côté atelier/gaming, tapis pour délimiter.
+- **Plafond** : poutres acier/bois exposées, gaines, suspensions Edison au-dessus du bureau, câbles choisis.
+- La caméra cadre le loft entier, puis se rapproche des hotspots.
+- La composition doit rester lisible même sans néons : la verrière + les lampes chaudes + la structure tiennent la scène.
 
-La composition doit rester lisible même sans néons allumés : c'est la lumière chaude et les volumes qui doivent tenir la scène.
+### Zones et hotspots du loft
+
+| Hotspot existant | Emplacement dans le loft |
+|---|---|
+| `bureau` — Booster de projets | Bureau principal près de la verrière (tablette, carnet, clavier) |
+| `ecran` — Bilan récent | Écran du bureau, dos à la ville |
+| `tiroir` — Passeport | Caisson du bureau / tour PC vitrée |
+| `liege` — Tableau de collection | Tableau de liège sur la brique, à côté du mur de dessins |
+| `apropos` — Lit : à propos | Lit sur la mezzanine |
+| `tanaverse` — Table de nuit | Table de nuit de la mezzanine |
+| `contact` — Fenêtre : contact | Grande verrière / ville de nuit |
+| `dessins` — Créations personnelles | Mur de dessins sur la brique |
+| `gaming` (nouveau) | Coin gaming sous la mezzanine (PC, casque, manette, néons) |
+
+Les noms et contenus des hotspots existants restent ceux de `Profile` / `RoomContent` ; on ajoute `gaming` et on adapte les points de vue caméra.
 
 ## 4. Expérience et interface
 
@@ -284,6 +320,18 @@ Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée
 - `room.html` n'a pas besoin d'être la surface SEO principale : l'accueil et `classic.html` portent le contenu indexable.
 - Mobile : scène allégée (DPR max 1,5, pas de SSAO/DOF, ombres 1024, bloom demi-résolution, moins de poussière).
 
+### Spécificités du loft
+
+- **Dimensions cibles** : emprise ~11 m × 8 m, hauteur ~4,8 m côté verrière, mezzanine à ~2,5 m. Ajustables au blockout.
+- **Coupe** : murs du fond et de gauche seulement ; les murs avant/droite sont coupés pour la vue isométrique, avec des tranches de mur/dalle visibles (béton + acier) pour l'effet maquette.
+- **Verrière** : grille de meneaux acier noirs (instanciés ou fusionnés), ville de nuit en **décor émissif/baké** derrière (plan large + lumières de fenêtres), pas de couches de verre transparent coûteuses ; au plus un fin voile réfléchissant à faible opacité.
+- **Mezzanine** : structure acier (poutres IPN simplifiées), plancher bois, rambarde acier/câbles, escalier droit acier/bois le long du mur gauche. Pas de collision physique nécessaire.
+- **Matériaux** : brique (PBR), parquet noyer, béton ciré, acier noir, cuir cognac, bois de charpente, tissus, papier. Textures 1K/2K, KTX2 si possible.
+- **Lumière** : fill bleu froid venant de la verrière, lampes chaudes locales, suspensions Edison, néons, écran/PC. Le mode Création/Gaming reste piloté par lumières + émissions + bloom, sans changer la géométrie.
+- **Assets Blender** : coque du loft (murs, verrière, poutres, mezzanine, escalier), bureau + tablette + écran + PC, lit, table de nuit, canapé/fauteuil, chevalet, étagères, plantes ; les petits props peuvent être procéduraux ou sourcés (CC0).
+- **Caméra** : vue d'ensemble isométrique depuis l'avant-droit ; focus par hotspot ; ne jamais passer derrière les murs coupés.
+- **Ville** : texture/panneau émissif de skyline nocturne + quelques points lumineux ; flou léger pour la profondeur ; pas de géométrie de ville complète.
+
 ### Budget performance
 
 - 60 fps à 1080p sur GPU milieu de gamme (GTX 1060 / Apple M1).
@@ -393,34 +441,33 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Audit des GLB existants.
 - **Validation** : `npm run dev` affiche une scène vide avec renderer, caméra, lumières de base.
 
-### Phase 1 — Blockout et composition
+### Phase 1 — Blockout du loft
 
-- Coque, meubles principaux, caméra, proportions.
-- Lumière provisoire (pas de textures finales).
-- Mur de dessins en placeholder, tablette, PC, néons.
-- **Validation** : la pièce est lisible, la composition et les volumes fonctionnent en screenshot.
+- Dalle, murs coupés (fond + gauche), verrière et meneaux acier, poutres, mezzanine, escalier, zones bureau / gaming / lit / atelier / détente.
+- Caméra isométrique et proportions ; lumière provisoire (pas de textures finales).
+- Placeholders : bureau + écran + tablette, PC, lit, mur de dessins, néons, ville derrière la verrière.
+- **Validation** : la silhouette de loft est lisible, la verrière et la mezzanine structurent la vue, chaque zone est identifiable en screenshot.
 
-### Phase 2 — Assets et matières
+### Phase 2 — Assets et matières du loft
 
-- Modélisation Blender des éléments clés, biseaux, UVs.
-- Textures PBR, matériaux, verre, métal, papier.
+- Modélisation Blender des éléments clés (coque, verrière, mezzanine, escalier, bureau, tablette, écran, PC, lit, canapé, chevalet, étagères), biseaux, UVs.
+- Textures PBR : brique, parquet noyer, béton ciré, acier noir, cuir, bois de charpente, papier.
 - Intégration des GLB, remplacement des placeholders.
-- **Validation** : captures rapprochées du bureau, du lit, du mur de dessins ; cohérence des matières.
+- **Validation** : captures rapprochées du bureau, de la mezzanine, du mur de dessins, de la verrière ; cohérence des matières.
 
-### Phase 3 — Lumière, baking et humeurs
+### Phase 3 — Lumière, ville et humeurs
 
-- HDRI, PMREM, baking AO/lightmap.
-- Éclairage chaud/froid, néons, bloom, tone mapping.
+- Décor ville émissif/baké derrière la verrière, HDRI/PMREM, baking AO/lightmap.
+- Éclairage chaud/froid : suspensions Edison, lampes, néons, RGB, bloom, tone mapping.
 - Implémentation du mode Création/Gaming et de la transition.
-- **Validation** : deux captures de la même vue, une par mode ; la différence est claire mais crédible.
+- **Validation** : deux captures de la même vue, une par mode ; la différence est claire mais crédible, la verrière ne lave pas la scène.
 
 ### Phase 4 — UI et interactions
 
-- Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
+- Loader, intro, hotspots adaptés au loft (dont `gaming`), panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
-- Intégration de l'accueil : la moitié chambre de `index.html` devient la porte 3D rendue (poster fermé/entrouvert, vidéo de l'ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
-- Séquence poignée → porte → caméra qui entre dans la pièce → message/fondu → `room.html`, et retour poignée haute à la fermeture.
-- **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
+- Accueil : la porte 3D rendue et son fondu sont déjà en place ; vérifier l'arrivée sur le loft après « Entrer ».
+- **Validation** : parcours complet accueil → porte → fondu → loft → retour, desktop + mobile, aucun clic mort.
 
 ### Phase 5 — Finition, vrais dessins, performance
 
@@ -441,6 +488,9 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 | La migration Vite casse le double-clic | Perte de la version classique | Conserver `room-classic.html` intact et le lien de secours |
 | Les vrais dessins arrivent tard | Mur générique | Système de placeholders + manifeste + script d'atlas |
 | Dérive de scope | Retard | Phases courtes, validation par captures, non-objectifs écrits |
+| Verrière/ville coûteuse ou lave la lumière | FPS, contraste | Décor ville émissif/baké, pas de couches de verre transparentes, fill froid contrôlé |
+| La mezzanine masque le coin gaming ou le mur de dessins | Lisibilité | Blockout tôt, caméra 3/4, hauteur et position ajustées |
+| Le loft demande plus d'assets que la chambre | Retard | Blockout + assets héros, props procéduraux/CC0, itérations par captures |
 
 ## 11. Décisions laissées au builder
 
@@ -467,7 +517,10 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 ## 13. Critères de réussite
 
 - En une capture, on comprend « artiste + gamer » sans lire un mot.
-- La pièce est chaude, habitée, avec des néons dosés ; elle ne ressemble pas à un showroom.
+- Le loft est immédiatement lisible comme un **loft-atelier industriel nocturne** : grande verrière sur la ville, mezzanine, brique, acier, bois, zones bureau / gaming / art.
+- La pièce est chaude, habitée, avec des néons dosés ; elle ne ressemble ni à un showroom ni à un entrepôt froid.
+- La verrière donne la ville de nuit et un contre-jour bleu/froid sans laver la scène ; le contraste avec les lampes chaudes et les néons fonctionne.
+- Le coin gaming sous la mezzanine et le mur de dessins sur la brique restent visibles dans la vue isométrique.
 - La bascule Création/Gaming est fluide et donne envie de la tester.
 - Le mur de dessins est un vrai point focal, pas un décor.
 - L'interface semble appartenir à la scène (verre, lumière, typo).
@@ -487,3 +540,5 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Three.js Journey, chapitres « Lights », « Shadows », « Haunted House », « Environment map », « Realistic render », « Post-processing », « Portal Scene ».
 - Three.js Journey WebGPU/TSL, pour la direction future (non utilisée en v1).
 - Moodboard local : `.superpowers/brainstorm/1119-1797253842/content/01-planche.html` (non commité).
+- Inspirations loft : `C:\Users\nicol\Pictures\Predator\loft-de-style-industriel-avec-balcon-intérieur-rendu-3d.webp` et `C:\Users\nicol\Pictures\Predator\loft-industriel-chic-800x530.webp`.
+- Porte d'accueil : `docs/superpowers/specs/` + `assets/door/` + scripts Blender dans `.superpowers/blender-door/` (à déplacer dans `tools/blender/` lors de la phase assets).
