@@ -252,20 +252,21 @@ La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'a
 
 **Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique et fait l'autre moitié. Sur mobile, la porte prend tout l'écran.
 
-**Rendu** : bois noyer avec veinage, moulures en creux, charnières laiton, poignée levier, seuil, lumière chaude sous le battant, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
+**Rendu** : bois noyer avec veinage et grain, reflet de vernis, moulures en creux, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, lumière chaude sous le battant, ombre portée, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
 
 États :
 
 - **Repos** : porte fermée, fine lumière sous le battant, label « Explorer ma chambre ».
-- **Survol / focus** : le battant s'entrouvre de ~14-16°, la lumière chaude s'intensifie, un filet de lumière apparaît sur la tranche, la poignée brille. Le curseur indique qu'on peut entrer.
-- **Clic / Entrée** : la porte s'ouvre à ~88-90° (1 s), s'efface presque, révélant un aperçu large et chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
+- **Survol / focus** : le battant s'entrouvre de ~14-16°, la lumière chaude s'intensifie, un filet de lumière apparaît sur la tranche, la poignée s'incline légèrement et brille. Le curseur indique qu'on peut entrer.
+- **Clic / Entrée** : **la poignée s'abaisse d'abord** (levier qui pivote de ~25-30°, 250 ms), puis la porte s'ouvre à ~88-90° (1 s), s'efface presque, révélant un aperçu large et chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
 - **Clic sur « Entrer »** : fondu vers le loader de `room.html` ; la scène 3D se charge seulement maintenant.
-- **Échap / clic à côté** : la porte se referme.
+- **Échap / clic à côté** : la porte se referme, la poignée reste baissée pendant la fermeture puis remonte.
 
 Technique :
 
 - La porte est un `<button>` accessible ; l'entrée finale est un `<a href="room.html">`. Sans JS, un lien de secours reste visible.
-- Calques pré-rendus dans Blender : cadre, battant, poignée, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
+- Calques pré-rendus dans Blender : cadre, battant, plaque, levier, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
+- La poignée est un levier rotatif : `transform-origin` côté plaque, rotation vers le bas avant l'ouverture, retour en position haute après la fermeture. La séquence est pilotée en JS (`is-unlocking` → `is-open`), avec un délai de ~250 ms.
 - Le panneau de droite affiche un aperçu de la pièce (rendu Blender large) derrière le battant ; il est révélé à l'ouverture.
 - Aucun WebGL sur l'accueil. Poids cible < 600 Ko pour les images de la porte.
 - Mobile : pas de survol ; la porte s'ouvre au tap, puis bouton « Entrer ».
@@ -415,6 +416,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
 - Intégration de l'accueil : la moitié chambre de `index.html` devient une porte interactive (survol, ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
+- Séquence poignée → porte → message, et retour poignée haute à la fermeture.
 - **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
 
 ### Phase 5 — Finition, vrais dessins, performance
@@ -472,6 +474,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - La version classique en double-clic reste disponible.
 - L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
 - La porte d'accueil s'entrouvre au survol, donne envie d'entrer, et reste légère (pas de WebGL sur l'accueil).
+- La poignée s'abaisse visiblement avant que la porte s'ouvre, puis remonte à la fermeture.
 
 ## 14. Annexe — références
 
