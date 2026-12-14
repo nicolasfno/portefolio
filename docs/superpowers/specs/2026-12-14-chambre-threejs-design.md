@@ -67,7 +67,7 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 | Bois | noyer | `#6B4426` |
 | Végétal | sauge | `#3F8F5A` |
 
-Règle : **deux néons maximum + une lumière chaude**. Le violet et le cyan restent des accents ; la lampe, le bois et le papier portent la chaleur.
+Règle : **deux teintes de néon maximum + une lumière chaude**. Le violet et le cyan restent des accents ; la lampe, le bois et le papier portent la chaleur. « Deux néons » veut dire deux couleurs, pas deux objets : on peut avoir plusieurs rubans/tubes violet et cyan, mais tout le RGB (PC, clavier, manette) est verrouillé sur ces deux teintes. Pas d'arc-en-ciel.
 
 ### Matières
 
@@ -181,6 +181,13 @@ Rendu :
 - Transition de 1,2 s sur les lumières, les émissions, les écrans, le bloom et l'exposition.
 - Aucun rechargement de scène.
 
+### Écrans et images animées
+
+- Le moniteur et la tablette affichent des textures authored (CanvasTexture / images) : en Création, une illustration ou un carnet ; en Gaming, une scène 3D stylisée.
+- v1 : pas de vidéo, pas de render-to-texture imbriqué. Les écrans sont des textures animées légères (défilement, glow, grain) pour rester dans le budget 60 fps.
+- Le contenu est déclaré dans `src/data/screens.js` et remplaçable par de vrais visuels/captures plus tard.
+- Si une vidéo est ajoutée plus tard : boucle muette, 1080p max, < 6 Mo, chargée après l'entrée.
+
 ### Mur de dessins
 
 - 18 à 24 feuilles, formats et papiers variés, rotations légères, chevauchements.
@@ -235,10 +242,20 @@ export const artworks = [
 - Le double-clic ne fonctionnera plus pour la nouvelle version (modules ES + assets) ; c'est le prix de la qualité. La version classique reste disponible en double-clic.
 - Déploiement : `npm run build` → `dist/`, déployable sur un hébergement statique. Configurer `base` si le site n'est pas à la racine.
 
-### Navigateurs
+### Décision ouverte : porte d'entrée
+
+Trois options, à trancher avant le plan :
+
+A. **La chambre devient la page d'accueil** (`index.html`), le sélecteur de versions devient une page secondaire (`versions.html`), `classic.html` reste accessible. Recommandé : une seule expérience forte, pas de scène lourde dans une iframe. Le contenu « Parcours » reste dans `classic.html`, accessible via le lien version classique.
+B. **Le sélecteur reste la page d'accueil**, et l'iframe de la chambre affiche un poster + bouton « Entrer » qui ouvre la scène en plein écran. Bon compromis si le concept des deux versions compte.
+C. **Le sélecteur reste la page d'accueil et charge la scène complète dans l'iframe.** Déconseillé : double chargement, contrôles à l'étroit, budget explosé.
+
+### Navigateurs, fallback et SEO
 
 - Chrome/Edge/Firefox/Safari récents, WebGL2.
-- Fallback : poster statique + contenu HTML si WebGL indisponible.
+- `classic.html` reste la version accessible et indexable : elle contient déjà le contenu complet en HTML.
+- En cas d'absence de WebGL, `room.html` affiche un poster + un lien clair vers `classic.html`.
+- Si `room.html` devient la porte d'entrée, on ajoute un résumé HTML court (titre, rôle, liens) et un lien vers `classic.html` pour les moteurs et les lecteurs d'écran.
 - Mobile : scène allégée (DPR max 1,5, pas de SSAO/DOF, ombres 1024, bloom demi-résolution, moins de poussière).
 
 ### Budget performance
@@ -408,6 +425,8 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 ## 12. Ce qui reste à fournir par Nicolas
 
 - Les scans/photos de ses dessins (pas urgents : placeholders en attendant).
+- Le choix de la porte d'entrée (A/B/C, recommandé A).
+- D'éventuels visuels réels pour le moniteur/la tablette (sinon placeholders).
 - Validation des captures à chaque phase.
 - Eventuelles corrections de contenu (textes, projets, liens).
 - La cible de déploiement (GitHub Pages, Netlify, Vercel, autre) et l'URL finale.
