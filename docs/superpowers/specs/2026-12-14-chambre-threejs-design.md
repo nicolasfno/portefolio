@@ -250,7 +250,7 @@ export const artworks = [
 
 La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **porte** dans le style de la chambre, pas un poster. Aucune iframe 3D : c'est du HTML/CSS 3D avec des calques pré-rendus dans Blender.
 
-**Composition** : la porte occupe toute la moitié droite, plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique. Sur mobile, la porte prend tout l'écran.
+**Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique et fait l'autre moitié. Sur mobile, la porte prend tout l'écran.
 
 **Rendu** : bois noyer avec veinage, moulures en creux, charnières laiton, poignée levier, seuil, lumière chaude sous le battant, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
 
