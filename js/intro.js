@@ -11,6 +11,7 @@
 
   halves.forEach(function (half) {
     half.addEventListener('click', function (event) {
+      if (half.hasAttribute('data-door-preview')) return; // la porte gere son propre clic
       if (reduceMotion) return; // pas d'animation : le lien suit normalement
 
       event.preventDefault();

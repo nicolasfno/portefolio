@@ -250,6 +250,8 @@ export const artworks = [
 
 La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **vraie porte 3D**, pas une maquette CSS ni une image générée : un modèle construit dans Blender, avec un bois noyer texturé, du laiton, un cadre mouluré et une lumière calculée. Pour l'accueil, on utilise un **poster + une vidéo courte** de l'ouverture (plus photoréaliste qu'un WebGL supplémentaire, et plus léger). Le même modèle peut resservir en GLB pour la scène three.js.
 
+**Décision** : le style **A (noyer mouluré, poignée laiton)** est retenu. Les posters, la vidéo et l'intégration sont dans `assets/door/` ; la porte est branchée sur `index.html`.
+
 **Composition** : la porte occupe exactement la moitié droite (50 %), plein cadre. La caméra est légèrement décalée pour voir l'épaisseur du cadre, les jambages et le sol en perspective. Le panneau de gauche reste le portfolio classique. Sur mobile, la porte prend tout l'écran.
 
 **Rendu** : bois noyer avec veinage, moulures, charnières laiton, plaque de propreté, poignée levier laiton, serrure, seuil, jambages, linteau, lumière chaude/froide, haze, bloom. Rendu Blender 1080 × 1350 (4:5), Eevee/Cycles.

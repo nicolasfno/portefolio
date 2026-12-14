@@ -1,0 +1,255 @@
+/*
+ * door-preview.css : porte 3D rendue (poster + vidéo) sur l'accueil.
+ * La moitié reste à 50 %, la porte s'entrouvre au survol, la vidéo se lance au clic.
+ */
+
+.split--door .half,
+.split--door:has(.half:hover) .half {
+  flex-grow: 1 !important;
+}
+
+.half--room {
+  background: #08050c;
+  cursor: default;
+}
+
+.door-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #08050c;
+}
+
+.door-preview__still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.door-preview__still img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.door-preview__still--ajar {
+  opacity: 0;
+}
+
+.door-preview__still--open {
+  opacity: 0;
+}
+
+.half--room:hover .door-preview__still--ajar,
+.door-preview:focus-within .door-preview__still--ajar {
+  opacity: 1;
+}
+
+.door-preview__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  background: #08050c;
+}
+
+.door-preview.is-playing .door-preview__video,
+.door-preview.is-finished .door-preview__video {
+  opacity: 1;
+}
+
+.door-preview.is-playing .door-preview__still,
+.door-preview.is-finished .door-preview__still {
+  opacity: 0;
+}
+
+.door-preview.is-open-still .door-preview__still--open {
+  opacity: 1;
+}
+
+.door-preview.is-open-still .door-preview__still--closed,
+.door-preview.is-open-still .door-preview__still--ajar {
+  opacity: 0;
+}
+
+.door-preview__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: transparent;
+  font: inherit;
+}
+
+.door-preview__trigger:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: -6px;
+}
+
+.door-preview__trigger:disabled {
+  cursor: default;
+}
+
+.door-preview.is-playing .door-preview__trigger,
+.door-preview.is-finished .door-preview__trigger {
+  pointer-events: none;
+}
+
+/* Le titre du bas est décoratif : il ne doit pas voler les clics de la porte. */
+.half--room .half__info {
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.half--room.is-engaged .half__info {
+  opacity: 0 !important;
+}
+
+.door-preview__welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 55% 48%, rgba(8, 5, 12, 0.55), transparent 58%),
+    linear-gradient(to top, rgba(8, 5, 12, 0.94) 0%, rgba(8, 5, 12, 0.22) 62%, transparent 82%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.door-preview.is-finished .door-preview__welcome {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.door-preview__kicker {
+  margin: 0 0 0.8rem;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.door-preview__title {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.8rem);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #f5f2ff;
+  text-shadow: 0 4px 34px rgba(0, 0, 0, 0.5);
+}
+
+.door-preview__title em {
+  color: #c4b5fd;
+  font-style: normal;
+}
+
+.door-preview__text {
+  max-width: 28ch;
+  margin: 1rem 0 1.2rem;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #b6aecb;
+}
+
+.door-preview__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.door-preview__enter {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  box-shadow: 0 0 34px rgba(139, 92, 246, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.door-preview__enter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 46px rgba(139, 92, 246, 0.62);
+}
+
+.door-preview__enter:focus-visible,
+.door-preview__close:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+.door-preview__close {
+  padding: 0.62rem 0.8rem;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #a79fbd;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .door-preview__title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .door-preview__text {
+    font-size: 0.76rem;
+    margin: 0.8rem 0 1rem;
+  }
+
+  .door-preview__welcome {
+    padding: 1.2rem;
+  }
+
+  .door-preview__actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-preview__still,
+  .door-preview__video,
+  .door-preview__welcome,
+  .half--room .half__info {
+    transition-duration: 0.01ms !important;
+  }
+}

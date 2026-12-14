@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nicolas Fino - Bienvenue</title>
   <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/door-preview.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <main class="split" id="split">
+  <main class="split split--door" id="split">
 
     <!-- Moitie gauche : portfolio classique (apercu = la vraie page) -->
     <a class="half half--classic" href="classic.html">
@@ -19,14 +23,42 @@
       </div>
     </a>
 
-    <!-- Moitie droite : chambre 3D (apercu = la vraie scene) -->
-    <a class="half half--room" href="room.html">
-      <iframe class="half__preview" src="room.html?preview" title="Apercu de la chambre 3D" tabindex="-1" aria-hidden="true"></iframe>
+    <!-- Moitie droite : la porte vers la chambre 3D (rendu Blender) -->
+    <div class="half half--room" data-door-preview>
+      <div class="door-preview" id="door-preview">
+        <picture class="door-preview__still door-preview__still--closed">
+          <source srcset="assets/door/door-A-closed.webp" type="image/webp">
+          <img src="assets/door/door-A-closed.jpg" alt="Porte fermée de ma chambre">
+        </picture>
+        <picture class="door-preview__still door-preview__still--ajar" aria-hidden="true">
+          <source srcset="assets/door/door-A-ajar.webp" type="image/webp">
+          <img src="assets/door/door-A-ajar.jpg" alt="">
+        </picture>
+        <picture class="door-preview__still door-preview__still--open" aria-hidden="true">
+          <source srcset="assets/door/door-A-open.webp" type="image/webp">
+          <img src="assets/door/door-A-open.jpg" alt="">
+        </picture>
+        <video class="door-preview__video" id="door-video" muted playsinline preload="none"
+               poster="assets/door/door-A-ajar.jpg" aria-hidden="true">
+          <source src="assets/door/door-A-opening.mp4" type="video/mp4">
+        </video>
+        <button class="door-preview__trigger" id="door-trigger" type="button"
+                aria-label="Ouvrir la porte de ma chambre"></button>
+        <div class="door-preview__welcome" id="door-welcome" aria-hidden="true">
+          <p class="door-preview__kicker">Vous êtes attendu</p>
+          <p class="door-preview__title">Bienvenue<br>dans ma <em>chambre.</em></p>
+          <p class="door-preview__text">Un atelier d'artiste-gamer, la nuit.</p>
+          <div class="door-preview__actions">
+            <a class="door-preview__enter" id="door-enter" href="room.html">Entrer</a>
+            <button class="door-preview__close" id="door-close" type="button">Refermer</button>
+          </div>
+        </div>
+      </div>
       <div class="half__info">
         <span class="half__label">Explorer ma chambre</span>
-        <span class="half__desc">Une pièce 3D à explorer, mes projets sont dans les objets</span>
+        <span class="half__desc">Une porte à ouvrir, une pièce 3D à explorer.</span>
       </div>
-    </a>
+    </div>
 
     <!-- Message d'accueil : au-dessus, disparait tout seul -->
     <div class="welcome">
@@ -36,6 +68,7 @@
 
   </main>
 
+  <script src="js/door-preview.js"></script>
   <script src="js/intro.js"></script>
 </body>
 </html>
