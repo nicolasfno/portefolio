@@ -260,16 +260,16 @@ La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'a
 
 - **Repos** : poster de la porte fermée (WebP) + label « Explorer ma chambre ».
 - **Survol / focus** : poster de la porte entrouverte (~9°), filet de lumière, poignée qui s'incline légèrement.
-- **Clic / Entrée** : lecture de la **vidéo** (~3,0 s) : la poignée descend d'abord (~0,3 s), puis la porte s'ouvre, la caméra avance et **franchit le seuil** vers 2,5 s. La vidéo s'arrête juste après le passage.
-- **Fondu au seuil** : dès que la caméra franchit la porte (~0,58 s avant la fin de la vidéo), un voile sombre monte en 0,6 s et « Bienvenue dans ma chambre » apparaît par-dessus. À la fin de la vidéo l'écran est noir : on ne voit pas la pièce simplifiée du rendu, ce qui évite la rupture avec la vue isométrique de `room.html`. Après 1,4 s, fondu vers `room.html`. Le bouton « Entrer » permet d'y aller tout de suite ; « Refermer » ou Échap annule et remet la porte fermée.
-- **Échap / Refermer** : retour au poster fermé, la vidéo s'arrête et l'enchaînement automatique est annulé.
+- **Clic / Entrée** : lecture de la **vidéo** (~3,0 s) : la poignée descend d'abord (~0,3 s), puis la porte s'ouvre, la caméra avance vers le seuil. La vidéo s'arrête juste après le passage.
+- **Fondu au seuil** : dès que la caméra approche et franchit la porte (~1,45 s avant la fin de la vidéo, soit vers 1,55 s), un voile sombre monte en 0,6 s et « Bienvenue dans ma chambre » apparaît par-dessus. L'écran est noir avant que la pièce simplifiée du rendu ne devienne visible : pas de rupture avec la vue isométrique de `room.html`. **Aucune navigation automatique** : le visiteur garde tout son temps pour cliquer sur « Entrer » (ou « Refermer » / Échap pour annuler et revenir à la porte fermée).
+- **Échap / Refermer** : retour au poster fermé, la vidéo s'arrête, le message disparaît.
 
 Technique :
 
 - Modèle Blender : porte, cadre, architrave, seuil, poignée levier, charnières, pièce derrière la porte. Textures PBR (bois noyer Poly Haven, laiton), lumières area/spot, haze volumétrique.
 - Animation Blender : le levier pivote vers le bas **avant** l'ouverture, puis le battant tourne sur ses gonds ; la caméra avance ensuite à travers l'ouverture (track-to sur une cible animée) et s'arrête juste après le seuil. Rendu 72 frames à 24 fps, 1080 × 1350.
 - Intégration : `<video muted playsinline preload="none" poster="...">`, posters WebP/JPEG (40-90 Ko), vidéo H.264 ~543 Ko chargée au clic. Fallback poster ouvert + message si la vidéo échoue.
-- Enchaînement : `timeupdate` déclenche le voile (`is-entering`) et le message quand `duration - currentTime <= 0,58 s` ; à la fin de la vidéo l'écran est déjà noir ; le JS navigue vers `room.html` après 1,4 s. `Refermer` / Échap annulent le timer et retirent le voile.
+- Enchaînement : `timeupdate` déclenche le voile (`is-entering`) et le message quand `duration - currentTime <= 1,45 s` ; le voile dure 0,6 s et masque la pièce simplifiée avant le passage. Aucun timer de navigation automatique : le clic sur « Entrer » ajoute le fondu puis navigue vers `room.html` après 0,6 s. `Refermer` / Échap retirent le voile et remettent la porte fermée.
 - Aucun WebGL sur l'accueil, aucune iframe 3D. `room.html` est une expérience plein écran séparée avec un lien « Retour au portfolio ».
 - Mobile : tap pour lancer la vidéo et entrer ; pas de survol.
 - Accessibilité : porte = `<button>`, focus visible, Échap, `prefers-reduced-motion` (poster ouvert + message + entrée automatique sans vidéo).
@@ -478,7 +478,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
 - La porte d'accueil est un rendu 3D Blender crédible (poster + vidéo), pas une maquette CSS ni une image générée ; elle reste légère (pas de WebGL sur l'accueil).
 - La vidéo montre la poignée qui descend **avant** l'ouverture de la porte, puis la caméra qui traverse le seuil et entre dans la pièce ; la séquence est fluide et lisible.
-- Le fondu démarre au franchissement du seuil, masque la pièce simplifiée du rendu, et l'arrivée sur la vue isométrique de `room.html` se fait sans rupture ; `Refermer` / Échap annulent l'entrée.
+- Le fondu démarre dès l'approche du seuil et masque la pièce simplifiée du rendu ; l'arrivée sur la vue isométrique de `room.html` se fait uniquement après clic sur « Entrer », sans navigation automatique, et le visiteur a tout le temps de cliquer ; `Refermer` / Échap annulent.
 - Le poster et la vidéo respectent le budget (poster < 250 Ko, vidéo < 2 Mo) et se chargent à la demande.
 - La porte a une vraie profondeur (perspective, jambages, ombre, parallaxe) et ne lit pas comme un aplat 2D.
 
