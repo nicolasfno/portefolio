@@ -241,19 +241,32 @@ export const artworks = [
 - Le nouveau projet vit à la racine avec `package.json`, `vite.config.js`, `src/`.
 - L'ancienne version est conservée intacte sous `room-classic.html` (copie de `room.html` actuelle).
 - `room.html` devient l'expérience Vite **plein écran**, pas la page d'accueil.
-- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche un poster + un bouton « Entrer dans la chambre » qui ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
+- `index.html` reste l'accueil et le sélecteur de versions. La moitié « chambre » ne charge plus la scène : elle affiche une **porte interactive** (CSS 3D + images pré-rendues) qui s'entrouvre au survol et ouvre `room.html` en plein écran. La moitié « classique » garde son iframe live.
 - `classic.html` reste la version portfolio complète (projets, compétences, parcours, contact) et n'est pas modifiée en profondeur.
 - Le double-clic ne fonctionnera plus pour la nouvelle chambre (modules ES + assets) ; c'est le prix de la qualité. La version classique et `room-classic.html` restent disponibles en double-clic.
 - Déploiement : `npm run build` → `dist/`, déployable sur un hébergement statique. Configurer `base` si le site n'est pas à la racine.
 
-### Porte d'entrée : décision B
+### Porte d'entrée : la porte interactive
 
-La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient un poster (image exportée du rendu final) avec un bouton « Entrer dans la chambre » qui ouvre `room.html` en plein écran. Aucune iframe 3D : la scène ne se charge que si le visiteur clique.
+La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **porte** dans le style de la chambre, pas un poster. Aucune iframe 3D : c'est du HTML/CSS 3D avec des calques pré-rendus dans Blender.
 
-- Pourquoi B plutôt que C : pas de double chargement, pas de scène à l'étroit, pas de contrôles qui volent le scroll de l'accueil, et la chambre garde sa composition plein écran.
-- Pourquoi pas A : la chambre ne doit pas devenir la page d'accueil ni l'expérience principale.
-- Le poster est un asset à produire en fin de projet (`public/room-poster.webp`), avec un placeholder dégradé en attendant.
-- `room.html` contient un lien « Retour au portfolio » vers `index.html`.
+États :
+
+- **Repos** : porte fermée, fine lumière sous le battant, label « Explorer ma chambre ».
+- **Survol / focus** : le battant s'entrouvre de ~10-12°, la lumière chaude s'intensifie, la poignée brille. Le curseur indique qu'on peut entrer.
+- **Clic / Entrée** : la porte s'ouvre à ~90° (900 ms), révélant un aperçu chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
+- **Clic sur « Entrer »** : fondu vers le loader de `room.html` ; la scène 3D se charge seulement maintenant.
+- **Échap / clic à côté** : la porte se referme.
+
+Technique :
+
+- La porte est un `<button>` accessible ; l'entrée finale est un `<a href="room.html">`. Sans JS, un lien de secours reste visible.
+- Calques pré-rendus dans Blender : cadre, battant, poignée, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
+- Aucun WebGL sur l'accueil. Poids cible < 600 Ko pour les images de la porte.
+- Mobile : pas de survol ; la porte s'ouvre au tap, puis bouton « Entrer ».
+- `prefers-reduced-motion` : pas d'ouverture au survol ; clic → fondu simple + message.
+
+Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée dans la chambre, garde l'accueil léger, et donne envie de cliquer sans charger la scène 3D. `room.html` contient un lien « Retour au portfolio » vers `index.html`.
 
 ### Navigateurs, fallback et SEO
 
@@ -280,7 +293,7 @@ La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'a
 portefolio/
   index.html
   classic.html
-  room.html                 # nouvelle entrée Vite
+  room.html                 # expérience plein écran (Vite)
   room-classic.html         # ancienne version, intacte
   package.json
   vite.config.js
@@ -317,6 +330,7 @@ portefolio/
       fonts/
   public/
     art/                    # scans de Nicolas
+    door/                   # cadre, battant, poignée, aperçu pré-rendus
   tools/
     blender/
       build_shell.py
@@ -324,6 +338,7 @@ portefolio/
       build_props.py
       bake_lightmap.py
       export_glb.py
+      render_door.py
     art-atlas.mjs
   docs/
     superpowers/specs/2026-12-14-chambre-threejs-design.md
@@ -340,7 +355,8 @@ portefolio/
 3. **Textures PBR** : HDRI sombre et textures CC0 (Poly Haven, ambientCG) pour bois, tissu, papier, métal, mur. Normal/roughness/AO.
 4. **Dessins** : atlas 2K/4K, cartes individuelles avec UVs, matière papier. Placeholders remplaçables.
 5. **Optimisation** : `gltf-transform` pour Draco/meshopt + KTX2, suppression des nodes inutiles, compression des textures, validation des tailles.
-6. **Chargement** : précharger la coque, la lumière et les assets critiques ; charger les props secondaires et les dessins en progressif. Loader avec progression réelle.
+6. **Porte d'accueil** : rendu Blender en calques (cadre, battant, poignée, aperçu de la pièce), export WebP transparent, intégration CSS 3D. Poids cible < 600 Ko.
+7. **Chargement** : précharger la coque, la lumière et les assets critiques ; charger les props secondaires et les dessins en progressif. Loader avec progression réelle.
 
 ## 8. Architecture logicielle
 
@@ -393,7 +409,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - Loader, intro, hotspots, panneaux, toggle, clavier, mobile.
 - Transitions caméra, focus, retour.
-- Intégration de l'accueil : la moitié chambre de `index.html` devient un poster + bouton « Entrer dans la chambre » ; plus d'iframe 3D.
+- Intégration de l'accueil : la moitié chambre de `index.html` devient une porte interactive (survol, ouverture, message « Bienvenue dans ma chambre », bouton « Entrer ») ; plus d'iframe 3D.
 - **Validation** : parcours complet accueil → chambre → retour, desktop + mobile, aucun clic mort.
 
 ### Phase 5 — Finition, vrais dessins, performance
@@ -432,7 +448,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - Les scans/photos de ses dessins (pas urgents : placeholders en attendant).
 - D'éventuels visuels réels pour le moniteur/la tablette (sinon placeholders).
-- Validation du poster d'accueil (image du rendu final) avant intégration.
+- Validation de la porte d'accueil (rendu + interaction survol/ouverture) avant intégration.
 - Validation des captures à chaque phase.
 - Eventuelles corrections de contenu (textes, projets, liens).
 - La cible de déploiement (GitHub Pages, Netlify, Vercel, autre) et l'URL finale.
@@ -449,7 +465,8 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - 60 fps desktop, mobile stable, chargement < 8 Mo critiques.
 - Les vrais dessins peuvent être intégrés sans refonte.
 - La version classique en double-clic reste disponible.
-- L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant le clic « Entrer ».
+- L'accueil reste le portfolio principal : la chambre est un bonus, et la scène 3D ne se charge pas avant l'ouverture de la porte et le clic « Entrer ».
+- La porte d'accueil s'entrouvre au survol, donne envie d'entrer, et reste légère (pas de WebGL sur l'accueil).
 
 ## 14. Annexe — références
 
