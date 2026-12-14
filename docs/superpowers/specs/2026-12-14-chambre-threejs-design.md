@@ -250,11 +250,15 @@ export const artworks = [
 
 La chambre reste un **bonus**, pas le cœur du portfolio. `index.html` reste l'accueil. La moitié droite devient une **porte** dans le style de la chambre, pas un poster. Aucune iframe 3D : c'est du HTML/CSS 3D avec des calques pré-rendus dans Blender.
 
+**Composition** : la porte occupe toute la moitié droite, plein cadre, pas une petite porte centrée dans un mur. Le bord droit et le haut sont le cadre ; le battant est pleine hauteur, la poignée est grande, le seuil est au sol. On est devant la porte, comme dans un couloir. Le panneau de gauche reste le portfolio classique. Sur mobile, la porte prend tout l'écran.
+
+**Rendu** : bois noyer avec veinage, moulures en creux, charnières laiton, poignée levier, seuil, lumière chaude sous le battant, poussière, vignette. Le rendu final est fait dans Blender ; la maquette CSS sert à valider l'interaction et la composition.
+
 États :
 
 - **Repos** : porte fermée, fine lumière sous le battant, label « Explorer ma chambre ».
-- **Survol / focus** : le battant s'entrouvre de ~10-12°, la lumière chaude s'intensifie, la poignée brille. Le curseur indique qu'on peut entrer.
-- **Clic / Entrée** : la porte s'ouvre à ~90° (900 ms), révélant un aperçu chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
+- **Survol / focus** : le battant s'entrouvre de ~14-16°, la lumière chaude s'intensifie, un filet de lumière apparaît sur la tranche, la poignée brille. Le curseur indique qu'on peut entrer.
+- **Clic / Entrée** : la porte s'ouvre à ~88-90° (1 s), s'efface presque, révélant un aperçu large et chaud/violet de la pièce et le message « Bienvenue dans ma chambre ». Un bouton « Entrer » apparaît dans l'embrasure.
 - **Clic sur « Entrer »** : fondu vers le loader de `room.html` ; la scène 3D se charge seulement maintenant.
 - **Échap / clic à côté** : la porte se referme.
 
@@ -262,6 +266,7 @@ Technique :
 
 - La porte est un `<button>` accessible ; l'entrée finale est un `<a href="room.html">`. Sans JS, un lien de secours reste visible.
 - Calques pré-rendus dans Blender : cadre, battant, poignée, aperçu de la pièce. Le battant tourne en CSS 3D (`transform-origin: left`, `rotateY`), avec une ombre qui suit.
+- Le panneau de droite affiche un aperçu de la pièce (rendu Blender large) derrière le battant ; il est révélé à l'ouverture.
 - Aucun WebGL sur l'accueil. Poids cible < 600 Ko pour les images de la porte.
 - Mobile : pas de survol ; la porte s'ouvre au tap, puis bouton « Entrer ».
 - `prefers-reduced-motion` : pas d'ouverture au survol ; clic → fondu simple + message.
