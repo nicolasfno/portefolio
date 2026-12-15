@@ -129,6 +129,16 @@ function makeDrawingWall(g, m) {
   root.rotation.y = Math.PI / 2;
   g.add(root);
 
+  // graff mural sur la brique, derrière les feuilles punaisées
+  plane(root, [3.15, 2.65], [0, 0.05, -0.02], m.graffiti, { cast: false, receive: false, name: 'graffiti-mural' });
+
+  // enseignes néon sur le mur gauche
+  plane(g, [1.42, 0.56], [-5.405, 4.08, 2.35], m.neonPlay, { rot: [0, Math.PI / 2, 0], receive: false, name: 'neon-play' });
+  plane(g, [0.88, 0.88], [-5.405, 3.42, 0.18], m.neonDiamond, { rot: [0, Math.PI / 2, 0], receive: false, name: 'neon-diamond' });
+
+  // néon cloud peint sur le sol devant l'atelier
+  plane(g, [2.55, 1.72], [-1.85, 0.045, 3.02], m.floorCloud, { rot: [-Math.PI / 2, 0, 0.12], receive: false, name: 'floor-cloud' });
+
   const cols = 4;
   const rows = 4;
   const cells = Array.from({ length: cols * rows }, (_, i) => i);
@@ -227,18 +237,30 @@ function makeLounge(g, m) {
     for (const x of [4.55, 4.95]) cyl(g, 0.025, 0.02, 0.08, [x, 0.04, z], m.brass, { segments: 12 });
   }
 
-  // table basse
-  rbox(g, [1.25, 0.055, 0.65], 0.02, [3.08, 0.38, 1.82], m.oakDark);
-  for (const x of [2.52, 3.64]) for (const z of [1.55, 2.09]) box(g, [0.04, 0.36, 0.04], [x, 0.18, z], m.steel);
-  // livres + tasse
-  box(g, [0.34, 0.045, 0.26], [2.92, 0.43, 1.78], m.fabricDark, { rot: [0, 0.1, 0] });
-  box(g, [0.29, 0.04, 0.22], [2.93, 0.47, 1.78], m.paperKraft, { rot: [0, -0.08, 0] });
-  cyl(g, 0.045, 0.04, 0.09, [3.42, 0.455, 1.7], m.paper, { segments: 20 });
+  // table basse ronde en pierre sombre
+  cyl(g, 0.66, 0.66, 0.065, [3.08, 0.4, 1.82], m.oakDark, { segments: 44, name: 'coffee-table' });
+  cyl(g, 0.07, 0.07, 0.37, [3.08, 0.2, 1.82], m.steel, { segments: 16 });
+  cyl(g, 0.34, 0.38, 0.035, [3.08, 0.018, 1.82], m.steel, { segments: 36 });
+  // livres + tasse + bougie
+  box(g, [0.34, 0.045, 0.26], [2.86, 0.46, 1.72], m.fabricDark, { rot: [0, 0.25, 0] });
+  box(g, [0.29, 0.04, 0.22], [2.87, 0.5, 1.72], m.paperKraft, { rot: [0, -0.05, 0] });
+  cyl(g, 0.045, 0.04, 0.09, [3.4, 0.48, 1.64], m.paper, { segments: 20 });
+  cyl(g, 0.05, 0.05, 0.1, [3.12, 0.485, 2.06], m.paper, { segments: 20 });
+  sphere(g, 0.026, [3.12, 0.56, 2.06], m.warmGlow, { seg: 12, rings: 8, cast: false });
+
   // lampe sur pied près du canapé
   cyl(g, 0.16, 0.18, 0.035, [4.95, 0.02, 0.48], m.steel, { segments: 24 });
   cyl(g, 0.022, 0.022, 1.55, [4.95, 0.8, 0.48], m.steel, { segments: 16 });
   cyl(g, 0.16, 0.26, 0.3, [4.95, 1.68, 0.48], m.black, { open: true, segments: 24 });
   sphere(g, 0.07, [4.95, 1.6, 0.48], m.warmGlow, { seg: 18, rings: 12, cast: false });
+
+  // lustre anneau néon au-dessus du salon
+  torus(g, 0.42, 0.026, [3.08, 2.92, 1.82], m.neonWarmWhite, [Math.PI / 2, 0, 0]);
+  torus(g, 0.42, 0.07, [3.08, 2.92, 1.82], new THREE.MeshBasicMaterial({ color: 0xffe6bf, transparent: true, opacity: 0.10, toneMapped: false }), [Math.PI / 2, 0, 0]);
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2;
+    tubeBetween(g, [3.08 + Math.cos(a) * 0.4, 2.92, 1.82 + Math.sin(a) * 0.4], [3.08 + Math.cos(a) * 0.12, 4.9, 1.82 + Math.sin(a) * 0.12], 0.006, m.black, { cast: false });
+  }
 }
 
 function makeDesk(g, m) {
@@ -371,6 +393,89 @@ function makeShelfDecor(g, m) {
   box(g, [0.3, 0.045, 0.22], [3.32, 0.925, -3.6], m.fabric, { rot: [0, 0.06, 0] });
 }
 
+function makeKitchen(g, m) {
+  // bar / kitchenette sur le bord avant droit
+  rbox(g, [2.75, 0.88, 0.62], 0.02, [3.82, 0.44, 3.68], m.oakDark, { name: 'bar-base' });
+  rbox(g, [2.86, 0.065, 0.7], 0.018, [3.82, 0.925, 3.68], m.concreteColumn, { name: 'bar-top' });
+
+  // façades de placards côté caméra
+  for (let i = 0; i < 4; i++) {
+    const x = 2.76 + i * 0.66;
+    rbox(g, [0.58, 0.68, 0.03], 0.015, [x + 0.33, 0.44, 3.995], m.plasterDark, { cast: false });
+    box(g, [0.02, 0.2, 0.025], [x + 0.55, 0.5, 4.02], m.brass, { cast: false });
+  }
+
+  // évier + robinet
+  rbox(g, [0.5, 0.018, 0.36], 0.02, [2.95, 0.962, 3.62], m.steel, { cast: false });
+  tubeBetween(g, [2.95, 0.95, 3.78], [2.95, 1.14, 3.78], 0.014, m.steel);
+  tubeBetween(g, [2.95, 1.14, 3.78], [2.95, 1.14, 3.62], 0.014, m.steel);
+
+  // machine à café
+  rbox(g, [0.34, 0.38, 0.34], 0.02, [4.15, 1.17, 3.66], m.steel);
+  box(g, [0.26, 0.09, 0.2], [4.15, 1.39, 3.66], m.black, { cast: false });
+  box(g, [0.24, 0.018, 0.02], [4.15, 1.04, 3.84], m.neonCyan, { cast: false });
+  cyl(g, 0.035, 0.03, 0.08, [4.15, 1.01, 3.55], m.paper, { segments: 16 });
+
+  // planche, bocaux, bouteilles, tasse
+  box(g, [0.36, 0.028, 0.24], [3.55, 0.972, 3.66], m.oak, { cast: false });
+  cyl(g, 0.055, 0.06, 0.2, [3.52, 1.08, 3.68], m.plant, { segments: 16 });
+  cyl(g, 0.045, 0.05, 0.24, [3.72, 1.1, 3.72], m.terracotta, { segments: 16 });
+  cyl(g, 0.032, 0.032, 0.26, [4.58, 1.1, 3.74], m.plant, { segments: 12 });
+  cyl(g, 0.032, 0.032, 0.22, [4.68, 1.08, 3.64], m.terracotta, { segments: 12 });
+  cyl(g, 0.045, 0.04, 0.09, [3.0, 1.01, 3.5], m.paper, { segments: 16 });
+
+  // placard bas / frigo à droite du bar
+  rbox(g, [0.6, 1.42, 0.64], 0.025, [5.12, 0.71, 3.7], m.oakDark, { name: 'bar-cabinet' });
+  rbox(g, [0.5, 0.56, 0.02], 0.012, [5.12, 1.02, 4.025], m.plasterDark, { cast: false });
+  rbox(g, [0.5, 0.56, 0.02], 0.012, [5.12, 0.4, 4.025], m.plasterDark, { cast: false });
+  box(g, [0.02, 0.2, 0.025], [4.9, 1.07, 4.05], m.brass, { cast: false });
+  box(g, [0.02, 0.2, 0.025], [4.9, 0.45, 4.05], m.brass, { cast: false });
+  box(g, [0.56, 0.022, 0.022], [5.12, 1.43, 4.0], m.neonCyan, { cast: false });
+  const magnets = [[5.12, 1.22, 0.1, 0.08, m.neonPink], [5.25, 1.06, 0.07, 0.1, m.neonCyan], [5.08, 0.92, 0.09, 0.06, m.paperKraft], [5.26, 0.34, 0.08, 0.08, m.plant]];
+  magnets.forEach((mm) => box(g, [mm[2], mm[3], 0.01], [mm[0], mm[1], 4.045], mm[4], { cast: false }));
+
+  // tabourets de bar
+  for (const x of [2.55, 3.25, 3.95]) {
+    cyl(g, 0.2, 0.2, 0.075, [x, 0.72, 3.08], m.leather, { segments: 28 });
+    cyl(g, 0.035, 0.04, 0.68, [x, 0.37, 3.08], m.steel, { segments: 16 });
+    cyl(g, 0.18, 0.2, 0.03, [x, 0.018, 3.08], m.steel, { segments: 24 });
+    torus(g, 0.16, 0.014, [x, 0.24, 3.08], m.steelLight, [Math.PI / 2, 0, 0]);
+  }
+
+  // suspension au-dessus du bar
+  makePendant(g, m, 3.42, 2.68, 3.45);
+}
+
+function makeArcade(g, m) {
+  const a = new THREE.Group();
+  a.position.set(-3.3, 0, -1.72);
+  a.rotation.y = 0.28;
+  g.add(a);
+
+  rbox(a, [0.68, 1.5, 0.64], 0.03, [0, 0.77, 0], m.plasterDark, { name: 'arcade-body' });
+  // flancs et liserés néon
+  box(a, [0.025, 1.08, 0.035], [-0.335, 0.86, 0.325], m.neonPink, { cast: false });
+  box(a, [0.025, 1.08, 0.035], [0.335, 0.86, 0.325], m.neonCyan, { cast: false });
+  // écran
+  rbox(a, [0.58, 0.46, 0.05], 0.02, [0, 1.2, 0.32], m.black);
+  plane(a, [0.5, 0.38], [0, 1.2, 0.35], m.screenGaming, { receive: false, name: 'arcade-screen' });
+  // marquee
+  rbox(a, [0.58, 0.22, 0.06], 0.02, [0, 1.62, 0.31], m.black);
+  plane(a, [0.5, 0.25], [0, 1.62, 0.345], m.neonPlay, { receive: false });
+  // panneau de contrôle
+  const cp = rbox(a, [0.64, 0.075, 0.34], 0.02, [0, 0.98, 0.46], m.black);
+  cp.rotation.x = 0.22;
+  cyl(a, 0.013, 0.013, 0.13, [-0.12, 1.07, 0.48], m.steel, { segments: 8, rot: [0.15, 0, 0] });
+  sphere(a, 0.036, [-0.12, 1.15, 0.46], m.neonPink, { seg: 14, rings: 10 });
+  for (let i = 0; i < 4; i++) {
+    sphere(a, 0.03, [0.0 + i * 0.075, 1.045, 0.5], i % 2 ? m.neonCyan : m.neonPink, { seg: 12, rings: 8 });
+  }
+  // monnayeur
+  rbox(a, [0.25, 0.26, 0.025], 0.015, [0, 0.42, 0.33], m.steel, { cast: false });
+  box(a, [0.12, 0.025, 0.02], [0, 0.47, 0.345], m.neonCyan, { cast: false });
+  box(a, [0.04, 0.06, 0.02], [0.07, 0.37, 0.345], m.black, { cast: false });
+}
+
 export function createFurniture(scene, m) {
   const g = new THREE.Group();
   g.name = 'furniture';
@@ -383,6 +488,8 @@ export function createFurniture(scene, m) {
   makeCorkboard(g, m);
   makeEasel(g, m);
   makeLounge(g, m);
+  makeKitchen(g, m);
+  makeArcade(g, m);
   makeShelfDecor(g, m);
 
   // suspensions Edison au-dessus du bureau

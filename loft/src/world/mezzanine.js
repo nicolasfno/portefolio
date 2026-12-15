@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cyl, tubeBetween } from './builders.js';
+import { box, cyl, sphere, tubeBetween } from './builders.js';
 import { DIM } from './dims.js';
 
 export function createMezzanine(scene, m) {
@@ -48,6 +48,19 @@ export function createMezzanine(scene, m) {
   box(g, [0.055, 0.055, d - 0.1], [railX, railY, cz], m.steel);
   for (const yy of [0.3, 0.62]) {
     box(g, [0.018, 0.018, d - 0.1], [railX, M.y + yy, cz], m.steelLight);
+  }
+
+  // guirlande de petites ampoules chaudes sur la rambarde avant
+  let prevBulb = null;
+  const bulbs = 11;
+  for (let i = 0; i < bulbs; i++) {
+    const t = i / (bulbs - 1);
+    const x = railX0 + (railX1 - railX0) * t;
+    const sag = 0.05 + Math.sin(Math.PI * t) * 0.13;
+    const p = [x, railY - 0.035 - sag, railZ + 0.045];
+    sphere(g, 0.03, p, m.warmGlow, { seg: 10, rings: 8, cast: false });
+    if (prevBulb) tubeBetween(g, prevBulb, p, 0.006, m.black, { cast: false });
+    prevBulb = p;
   }
 
   // escalier droit le long du mur gauche

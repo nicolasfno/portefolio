@@ -36,10 +36,10 @@ scene.background = new THREE.Color(0x08050c);
 scene.fog = new THREE.FogExp2(0x08050c, 0.008);
 
 const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 90);
-camera.position.set(11.6, 10.4, 14.2);
+camera.position.set(12.1, 10.8, 14.8);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0.1, 1.7, -0.55);
+controls.target.set(0.1, 1.55, -0.4);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.enablePan = false;
@@ -185,7 +185,8 @@ async function init() {
 
 init().catch((error) => {
   console.error(error);
+  window.__loftError = error && error.stack ? error.stack : String(error);
   if (loader) {
-    loader.querySelector('.loader__text').textContent = 'Erreur de chargement du loft.';
+    loader.querySelector('.loader__text').textContent = 'Erreur : ' + (error && error.message ? error.message : error);
   }
 });

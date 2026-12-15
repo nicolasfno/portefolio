@@ -12,6 +12,9 @@ Inspirations fournies par Nicolas :
 
 - `C:\Users\nicol\Pictures\Predator\loft-de-style-industriel-avec-balcon-intérieur-rendu-3d.webp` — verrière inclinée, brique, mezzanine acier, escalier bois, canapé cuir, plantes, lumière chaude.
 - `C:\Users\nicol\Pictures\Predator\loft-industriel-chic-800x530.webp` — grande verrière acier toute hauteur, vue ville, poutres bois/acier, béton, mezzanine, mur de cadres, ampoules Edison, ambiance industriel chic.
+- `C:\Users\nicol\Pictures\Predator\e62ac0718efe443a8ca3d82adcc88fa0.webp` — loft très sombre et cinématographique : verrière noire sur la ville, mezzanine acier/escalier, canapé cuir, contraste chaud/froid.
+- `C:\Users\nicol\Pictures\Predator\fcc6161b415040f92b544358165e7881.webp` — volume industriel sombre : colonnes et poutres acier, grand canapé Chesterfield, table basse ronde, lustre anneau néon, verrière ville, câbles et gaines.
+- `C:\Users\nicol\Pictures\Predator\5c29014022099cd5afb650b5168cc335.webp` — diorama isométrique riche : brique + street art, escalier métal, mezzanine chambre avec néon « PLAY », salon cuir, cuisine/bar, borne d'arcade, néon cloud au sol, plantes et objets accumulés.
 
 Le prototype actuel (`room.html`) a déjà la bonne structure : une chambre en coupe, des hotspots, des panneaux, des modèles GLB et une boucle de rendu. Il plafonne à cause de :
 
@@ -77,7 +80,7 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 | Béton | béton ciré sombre | `#2A2730` |
 | Ville nuit | bleu froid | `#2B3F66` |
 
-Règle : **deux teintes de néon maximum + une lumière chaude**. Le violet et le cyan restent des accents ; la lampe, le bois et le papier portent la chaleur. « Deux néons » veut dire deux couleurs, pas deux objets : on peut avoir plusieurs rubans/tubes violet et cyan, mais tout le RGB (PC, clavier, manette) est verrouillé sur ces deux teintes. Pas d'arc-en-ciel.
+Règle : **deux teintes principales (violet + cyan) + une lumière chaude**. Le violet et le cyan pilotent l'éclairage et le RGB (PC, clavier, manette verrouillés sur ces deux teintes). Une touche de **magenta/rose** (`#FF5AD8`) est autorisée uniquement dans les enseignes néon et le street art (PLAY, diamant, cloud), pas comme troisième éclairage général. La lampe, le bois, le papier et le cuir portent la chaleur. Pas d'arc-en-ciel.
 
 ### Matières
 
@@ -157,6 +160,17 @@ Transition : 1,2 s, les lumières se croisent, les textures d'écran se fondent,
 | `gaming` (nouveau) | Coin gaming sous la mezzanine (PC, casque, manette, néons) |
 
 Les noms et contenus des hotspots existants restent ceux de `Profile` / `RoomContent` ; on ajoute `gaming` et on adapte les points de vue caméra.
+
+### Style v2 — industriel sombre, street art et diorama habité
+
+La v2 se rapproche des trois dernières inspirations : plus sombre, plus dense, plus « lieu de vie » qu'un showroom.
+
+- **Ambiance** : acier noir, brique patinée, sol bois très sombre + béton ciré, cuir cognac, néons rose/violet/cyan, ampoules chaudes. La ville passe en **crépuscule** (ciel violet, horizon orange/rosé, fenêtres allumées) pour donner de la profondeur et un contre-jour chaud/froid.
+- **Architecture** : colonnes acier aux extrémités de la verrière, poutres et traverses, grosse gaine de ventilation au-dessus de la mezzanine, tuyauteries et goulottes le long du mur brique, cap de béton sur les murs coupés.
+- **Street art & néons** : graff mural coloré derrière le mur de dessins, néon **PLAY** (magenta) sur le mur gauche, néon **NF.** sur la brique du fond, diamant néon, néon **cloud** peint au sol devant l'atelier, guirlande d'ampoules sur la rambarde de la mezzanine.
+- **Mobilier & zones** : cuisine/bar sur le bord avant droit (plan de travail sombre, évier, machine à café, placards, bocaux, tabourets, placard à magnets), borne d'arcade sous la mezzanine, table basse ronde, lustre anneau néon chaud au-dessus du salon, canapé cuir, tapis sombre, plantes supplémentaires, livres et objets.
+- **Lumière** : ambiance abaissée, contraste renforcé, néons et enseignes en accents, ampoules chaudes (suspensions, lustre anneau, guirlande, bar), fill crépusculaire de la verrière. Les modes Création/Gaming conservent la même géométrie et pilotent lumières, émissions et bloom.
+- **Lisibilité** : malgré la densité, le bureau, la mezzanine, le mur de dessins, le coin gaming et le bar doivent rester identifiables depuis la caméra d'ensemble ; les hotspots restent projetés et cliquables.
 
 ## 4. Expérience et interface
 
@@ -518,6 +532,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - En une capture, on comprend « artiste + gamer » sans lire un mot.
 - Le loft est immédiatement lisible comme un **loft-atelier industriel nocturne** : grande verrière sur la ville, mezzanine, brique, acier, bois, zones bureau / gaming / art.
+- Le style v2 correspond aux inspirations sombres/street-art : brique + graff mural, néons PLAY / diamant / cloud, bar-cuisine et borne d'arcade, lustre anneau, ville crépusculaire, colonnes et gaines acier.
 - La pièce est chaude, habitée, avec des néons dosés ; elle ne ressemble ni à un showroom ni à un entrepôt froid.
 - La verrière donne la ville de nuit et un contre-jour bleu/froid sans laver la scène ; le contraste avec les lampes chaudes et les néons fonctionne.
 - Le coin gaming sous la mezzanine et le mur de dessins sur la brique restent visibles dans la vue isométrique.
@@ -540,5 +555,5 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - Three.js Journey, chapitres « Lights », « Shadows », « Haunted House », « Environment map », « Realistic render », « Post-processing », « Portal Scene ».
 - Three.js Journey WebGPU/TSL, pour la direction future (non utilisée en v1).
 - Moodboard local : `.superpowers/brainstorm/1119-1797253842/content/01-planche.html` (non commité).
-- Inspirations loft : `C:\Users\nicol\Pictures\Predator\loft-de-style-industriel-avec-balcon-intérieur-rendu-3d.webp` et `C:\Users\nicol\Pictures\Predator\loft-industriel-chic-800x530.webp`.
+- Inspirations loft : `C:\Users\nicol\Pictures\Predator\loft-de-style-industriel-avec-balcon-intérieur-rendu-3d.webp`, `C:\Users\nicol\Pictures\Predator\loft-industriel-chic-800x530.webp`, `C:\Users\nicol\Pictures\Predator\e62ac0718efe443a8ca3d82adcc88fa0.webp`, `C:\Users\nicol\Pictures\Predator\fcc6161b415040f92b544358165e7881.webp`, `C:\Users\nicol\Pictures\Predator\5c29014022099cd5afb650b5168cc335.webp`.
 - Porte d'accueil : `docs/superpowers/specs/` + `assets/door/` + scripts Blender dans `.superpowers/blender-door/` (à déplacer dans `tools/blender/` lors de la phase assets).

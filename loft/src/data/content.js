@@ -163,4 +163,4 @@ export const HOTSPOT_VIEWS = {
   gaming: { position: [-0.8, 2.8, 1.8], target: [-4.5, 1.05, -2.45] }
 };
 
-export const OVERVIEW = { position: [11.6, 10.4, 14.2], target: [0.1, 1.7, -0.55] };
+export const OVERVIEW = { position: [12.1, 10.8, 14.8], target: [0.1, 1.55, -0.4] };
