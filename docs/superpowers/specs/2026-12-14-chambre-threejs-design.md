@@ -170,6 +170,7 @@ Décisions prises après la première version 3D du loft complet :
 - **Dessous de mezzanine = coin dessin** : bureau avec grande tablette graphique inclinée, planche à dessin sur chevalet, pinboard de recherches, rangements d'art, lampe d'atelier et tabouret. Le coin gaming qui s'y trouvait a été retiré.
 - **Bureau face à la verrière = coin codeur/gaming** : moniteur principal avec éditeur de code, écran vertical avec jeu rétro, clavier RGB, casque, micro, manette, souris, tour PC vitrée et chaise gaming. La borne d'arcade longe la verrière, à côté du bureau.
 - **Plantes refaites** : monstera avec feuilles découpées et tiges courbes, sansevieria, pothos suspendu sous la mezzanine, succulentes sur la table basse et le bureau. Feuilles en volume, plis, variations de verts, pots céramique et terre.
+- **Escalier corrigé** : les limons et la main courante étaient inclinés dans le sens inverse des marches (effet croisé et flottant). Ils suivent maintenant la pente, avec des limons acier fins, des contremarches bois, un garde-corps à balustres fins et des poteaux d'about aux deux extrémités.
 - Le mur de dessins, le chevalet de présentation, la ville crépusculaire et le bar restent inchangés.
 
 ## 4. Expérience et interface
