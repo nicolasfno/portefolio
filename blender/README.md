@@ -4,13 +4,19 @@
 
 C'est la version correspondant au rendu v3 : coin dessin sous la mezzanine, bureau codeur/gaming près de la verrière, plantes retravaillées et escalier corrigé.
 
+**Aperçu :** `blender/apercu.jpg` (image du rendu v3).
+
 ## Ouvrir le fichier
 
 1. Lancer **Blender 5.3.1**.
 2. `File > Open`.
 3. Choisir `blender/loft-atelier.blend`.
 
-Le fichier contient aussi un bloc de texte **`LIRE-MOI`** avec l'essentiel des instructions (éditeur de texte dans Blender).
+Le fichier s'ouvre **en vue caméra** et en **Material Preview**. Si tu as tourné la vue et veux revenir au cadrage du rendu, appuie sur `0` du pavé numérique (ou `View > Cameras > Active Camera`).
+
+- `F12` lance le rendu final.
+- `Z` permet de passer en Rendered / Material Preview / Solid.
+- Le fichier contient aussi un bloc de texte **`LIRE-MOI`** avec l'essentiel des instructions (éditeur de texte dans Blender).
 
 ## Organisation
 
