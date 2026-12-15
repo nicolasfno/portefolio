@@ -80,7 +80,7 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 | Béton | béton ciré sombre | `#2A2730` |
 | Ville nuit | bleu froid | `#2B3F66` |
 
-Règle : **deux teintes principales (violet + cyan) + une lumière chaude**. Le violet et le cyan pilotent l'éclairage et le RGB (PC, clavier, manette verrouillés sur ces deux teintes). Une touche de **magenta/rose** (`#FF5AD8`) est autorisée uniquement dans les enseignes néon et le street art (PLAY, diamant, cloud), pas comme troisième éclairage général. La lampe, le bois, le papier et le cuir portent la chaleur. Pas d'arc-en-ciel.
+Règle : **deux teintes principales (violet + cyan) + une lumière chaude**. Le violet et le cyan pilotent l'éclairage et le RGB (PC, clavier, manette verrouillés sur ces deux teintes). Une touche de **magenta/rose** (`#FF5AD8`) est autorisée uniquement dans les enseignes néon et le street art (PLAY, diamant), pas comme troisième éclairage général. La lampe, le bois, le papier et le cuir portent la chaleur. Pas d'arc-en-ciel.
 
 ### Matières
 
@@ -125,10 +125,10 @@ Le mode Gaming a été retiré : une seule ambiance, chaude et nocturne, avec le
 - **Mur du fond** : grande **verrière acier toute hauteur** (cadres noirs, grille de meneaux) sur la ville de nuit, sur la partie droite ; la partie gauche du fond est en brique.
 - **Mur de gauche** : brique sombre, avec le **mur de dessins** superposés, le tableau de liège et le néon « NF ».
 - **Mezzanine partielle** acier + bois sur l'arrière-gauche : lit, table de nuit, rambarde acier/câbles ; escalier acier/bois le long du mur de gauche.
-- **Sous la mezzanine** : coin gaming (PC vitré, clavier, casque, manette, néons), un peu dans l'ombre, avec les RGB en accents.
-- **Près de la verrière** : bureau principal face à la pièce, écran dos à la ville, tablette graphique + stylet + carnet au premier plan, chaise gaming.
-- **Mur brique** : dessins, liège, étagères, plantes, néon ; lampe rasante pour révéler le papier.
-- **Coin atelier** : chevalet/toile, carnets, palette, lampe d'atelier près du mur de dessins.
+- **Sous la mezzanine** : coin dessin (grande tablette graphique sur bureau, planche à dessin sur chevalet, pinboard, rangements d'art, lampe d'atelier), éclairé chaudement.
+- **Près de la verrière** : bureau codeur/gaming face à la ville (écran code + écran vertical jeu, clavier RGB, casque, micro, manette, tour PC, chaise gaming). La borne d'arcade est déplacée à côté du bureau, contre la verrière.
+- **Mur brique** : dessins, liège, étagères, néon ; lampe rasante pour révéler le papier.
+- **Coin atelier** : chevalet de présentation/toile, carnets, palette, lampe d'atelier près du mur de dessins.
 - **Zone détente** : canapé cuir cognac ou fauteuil bas, grand tapis, plante haute, près de la verrière ou au centre-droit.
 - **Sol** : parquet noyer côté bureau/mezzanine, béton ciré sombre côté atelier/gaming, tapis pour délimiter.
 - **Plafond** : poutres acier/bois exposées, gaines, suspensions Edison au-dessus du bureau, câbles choisis.
@@ -139,7 +139,7 @@ Le mode Gaming a été retiré : une seule ambiance, chaude et nocturne, avec le
 
 | Hotspot existant | Emplacement dans le loft |
 |---|---|
-| `bureau` — Booster de projets | Bureau principal près de la verrière (tablette, carnet, clavier) |
+| `bureau` — Booster de projets | Bureau codeur/gaming près de la verrière (code, écran secondaire, clavier) |
 | `ecran` — Bilan récent | Écran du bureau, dos à la ville |
 | `tiroir` — Passeport | Caisson du bureau / tour PC vitrée |
 | `liege` — Tableau de collection | Tableau de liège sur la brique, à côté du mur de dessins |
@@ -147,7 +147,7 @@ Le mode Gaming a été retiré : une seule ambiance, chaude et nocturne, avec le
 | `tanaverse` — Table de nuit | Table de nuit de la mezzanine |
 | `contact` — Fenêtre : contact | Grande verrière / ville de nuit |
 | `dessins` — Créations personnelles | Mur de dessins sur la brique |
-| `gaming` (nouveau) | Coin gaming sous la mezzanine (PC, casque, manette, néons) |
+| `gaming` (nouveau) | Bureau codeur/gaming près de la verrière (PC, écran code, écran vertical, arcade) |
 
 Les noms et contenus des hotspots existants restent ceux de `Profile` / `RoomContent` ; on ajoute `gaming` et on adapte les points de vue caméra.
 
@@ -157,10 +157,20 @@ La v2 se rapproche des trois dernières inspirations : plus sombre, plus dense, 
 
 - **Ambiance** : acier noir, brique patinée, sol bois très sombre + béton ciré, cuir cognac, néons rose/violet/cyan, ampoules chaudes. La ville passe en **crépuscule** (ciel violet, horizon orange/rosé, fenêtres allumées) pour donner de la profondeur et un contre-jour chaud/froid.
 - **Architecture** : colonnes acier aux extrémités de la verrière, poutres et traverses, grosse gaine de ventilation au-dessus de la mezzanine, tuyauteries et goulottes le long du mur brique, cap de béton sur les murs coupés.
-- **Street art & néons** : graff mural coloré derrière le mur de dessins, néon **PLAY** (magenta) sur le mur gauche, néon **NF.** sur la brique du fond, diamant néon, néon **cloud** peint au sol devant l'atelier, guirlande d'ampoules sur la rambarde de la mezzanine.
-- **Mobilier & zones** : cuisine/bar sur le bord avant droit (plan de travail sombre, évier, machine à café, placards, bocaux, tabourets, placard à magnets), borne d'arcade sous la mezzanine, table basse ronde, lustre anneau néon chaud au-dessus du salon, canapé cuir, tapis sombre, plantes supplémentaires, livres et objets.
+- **Street art & néons** : graff mural coloré derrière le mur de dessins, néon **PLAY** (magenta) sur le mur gauche, néon **NF.** sur la brique du fond, diamant néon, guirlande d'ampoules sur la rambarde de la mezzanine. Le néon cloud au sol a été supprimé le 15/12/2026.
+- **Mobilier & zones** : cuisine/bar sur le bord avant droit (plan de travail sombre, évier, machine à café, placards, bocaux, tabourets, placard à magnets), borne d'arcade déplacée contre la verrière à côté du bureau codeur/gaming, table basse ronde, lustre anneau néon chaud au-dessus du salon, canapé cuir, tapis sombre, plantes retravaillées, livres et objets.
 - **Lumière** : ambiance abaissée, contraste renforcé, néons et enseignes en accents, ampoules chaudes (suspensions, lustre anneau, guirlande, bar), fill crépusculaire de la verrière. Une seule ambiance lumineuse (le mode Gaming a été retiré) ; les néons et ampoules chaudes restent des accents.
-- **Lisibilité** : malgré la densité, le bureau, la mezzanine, le mur de dessins, le coin gaming et le bar doivent rester identifiables depuis la caméra d'ensemble ; les hotspots restent projetés et cliquables.
+- **Lisibilité** : malgré la densité, le bureau codeur/gaming, la mezzanine, le mur de dessins, le coin dessin sous la mezzanine et le bar doivent rester identifiables depuis la caméra d'ensemble ; les hotspots restent projetés et cliquables.
+
+### Recalage Blender du 15/12/2026
+
+Décisions prises après la première version 3D du loft complet :
+
+- **Nuage néon au sol supprimé** : il chargeait la composition et faisait doublon avec les autres néons.
+- **Dessous de mezzanine = coin dessin** : bureau avec grande tablette graphique inclinée, planche à dessin sur chevalet, pinboard de recherches, rangements d'art, lampe d'atelier et tabouret. Le coin gaming qui s'y trouvait a été retiré.
+- **Bureau face à la verrière = coin codeur/gaming** : moniteur principal avec éditeur de code, écran vertical avec jeu rétro, clavier RGB, casque, micro, manette, souris, tour PC vitrée et chaise gaming. La borne d'arcade longe la verrière, à côté du bureau.
+- **Plantes refaites** : monstera avec feuilles découpées et tiges courbes, sansevieria, pothos suspendu sous la mezzanine, succulentes sur la table basse et le bureau. Feuilles en volume, plis, variations de verts, pots céramique et terre.
+- Le mur de dessins, le chevalet de présentation, la ville crépusculaire et le bar restent inchangés.
 
 ## 4. Expérience et interface
 
@@ -222,7 +232,7 @@ La bascule a été retirée le 15/12/2026. Plus d'interrupteur, de pilule UI ni 
 
 ### Écrans et images animées
 
-- Le moniteur et la tablette affichent des textures authored (CanvasTexture / images) : une illustration ou un carnet ; le coin gaming et l'arcade gardent leur propre écran.
+- Le moniteur du bureau codeur/gaming affiche un éditeur de code, l'écran vertical un jeu rétro ; la tablette du coin dessin affiche une application de dessin ; l'arcade garde son écran de jeu.
 - v1 : pas de vidéo, pas de render-to-texture imbriqué. Les écrans sont des textures animées légères (défilement, glow, grain) pour rester dans le budget 60 fps.
 - Le contenu est déclaré dans `src/data/screens.js` et remplaçable par de vrais visuels/captures plus tard.
 - Si une vidéo est ajoutée plus tard : boucle muette, 1080p max, < 6 Mo, chargée après l'entrée.
@@ -515,11 +525,11 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - En une capture, on comprend « artiste + gamer » sans lire un mot.
 - Le loft est immédiatement lisible comme un **loft-atelier industriel nocturne** : grande verrière sur la ville, mezzanine, brique, acier, bois, zones bureau / gaming / art.
-- Le style v2 correspond aux inspirations sombres/street-art : brique + graff mural, néons PLAY / diamant / cloud, bar-cuisine et borne d'arcade, lustre anneau, ville crépusculaire, colonnes et gaines acier.
+- Le style v2 correspond aux inspirations sombres/street-art : brique + graff mural, néons PLAY / diamant, bar-cuisine et borne d'arcade, lustre anneau, ville crépusculaire, colonnes et gaines acier.
 - La pièce est chaude, habitée, avec des néons dosés ; elle ne ressemble ni à un showroom ni à un entrepôt froid.
 - La verrière donne la ville de nuit et un contre-jour bleu/froid sans laver la scène ; le contraste avec les lampes chaudes et les néons fonctionne.
-- Le coin gaming sous la mezzanine et le mur de dessins sur la brique restent visibles dans la vue isométrique.
-- Le coin gaming et la borne d'arcade sont lisibles sans bascule de mode.
+- Le coin dessin sous la mezzanine et le bureau codeur/gaming près de la verrière restent visibles dans la vue isométrique.
+- Le bureau codeur/gaming et la borne d'arcade sont lisibles sans bascule de mode.
 - Le mur de dessins est un vrai point focal, pas un décor.
 - L'interface semble appartenir à la scène (verre, lumière, typo).
 - Les hotspots et panneaux existants fonctionnent toujours.
