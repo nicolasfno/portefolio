@@ -34,7 +34,7 @@ La refonte vise un saut de qualité visible tout en conservant le contenu et les
 
 - Atteindre une finition proche de la **Portal Scene** de Three.js Journey : lumière crédible, matières riches, détail maîtrisé, composition léchée.
 - Garder l'ambiance de **Haunted House** : une pièce sombre, chaude, habitée, avec un contraste chaud/froid fort.
-- Créer deux humeurs basculables : **Création** et **Gaming**.
+- Une seule humeur : nuit chaude et néons dosés. Le mode Gaming a été retiré (décision du 15/12/2026) ; le coin gaming reste un décor.
 - Intégrer un **mur de dessins** superposés, avec patafix, scotch, coins qui se décollent.
 - Faire de la **tablette graphique** la pièce maîtresse du bureau.
 - Faire en sorte que l'**interface** (panneaux, hotspots, transitions) semble éclairée par la pièce, pas posée dessus.
@@ -109,25 +109,15 @@ Règle : **deux teintes principales (violet + cyan) + une lumière chaude**. Le 
 - **Post** : ACES Filmic, bloom subtil, SMAA, vignette, grain fin, légère aberration chromatique sur les bords si nécessaire. DOF uniquement en mode focus.
 - **Atmosphère** : brouillard très léger, poussière, halos autour des néons.
 
-### Les deux humeurs
+### Une seule humeur (décision 15/12/2026)
 
-**Création** (mode par défaut)
+Le mode Gaming a été retiré : une seule ambiance, chaude et nocturne, avec les néons et enseignes en accents.
 
-- Lampe chaude dominante, néons à ~30 %.
+- Lampes chaudes dominantes, néons violet/cyan/rose dosés.
 - Écran : illustration, carnet de croquis ou painting en cours.
-- Mur de dessins éclairé à la lampe rasante.
-- Bloom doux, presque invisible.
-- Ambiance calme, concentration, atelier.
-
-**Gaming**
-
-- Violet/cyan à ~80 %, contraste plus fort.
-- PC vitré, clavier, manette, casque mis en avant.
-- Écran : scène 3D ou jeu.
-- Bloom plus présent, bords soulignés.
-- Ambiance plus graphique, « repaire ».
-
-Transition : 1,2 s, les lumières se croisent, les textures d'écran se fondent, le bloom suit. Aucun flash brutal. La géométrie ne bouge pas.
+- Mur de dessins éclairé à la lampe rasante ; bloom doux.
+- Ambiance calme, atelier, avec un coin gaming assumé (arcade, PC, casque, manette) mais sans bascule d'éclairage.
+- Plus de bouton de mode ni de transition d'humeur : la pièce garde la même lumière.
 
 ### Composition du loft
 
@@ -169,7 +159,7 @@ La v2 se rapproche des trois dernières inspirations : plus sombre, plus dense, 
 - **Architecture** : colonnes acier aux extrémités de la verrière, poutres et traverses, grosse gaine de ventilation au-dessus de la mezzanine, tuyauteries et goulottes le long du mur brique, cap de béton sur les murs coupés.
 - **Street art & néons** : graff mural coloré derrière le mur de dessins, néon **PLAY** (magenta) sur le mur gauche, néon **NF.** sur la brique du fond, diamant néon, néon **cloud** peint au sol devant l'atelier, guirlande d'ampoules sur la rambarde de la mezzanine.
 - **Mobilier & zones** : cuisine/bar sur le bord avant droit (plan de travail sombre, évier, machine à café, placards, bocaux, tabourets, placard à magnets), borne d'arcade sous la mezzanine, table basse ronde, lustre anneau néon chaud au-dessus du salon, canapé cuir, tapis sombre, plantes supplémentaires, livres et objets.
-- **Lumière** : ambiance abaissée, contraste renforcé, néons et enseignes en accents, ampoules chaudes (suspensions, lustre anneau, guirlande, bar), fill crépusculaire de la verrière. Les modes Création/Gaming conservent la même géométrie et pilotent lumières, émissions et bloom.
+- **Lumière** : ambiance abaissée, contraste renforcé, néons et enseignes en accents, ampoules chaudes (suspensions, lustre anneau, guirlande, bar), fill crépusculaire de la verrière. Une seule ambiance lumineuse (le mode Gaming a été retiré) ; les néons et ampoules chaudes restent des accents.
 - **Lisibilité** : malgré la densité, le bureau, la mezzanine, le mur de dessins, le coin gaming et le bar doivent rester identifiables depuis la caméra d'ensemble ; les hotspots restent projetés et cliquables.
 
 ## 4. Expérience et interface
@@ -226,17 +216,13 @@ Rendu :
 - Boutons : dégradé violet, halo au survol, focus ring accessible.
 - Fermeture : croix, Échap, clic hors panneau.
 
-### Bascule Création / Gaming
+### Mode unique (ex-bascule Création / Gaming)
 
-- Interrupteur physique modélisé sur le bureau (petit levier ou bouton lumineux).
-- Pilule UI discrète en haut à droite, synchronisée avec l'état 3D.
-- État conservé en `localStorage`.
-- Transition de 1,2 s sur les lumières, les émissions, les écrans, le bloom et l'exposition.
-- Aucun rechargement de scène.
+La bascule a été retirée le 15/12/2026. Plus d'interrupteur, de pilule UI ni d'état `localStorage` : le loft reste dans l'ambiance chaude nocturne. Le coin gaming, la borne d'arcade et les néons restent des éléments de décor et de contenu.
 
 ### Écrans et images animées
 
-- Le moniteur et la tablette affichent des textures authored (CanvasTexture / images) : en Création, une illustration ou un carnet ; en Gaming, une scène 3D stylisée.
+- Le moniteur et la tablette affichent des textures authored (CanvasTexture / images) : une illustration ou un carnet ; le coin gaming et l'arcade gardent leur propre écran.
 - v1 : pas de vidéo, pas de render-to-texture imbriqué. Les écrans sont des textures animées légères (défilement, glow, grain) pour rester dans le budget 60 fps.
 - Le contenu est déclaré dans `src/data/screens.js` et remplaçable par de vrais visuels/captures plus tard.
 - Si une vidéo est ajoutée plus tard : boucle muette, 1080p max, < 6 Mo, chargée après l'entrée.
@@ -341,7 +327,7 @@ Pourquoi cette porte plutôt qu'un poster ou une iframe : elle raconte l'entrée
 - **Verrière** : grille de meneaux acier noirs (instanciés ou fusionnés), ville de nuit en **décor émissif/baké** derrière (plan large + lumières de fenêtres), pas de couches de verre transparent coûteuses ; au plus un fin voile réfléchissant à faible opacité.
 - **Mezzanine** : structure acier (poutres IPN simplifiées), plancher bois, rambarde acier/câbles, escalier droit acier/bois le long du mur gauche. Pas de collision physique nécessaire.
 - **Matériaux** : brique (PBR), parquet noyer, béton ciré, acier noir, cuir cognac, bois de charpente, tissus, papier. Textures 1K/2K, KTX2 si possible.
-- **Lumière** : fill bleu froid venant de la verrière, lampes chaudes locales, suspensions Edison, néons, écran/PC. Le mode Création/Gaming reste piloté par lumières + émissions + bloom, sans changer la géométrie.
+- **Lumière** : fill bleu froid venant de la verrière, lampes chaudes locales, suspensions Edison, néons, écran/PC. L'ambiance lumineuse unique reste pilotée par lumières + émissions + bloom.
 - **Assets Blender** : coque du loft (murs, verrière, poutres, mezzanine, escalier), bureau + tablette + écran + PC, lit, table de nuit, canapé/fauteuil, chevalet, étagères, plantes ; les petits props peuvent être procéduraux ou sourcés (CC0).
 - **Caméra** : vue d'ensemble isométrique depuis l'avant-droit ; focus par hotspot ; ne jamais passer derrière les murs coupés.
 - **Ville** : texture/panneau émissif de skyline nocturne + quelques points lumineux ; flou léger pour la profondeur ; pas de géométrie de ville complète.
@@ -381,14 +367,12 @@ portefolio/
       props.js
       drawing-wall.js
       lighting.js
-      modes.js
       materials.js
     ui/
       loader.js
       hud.js
       hotspots.js
       panels.js
-      mode-toggle.js
     data/
       profile.js
       content.js
@@ -436,7 +420,7 @@ portefolio/
 - `core/post.js` : composer `postprocessing`, bloom, SMAA, vignette, bruit, DOF, qualité mobile.
 - `core/loop.js` : boucle unique, delta clampé, callbacks, visibilité onglet.
 - `world/*` : construction de la scène, matériaux, lumières, props, mur de dessins, modes.
-- `ui/*` : loader, HUD, hotspots projetés, panneaux, toggle.
+- `ui/*` : loader, HUD, hotspots projetés, panneaux.
 - `data/*` : contenu, profil, artworks.
 - État simple : `{ mode, activeHotspot, loaded, quality }`. Pas de store externe.
 - Un seul `requestAnimationFrame`, pas de boucles concurrentes.
@@ -473,12 +457,12 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 
 - Décor ville émissif/baké derrière la verrière, HDRI/PMREM, baking AO/lightmap.
 - Éclairage chaud/froid : suspensions Edison, lampes, néons, RGB, bloom, tone mapping.
-- Implémentation du mode Création/Gaming et de la transition.
+- Lumière chaude/froide, néons, bloom (pas de bascule de mode).
 - **Validation** : deux captures de la même vue, une par mode ; la différence est claire mais crédible, la verrière ne lave pas la scène.
 
 ### Phase 4 — UI et interactions
 
-- Loader, intro, hotspots adaptés au loft (dont `gaming`), panneaux, toggle, clavier, mobile.
+- Loader, intro, hotspots adaptés au loft (dont `gaming`), panneaux, clavier, mobile.
 - Transitions caméra, focus, retour.
 - Accueil : la porte 3D rendue et son fondu sont déjà en place ; vérifier l'arrivée sur le loft après « Entrer ».
 - **Validation** : parcours complet accueil → porte → fondu → loft → retour, desktop + mobile, aucun clic mort.
@@ -498,7 +482,6 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 | Le baking Cycles est lent ou échoue | Retard sur la lumière | Commencer par AO/lightmap simple, fallback lighting dynamique + SSAO |
 | Les GLB existants sont trop faibles | Mauvaise qualité | Audit tôt ; remplacer ou re-modéliser les héros (bureau, tablette, lit) |
 | La scène devient trop lourde | FPS et chargement | Budget strict, KTX2, fusion, instancing, LOD, mesures à chaque phase |
-| La bascule de mode fait gadget | Crédibilité | Transition douce, pas d'effet gratuit, le mode par défaut reste Création |
 | La migration Vite casse le double-clic | Perte de la version classique | Conserver `room-classic.html` intact et le lien de secours |
 | Les vrais dessins arrivent tard | Mur générique | Système de placeholders + manifeste + script d'atlas |
 | Dérive de scope | Retard | Phases courtes, validation par captures, non-objectifs écrits |
@@ -536,7 +519,7 @@ Chaque phase se termine par des captures desktop/mobile et une validation avant 
 - La pièce est chaude, habitée, avec des néons dosés ; elle ne ressemble ni à un showroom ni à un entrepôt froid.
 - La verrière donne la ville de nuit et un contre-jour bleu/froid sans laver la scène ; le contraste avec les lampes chaudes et les néons fonctionne.
 - Le coin gaming sous la mezzanine et le mur de dessins sur la brique restent visibles dans la vue isométrique.
-- La bascule Création/Gaming est fluide et donne envie de la tester.
+- Le coin gaming et la borne d'arcade sont lisibles sans bascule de mode.
 - Le mur de dessins est un vrai point focal, pas un décor.
 - L'interface semble appartenir à la scène (verre, lumière, typo).
 - Les hotspots et panneaux existants fonctionnent toujours.

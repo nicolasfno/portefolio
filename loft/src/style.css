@@ -157,22 +157,6 @@ html, body, #app {
   .hint { font-size: 0.58rem; width: 90%; text-align: center; }
 }
 
-/* ---------- mode toggle ---------- */
-.mode-toggle {
-  padding: 0.45rem 0.8rem;
-  border: 1px solid rgba(196, 181, 253, 0.24);
-  border-radius: 999px;
-  background: rgba(18, 15, 28, 0.6);
-  color: var(--violet-soft);
-  font-family: inherit;
-  font-size: 0.68rem;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-.mode-toggle:hover { border-color: rgba(196, 181, 253, 0.6); color: #fff; }
-.mode-toggle:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 2px; }
-
 /* ---------- hotspots ---------- */
 .hotspots {
   position: absolute;

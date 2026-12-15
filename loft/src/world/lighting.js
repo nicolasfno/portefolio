@@ -60,73 +60,9 @@ export function createLighting(scene) {
   scene.add(drawingSpot);
   scene.add(drawingSpot.target);
 
-  const base = {
-    hemi: hemi.intensity,
-    city: cityDir.intensity,
-    fill: fill.intensity,
-    pendants: pendants.map((l) => l.intensity),
-    deskLamp: deskLamp.intensity,
-    bedside: bedside.intensity,
-    floorLamp: floorLamp.intensity,
-    easel: easelLight.intensity,
-    neonViolet: neonViolet.intensity,
-    neonCyan: neonCyan.intensity,
-    gamingViolet: gamingViolet.intensity,
-    gamingCyan: gamingCyan.intensity,
-    monitor: monitorLight.intensity,
-    gamingMonitor: gamingMonitorLight.intensity,
-    pc: pcLight.intensity,
-    logo: neonLogoLight.intensity,
-    drawing: drawingSpot.intensity,
-    ring: ringLight.intensity,
-    bar: barLight.intensity,
-    play: playLight.intensity,
-    diamond: diamondLight.intensity,
-    cloud: floorCloudLight.intensity,
-    arcade: arcadeLight.intensity
-  };
-
-  function setMode(mode, progress) {
-    // progress : 0 = Création, 1 = Gaming
-    const p = Math.max(0, Math.min(1, progress));
-    const gam = p;
-    const cre = 1 - p;
-
-    cityDir.intensity = base.city * (1 - 0.28 * gam);
-    hemi.intensity = base.hemi * (1 - 0.2 * gam);
-    fill.intensity = base.fill * (1 - 0.3 * gam);
-
-    pendants.forEach((l, i) => {
-      l.intensity = base.pendants[i] * (0.42 * gam + 1.0 * cre);
-      l.color.setRGB(1.0 - 0.08 * gam, 0.7 - 0.18 * gam, 0.42 + 0.18 * gam);
-    });
-    deskLamp.intensity = base.deskLamp * (0.45 * gam + cre);
-    bedside.intensity = base.bedside * (0.55 * gam + cre);
-    floorLamp.intensity = base.floorLamp * (0.5 * gam + cre);
-    easelLight.intensity = base.easel * (0.4 * gam + cre);
-    drawingSpot.intensity = base.drawing * (0.35 * gam + cre);
-
-    neonViolet.intensity = base.neonViolet * (0.55 * cre + 1.7 * gam);
-    neonCyan.intensity = base.neonCyan * (0.55 * cre + 2.4 * gam);
-    gamingViolet.intensity = base.gamingViolet * (0.6 * cre + 1.8 * gam);
-    gamingCyan.intensity = base.gamingCyan * (0.6 * cre + 2.4 * gam);
-    pcLight.intensity = base.pc * (0.55 * cre + 1.8 * gam);
-    neonLogoLight.intensity = base.logo * (0.55 * cre + 1.6 * gam);
-    ringLight.intensity = base.ring * (0.58 * gam + cre);
-    barLight.intensity = base.bar * (0.42 * gam + cre);
-    playLight.intensity = base.play * (0.65 * cre + 1.7 * gam);
-    diamondLight.intensity = base.diamond * (0.7 * cre + 1.6 * gam);
-    floorCloudLight.intensity = base.cloud * (0.55 * cre + 1.9 * gam);
-    arcadeLight.intensity = base.arcade * (0.55 * cre + 1.8 * gam);
-    monitorLight.intensity = base.monitor * (0.8 * cre + 1.2 * gam);
-    gamingMonitorLight.intensity = base.gamingMonitor * (0.75 * cre + 1.4 * gam);
-  }
-
-  setMode('creation', 0);
-
   return {
     hemi, cityDir, fill, pendants, deskLamp, bedside, floorLamp, easelLight,
     neonViolet, neonCyan, gamingViolet, gamingCyan, monitorLight, gamingMonitorLight,
-    pcLight, neonLogoLight, drawingSpot, setMode
+    pcLight, neonLogoLight, drawingSpot
   };
 }

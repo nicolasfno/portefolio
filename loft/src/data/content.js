@@ -135,7 +135,7 @@ export const Content = {
     title: 'Coin gaming',
     html: '<p>Sous la mezzanine : le PC, le casque, la manette et les néons. ' +
       'C\'est là que je teste mes jeux, que je joue et que je déconnecte.</p>' +
-      '<p class="panel-note">Le mode Gaming de la pièce renforce les néons et le bloom.</p>'
+      '<p class="panel-note">La borne d\'arcade et les néons répondent aux écrans du coin gaming.</p>'
   }
 };
 

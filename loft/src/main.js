@@ -16,7 +16,6 @@ import { Content, HOTSPOT_LABELS, HOTSPOT_VIEWS, OVERVIEW } from './data/content
 const canvas = document.getElementById('scene');
 const loader = document.getElementById('loader');
 const hint = document.querySelector('.hint');
-const modeToggle = document.getElementById('mode-toggle');
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
@@ -60,9 +59,6 @@ let materials;
 let lighting;
 let furniture;
 let composer;
-let bloomPass;
-let modeTarget = 0;
-let modeProgress = 0;
 let lastTime = performance.now();
 
 function onResize() {
@@ -91,45 +87,14 @@ async function init() {
   composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   composer.setSize(w, h);
   composer.addPass(new RenderPass(scene, camera));
-  bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.36, 0.62, 0.82);
-  composer.addPass(bloomPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.36, 0.62, 0.82));
   composer.addPass(new OutputPass());
 
   window.addEventListener('resize', onResize);
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'g' || event.key === 'G') {
-      setMode(modeTarget > 0.5 ? 'creation' : 'gaming');
-    }
-  });
 
   canvas.addEventListener('pointerdown', () => {
     if (hint) hint.classList.add('is-hidden');
   }, { once: true });
-
-  function applyMode(progress) {
-    if (!lighting || !materials) return;
-    lighting.setMode('creation', progress);
-    const screen = scene.getObjectByName('monitor-screen');
-    if (screen) {
-      screen.material = progress > 0.5 ? materials.screenGaming : materials.screenCreation;
-    }
-    if (bloomPass) {
-      bloomPass.strength = 0.34 + progress * 0.2;
-    }
-  }
-
-  function setMode(mode) {
-    modeTarget = mode === 'gaming' ? 1 : 0;
-    if (modeToggle) {
-      modeToggle.textContent = mode === 'gaming' ? 'Mode Création' : 'Mode Gaming';
-    }
-  }
-
-  if (modeToggle) {
-    modeToggle.addEventListener('click', () => {
-      setMode(modeTarget > 0.5 ? 'creation' : 'gaming');
-    });
-  }
 
   const ui = createLoftUI({
     scene,
@@ -150,13 +115,10 @@ async function init() {
     materials,
     lighting,
     ui,
-    setMode,
     get info() {
       return renderer.info;
     }
   };
-
-  applyMode(0);
 
   // premiere image puis retrait du loader
   renderer.compile(scene, camera);
@@ -168,12 +130,6 @@ async function init() {
   function frame(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-
-    if (Math.abs(modeProgress - modeTarget) > 0.001) {
-      const step = dt / 1.2;
-      modeProgress += Math.sign(modeTarget - modeProgress) * Math.min(step, Math.abs(modeTarget - modeProgress));
-      applyMode(modeProgress);
-    }
 
     controls.update();
     ui.update();
