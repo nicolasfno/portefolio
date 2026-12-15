@@ -136,7 +136,9 @@ export const Content = {
     html: '<p>Face à la verrière : le poste de code et de jeu, avec le PC, le casque, ' +
       'la manette, le micro et les deux écrans. C\'est là que je code, que je teste mes jeux ' +
       'et que je déconnecte.</p>' +
-      '<p class="panel-note">La borne d\'arcade est juste à côté du bureau, contre la verrière.</p>'
+      '<p class="panel-note">La borne d\'arcade est juste à côté du bureau, contre la verrière. ' +
+      'Allume-la pour jouer et débloquer les projets.</p>' +
+      '<button class="panel-btn panel-btn--arcade" type="button" data-arcade-open>▶ Jouer sur la borne</button>'
   }
 };
 

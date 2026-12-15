@@ -4,7 +4,7 @@ function easeInOut(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-export function createLoftUI({ scene, camera, controls, anchors, views, overview, content, labels }) {
+export function createLoftUI({ scene, camera, controls, anchors, views, overview, content, labels, arcadeAnchor, onArcade }) {
   const app = document.getElementById('app');
 
   const hotspotsEl = document.createElement('div');
@@ -37,6 +37,19 @@ export function createLoftUI({ scene, camera, controls, anchors, views, overview
     hotspotsEl.appendChild(btn);
     buttons[id] = btn;
   });
+
+  let arcadeButton = null;
+  if (arcadeAnchor) {
+    arcadeButton = document.createElement('button');
+    arcadeButton.className = 'hotspot hotspot--arcade';
+    arcadeButton.type = 'button';
+    arcadeButton.setAttribute('aria-label', "Jouer sur la borne d'arcade");
+    arcadeButton.innerHTML = '<span class="hotspot__icon">▶</span><span class="hotspot__label">Jouer sur la borne</span>';
+    arcadeButton.addEventListener('click', () => {
+      if (onArcade) onArcade();
+    });
+    hotspotsEl.appendChild(arcadeButton);
+  }
 
   const tmp = new THREE.Vector3();
   let activeId = null;
@@ -117,11 +130,26 @@ export function createLoftUI({ scene, camera, controls, anchors, views, overview
       btn.style.left = ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
       btn.style.top = ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
     });
+
+    if (arcadeButton) {
+      if (activeId) {
+        arcadeButton.style.display = 'none';
+      } else {
+        tmp.set(arcadeAnchor[0], arcadeAnchor[1], arcadeAnchor[2]).project(camera);
+        const visible = tmp.z < 1 && tmp.z > -1 && Math.abs(tmp.x) < 1.06 && Math.abs(tmp.y) < 1.06;
+        arcadeButton.style.display = visible ? 'flex' : 'none';
+        if (visible) {
+          arcadeButton.style.left = ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+          arcadeButton.style.top = ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+        }
+      }
+    }
   }
 
   panelClose.addEventListener('click', () => closePanel(true));
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    if (document.body.classList.contains('arcade-open')) return;
     if (panel.classList.contains('is-open')) {
       closePanel(true);
     } else if (!activeId) {

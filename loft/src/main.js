@@ -11,6 +11,7 @@ import { createMezzanine } from './world/mezzanine.js';
 import { createFurniture } from './world/furniture.js';
 import { createLighting } from './world/lighting.js';
 import { createLoftUI } from './ui/loft-ui.js';
+import { createArcade } from './ui/arcade.js';
 import { Content, HOTSPOT_LABELS, HOTSPOT_VIEWS, OVERVIEW } from './data/content.js';
 
 const canvas = document.getElementById('scene');
@@ -96,6 +97,13 @@ async function init() {
     if (hint) hint.classList.add('is-hidden');
   }, { once: true });
 
+  const arcade = createArcade();
+
+  const closePanelIfOpen = () => {
+    const panelEl = document.getElementById('loft-panel');
+    if (panelEl && panelEl.classList.contains('is-open')) ui.closePanel(false);
+  };
+
   const ui = createLoftUI({
     scene,
     camera,
@@ -104,7 +112,45 @@ async function init() {
     views: HOTSPOT_VIEWS,
     overview: OVERVIEW,
     content: Content,
-    labels: HOTSPOT_LABELS
+    labels: HOTSPOT_LABELS,
+    arcadeAnchor: [-0.35, 1.95, -3.15],
+    onArcade: () => {
+      closePanelIfOpen();
+      arcade.open();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-arcade-open]');
+    if (!trigger) return;
+    closePanelIfOpen();
+    arcade.open();
+  });
+
+  // clic direct sur la borne dans la scène 3D
+  const arcadeCabinet = scene.getObjectByName('arcade-cabinet');
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let pressX = 0;
+  let pressY = 0;
+  let pressTime = 0;
+  canvas.addEventListener('pointerdown', (event) => {
+    pressX = event.clientX;
+    pressY = event.clientY;
+    pressTime = performance.now();
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    if (!arcadeCabinet || arcade.isOpen()) return;
+    if (performance.now() - pressTime > 450) return;
+    if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 6) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(arcadeCabinet.children, true);
+    if (!hits.length) return;
+    closePanelIfOpen();
+    arcade.open();
   });
 
   window.__loft = {
@@ -115,6 +161,7 @@ async function init() {
     materials,
     lighting,
     ui,
+    arcade,
     get info() {
       return renderer.info;
     }
@@ -131,9 +178,11 @@ async function init() {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    controls.update();
-    ui.update();
-    composer.render(dt);
+    if (!arcade.isOpen()) {
+      controls.update();
+      ui.update();
+      composer.render(dt);
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -504,6 +504,7 @@ function makeKitchen(g, m) {
 
 function makeArcade(g, m) {
   const a = new THREE.Group();
+  a.name = 'arcade-cabinet';
   a.position.set(-0.35, 0, -3.45);
   g.add(a);
 

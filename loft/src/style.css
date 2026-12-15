@@ -341,3 +341,71 @@ html, body, #app {
   .hotspot { width: 30px; height: 30px; }
   .hotspot__label { font-size: 0.58rem; }
 }
+
+/* ---------- borne d'arcade : accès direct ---------- */
+.panel-btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.panel-btn--arcade {
+  display: block;
+  width: 100%;
+  margin-top: 0.55rem;
+  text-align: center;
+  background: linear-gradient(135deg, #ff4fd8, #8b5cf6);
+  box-shadow: 0 0 26px rgba(255, 90, 216, 0.28);
+}
+.panel-btn--arcade:hover { filter: brightness(1.08); }
+
+.hotspot--arcade {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: auto;
+  height: 32px;
+  padding: 0 0.7rem 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 90, 216, 0.82);
+  background: rgba(10, 6, 20, 0.84);
+  color: #ffe8fb;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 0 0 6px rgba(255, 90, 216, 0.08), 0 0 28px rgba(255, 90, 216, 0.38), inset 0 0 16px rgba(111, 243, 255, 0.08);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hotspot--arcade::after { content: none; }
+.hotspot--arcade .hotspot__icon {
+  color: #6ff3ff;
+  font-size: 9px;
+  text-shadow: 0 0 10px rgba(111, 243, 255, 0.8);
+}
+.hotspot--arcade .hotspot__label,
+.hotspot--arcade:hover .hotspot__label,
+.hotspot--arcade:focus-visible .hotspot__label {
+  position: static;
+  left: auto;
+  bottom: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  color: inherit;
+  font-size: inherit;
+  opacity: 1;
+  transform: none;
+}
+.hotspot--arcade:hover,
+.hotspot--arcade:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: #fff;
+  box-shadow: 0 0 0 8px rgba(255, 90, 216, 0.12), 0 0 36px rgba(255, 90, 216, 0.6), inset 0 0 16px rgba(111, 243, 255, 0.12);
+}
+
+@media (max-width: 760px) {
+  .hotspot--arcade { height: 28px; font-size: 7px; padding: 0 0.55rem 0 0.45rem; }
+}
+
