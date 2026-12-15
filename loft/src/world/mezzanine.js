@@ -73,21 +73,36 @@ export function createMezzanine(scene, m) {
   for (let i = 0; i < steps; i++) {
     const topY = (i + 1) * rise;
     const zc = S.zBottom - (i + 0.5) * run;
-    box(g, [sw, 0.055, Math.abs(run) + 0.03], [sx, topY - 0.0275, zc], m.oak, { name: 'stair-step-' + i });
+    box(g, [sw, 0.05, Math.abs(run) + 0.04], [sx, topY - 0.025, zc], m.oak, { name: 'stair-step-' + i });
+    box(g, [sw - 0.035, rise - 0.015, 0.022], [sx, (i + 0.5) * rise, S.zBottom - i * run - 0.012],
+      m.oakDark, { name: 'stair-riser-' + i });
   }
-  // limons acier inclinés
-  const length = Math.hypot(M.y, S.zBottom - M.zMax) + 0.2;
-  const angle = Math.atan2(M.y, S.zBottom - M.zMax);
-  for (const x of [S.xMin + 0.03, S.xMax - 0.03]) {
-    box(g, [0.065, 0.22, length], [x, M.y / 2 - 0.05, (S.zBottom + M.zMax) / 2], m.steel, { rot: [angle, 0, 0] });
-  }
-  // main courante côté pièce
-  const handX = S.xMax - 0.02;
-  box(g, [0.05, 0.05, length], [handX, M.y / 2 + 0.92, (S.zBottom + M.zMax) / 2], m.steel, { rot: [angle, 0, 0] });
-  for (const t of [0.12, 0.45, 0.78, 0.98]) {
-    const z = S.zBottom + (M.zMax - S.zBottom) * t;
-    const y = M.y * (1 - t);
-    box(g, [0.04, 0.95, 0.04], [handX, y + 0.48, z], m.steel);
+
+  // limon central + petit limon côté mur : marches ouvertes côté pièce
+  const spanZ = S.zBottom - M.zMax;
+  const length = Math.hypot(M.y, spanZ) + 0.06;
+  const angle = Math.atan2(M.y, spanZ);
+  const midZ = (S.zBottom + M.zMax) / 2;
+  box(g, [0.16, 0.24, length], [sx, M.y / 2 - 0.14, midZ], m.steel,
+    { rot: [angle, 0, 0], name: 'stair-spine' });
+  box(g, [0.03, 0.12, length], [S.xMin + 0.04, M.y / 2 - 0.05, midZ], m.steelLight,
+    { rot: [angle, 0, 0], name: 'stair-wall-stringer' });
+
+  // garde-corps : main courante, poteaux d'about et balustres
+  const handX = S.xMax - 0.01;
+  tubeBetween(g, [handX, 0.9, S.zBottom], [handX, M.y + 0.9, M.zMax],
+    0.022, m.steelLight, { segments: 10 });
+  box(g, [0.05, 1.0, 0.05], [handX, 0.5, S.zBottom], m.steel);
+  box(g, [0.05, 1.0, 0.05], [handX, M.y + 0.5, M.zMax], m.steel);
+  box(g, [0.09, 0.03, 0.09], [handX, 1.0, S.zBottom], m.brass);
+  box(g, [0.09, 0.03, 0.09], [handX, M.y + 1.0, M.zMax], m.brass);
+  box(g, [0.2, 0.015, 0.2], [handX, 0.008, S.zBottom], m.steel);
+  for (const i of [1, 3, 5, 7, 9, 11]) {
+    const stepTop = (i + 1) * rise;
+    const z = S.zBottom - (i + 0.5) * run;
+    const railY = 0.9 + ((S.zBottom - z) / spanZ) * M.y;
+    const h = Math.max(0.15, railY - stepTop);
+    box(g, [0.018, h, 0.018], [handX, stepTop + h / 2, z], m.steel);
   }
 
   // liseré néon sous la mezzanine

@@ -38,20 +38,21 @@ export function createLighting(scene) {
   const floorLamp = point(LOFT_LIGHTS.floorLamp, 0xffb36b, 10, 5.5);
   const easelLight = point(LOFT_LIGHTS.easel, 0xffb36b, 0.8, 4);
 
-  const neonViolet = point([-3.9, 2.15, -1.15], 0x8b5cf6, 10, 5.5);
+  const neonViolet = point([-3.9, 2.15, -1.15], 0x8b5cf6, 6, 5.5);
   const neonCyan = point([2.4, 1.15, -2.7], 0x67e8f9, 5, 4.2);
-  const gamingViolet = point([-4.5, 1.25, -2.55], 0x8b5cf6, 12, 4.8);
-  const gamingCyan = point([-4.95, 1.0, -1.85], 0x67e8f9, 4, 3.2);
   const monitorLight = point([2.55, 1.4, -3.35], 0x9fb4ff, 4, 2.8);
-  const gamingMonitorLight = point([-5.0, 1.15, -2.42], 0x7fa6ff, 4, 2.6);
+  const verticalMonitor = point([1.45, 1.3, -3.2], 0x67e8f9, 2.5, 2.2);
   const pcLight = point([4.55, 0.6, -3.25], 0x8b5cf6, 6, 2.8);
   const neonLogoLight = point([-1.9, 4.15, -3.55], 0x9b6bff, 1.2, 3.2);
   const ringLight = point([3.08, 2.78, 1.82], 0xffe2b8, 8, 5);
   const barLight = point([3.42, 2.62, 3.42], 0xffb36b, 11, 5);
   const playLight = point([-5.15, 4.05, 2.35], 0xff6fe0, 6, 4.5);
   const diamondLight = point([-5.15, 3.42, 0.18], 0xff5ad8, 5, 4);
-  const floorCloudLight = point([-1.85, 0.35, 3.02], 0x67e8f9, 4, 3.4);
-  const arcadeLight = point([-3.3, 1.2, -1.15], 0xff5ad8, 5, 3.2);
+  const artFill = point([-4.2, 2.25, -2.4], 0xffb36b, 4.5, 5);
+  const artDesk = point([-4.84, 1.28, -2.91], 0xffb36b, 4, 3.2);
+  const artTablet = point([-4.7, 1.15, -2.2], 0xc4b5fd, 2.5, 2.4);
+  const artBoard = point([-3.2, 1.8, -0.9], 0xffb36b, 2.5, 3.2);
+  const arcadeLight = point([-0.35, 1.2, -2.75], 0xff5ad8, 4, 3.2);
 
   const drawingSpot = new THREE.SpotLight(0xffc48a, 5.5, 7, 0.9, 0.95, 1.6);
   drawingSpot.position.set(-4.25, 3.45, 2.35);
@@ -62,7 +63,7 @@ export function createLighting(scene) {
 
   return {
     hemi, cityDir, fill, pendants, deskLamp, bedside, floorLamp, easelLight,
-    neonViolet, neonCyan, gamingViolet, gamingCyan, monitorLight, gamingMonitorLight,
-    pcLight, neonLogoLight, drawingSpot
+    neonViolet, neonCyan, monitorLight, verticalMonitor,
+    pcLight, neonLogoLight, drawingSpot, artFill, artDesk, artTablet, artBoard, arcadeLight
   };
 }

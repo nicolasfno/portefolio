@@ -715,6 +715,10 @@ export async function createMaterials(renderer) {
   const [leatherMap, leatherNor, leatherRough] = await Promise.all([
     load('leather_diff.jpg', true), load('leather_nor.jpg', false), load('leather_rough.jpg', false)
   ]);
+  const [screenCodeTex, screenGameVTex, screenGameTex, screenDrawingTex, sketchWipTex, rugTex] = await Promise.all([
+    load('screen_code.png', true), load('screen_game_v.png', true), load('screen_game.png', true),
+    load('screen_drawing.png', true), load('sketch_wip.png', true), load('rug.png', true)
+  ]);
 
   const m = {};
 
@@ -749,15 +753,34 @@ export async function createMaterials(renderer) {
   m.fabricDark = new THREE.MeshStandardMaterial({ color: 0x1d1a2a, roughness: 0.95 });
   m.plant = new THREE.MeshStandardMaterial({ color: 0x2e6a43, roughness: 0.8, side: THREE.DoubleSide });
   m.plantLight = new THREE.MeshStandardMaterial({ color: 0x4c8a5a, roughness: 0.8, side: THREE.DoubleSide });
+  m.leafDark = new THREE.MeshStandardMaterial({ color: 0x103d1d, roughness: 0.55, side: THREE.DoubleSide });
+  m.leafMid = new THREE.MeshStandardMaterial({ color: 0x1f6330, roughness: 0.55, side: THREE.DoubleSide });
+  m.leafLight = new THREE.MeshStandardMaterial({ color: 0x3e8b4a, roughness: 0.6, side: THREE.DoubleSide });
+  m.stemGreen = new THREE.MeshStandardMaterial({ color: 0x1b4b25, roughness: 0.65 });
+  m.soil = new THREE.MeshStandardMaterial({ color: 0x1a120d, roughness: 1 });
+  m.ceramicCream = new THREE.MeshStandardMaterial({ color: 0xb8a98e, roughness: 0.42 });
+  m.ceramicDark = new THREE.MeshStandardMaterial({ color: 0x1a1e22, roughness: 0.34 });
+  m.ceramicSage = new THREE.MeshStandardMaterial({ color: 0x52654f, roughness: 0.45 });
+  m.basket = new THREE.MeshStandardMaterial({ color: 0x5e3d24, roughness: 0.95 });
+  m.leatherWarm = m.leather.clone();
+  m.leatherWarm.color.set(0xd28d5a);
+  m.throwMagenta = new THREE.MeshStandardMaterial({ color: 0x6b1736, roughness: 0.92 });
+  m.throwMustard = new THREE.MeshStandardMaterial({ color: 0x9a6415, roughness: 0.9 });
   m.terracotta = new THREE.MeshStandardMaterial({ color: 0x7a3f26, roughness: 0.85 });
   m.rug = new THREE.MeshStandardMaterial({ color: 0x2a2238, roughness: 1 });
+  m.rugSurface = new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1 });
 
   m.neonViolet = new THREE.MeshBasicMaterial({ color: 0x9b6bff, toneMapped: false });
   m.neonCyan = new THREE.MeshBasicMaterial({ color: 0x6fe9ff, toneMapped: false });
   m.warmGlow = new THREE.MeshBasicMaterial({ color: 0xffc27a, toneMapped: false });
   m.screenCreation = new THREE.MeshBasicMaterial({ map: screenTexture('creation'), toneMapped: false });
   m.screenGaming = new THREE.MeshBasicMaterial({ map: screenTexture('gaming'), toneMapped: false });
-  m.screen = m.screenCreation;
+  m.screenCode = new THREE.MeshBasicMaterial({ map: screenCodeTex, toneMapped: false });
+  m.screenGameV = new THREE.MeshBasicMaterial({ map: screenGameVTex, toneMapped: false });
+  m.screenGame = new THREE.MeshBasicMaterial({ map: screenGameTex, toneMapped: false });
+  m.screenDrawing = new THREE.MeshBasicMaterial({ map: screenDrawingTex, toneMapped: false });
+  m.sketchWip = new THREE.MeshStandardMaterial({ map: sketchWipTex, roughness: 0.92 });
+  m.screen = m.screenCode;
   m.pcGlow = new THREE.MeshBasicMaterial({ color: 0x7b4dff, toneMapped: false });
   m.concreteColumn = new THREE.MeshStandardMaterial({ color: 0x2c2b33, roughness: 0.88 });
 m.neonPink = new THREE.MeshBasicMaterial({ color: 0xff5ad8, toneMapped: false });

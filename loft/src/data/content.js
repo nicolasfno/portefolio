@@ -132,10 +132,11 @@ export const Content = {
       'provisoires sans changer la scène.</p>'
   },
   gaming: {
-    title: 'Coin gaming',
-    html: '<p>Sous la mezzanine : le PC, le casque, la manette et les néons. ' +
-      'C\'est là que je teste mes jeux, que je joue et que je déconnecte.</p>' +
-      '<p class="panel-note">La borne d\'arcade et les néons répondent aux écrans du coin gaming.</p>'
+    title: 'Coin codeur · Gaming',
+    html: '<p>Face à la verrière : le poste de code et de jeu, avec le PC, le casque, ' +
+      'la manette, le micro et les deux écrans. C\'est là que je code, que je teste mes jeux ' +
+      'et que je déconnecte.</p>' +
+      '<p class="panel-note">La borne d\'arcade est juste à côté du bureau, contre la verrière.</p>'
   }
 };
 
@@ -148,7 +149,7 @@ export const HOTSPOT_LABELS = {
   tanaverse: 'Table de nuit · Tanaverse',
   contact: 'Verrière · Contact',
   dessins: 'Mur de dessins',
-  gaming: 'Coin gaming'
+  gaming: 'Coin codeur · Gaming'
 };
 
 export const HOTSPOT_VIEWS = {
@@ -160,7 +161,7 @@ export const HOTSPOT_VIEWS = {
   tanaverse: { position: [0.6, 5.8, 1.2], target: [-3.05, 3.15, -3.55] },
   contact: { position: [7.4, 5.2, 2.0], target: [3.2, 2.4, -4.0] },
   dessins: { position: [-1.4, 3.8, 5.6], target: [-5.3, 2.35, 2.35] },
-  gaming: { position: [-0.8, 2.8, 1.8], target: [-4.5, 1.05, -2.45] }
+  gaming: { position: [4.6, 3.4, 1.2], target: [0.4, 1.05, -3.25] }
 };
 
 export const OVERVIEW = { position: [12.1, 10.8, 14.8], target: [0.1, 1.55, -0.4] };

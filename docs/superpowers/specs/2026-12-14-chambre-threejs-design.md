@@ -172,6 +172,7 @@ Décisions prises après la première version 3D du loft complet :
 - **Plantes refaites** : monstera avec feuilles découpées et tiges courbes, sansevieria, pothos suspendu sous la mezzanine, succulentes sur la table basse et le bureau. Feuilles en volume, plis, variations de verts, pots céramique et terre.
 - **Escalier corrigé** : les limons et la main courante étaient inclinés dans le sens inverse des marches (effet croisé et flottant). Ils suivent maintenant la pente, avec des limons acier fins, des contremarches bois, un garde-corps à balustres fins et des poteaux d'about aux deux extrémités.
 - Le mur de dessins, le chevalet de présentation, la ville crépusculaire et le bar restent inchangés.
+- **Report dans le portfolio web** (15/12/2026) : les mêmes arbitrages sont appliqués dans `loft/` et le build `room/` — nuage néon supprimé, coin dessin sous la mezzanine, bureau codeur/gaming face à la verrière, borne d'arcade déplacée, plantes et escalier refaits. Les hotspots existants sont conservés ; le hotspot `gaming` cible maintenant la borne près de la verrière.
 
 ## 4. Expérience et interface
 
