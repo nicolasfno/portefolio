@@ -127,6 +127,14 @@ test('la page portfolio dessins existe avec son mur et sa visionneuse', function
   assert.ok(fs.existsSync(path.join(racine, 'css/dessins.css')));
 });
 
+test('le rendu Blender v5 est publie sur le portfolio classique', function () {
+  assert.ok(fs.existsSync(path.join(racine, 'assets/loft/blender-loft-v5.jpg')));
+  const page = lireFichier('classic.html');
+  assert.ok(page.includes('assets/loft/blender-loft-v5.jpg'));
+  assert.equal(page.includes('blender-loft-v4.jpg'), false);
+  assert.ok(lireFichier('blender/README.md').includes('v5'));
+});
+
 test('le vrai email est partage et LinkedIn reste en attente sur les deux portfolios', function () {
   const profil = chargerProfil();
   const email = profil.links.find(function (lien) {
@@ -168,6 +176,7 @@ test('les anciens fichiers inutilises de la chambre classique sont retires', fun
     'js/textures.js',
     'js/camera-controller.js',
     'assets/loft/blender-loft-v3.jpg',
+    'assets/loft/blender-loft-v4.jpg',
     'assets/loft/blender-loft-v4-small.jpg',
     'blender/apercu-small.jpg',
     'assets/loft/blender-loft-v2.jpg',

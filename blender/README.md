@@ -2,9 +2,9 @@
 
 `loft-atelier.blend` est une **copie de travail manuelle** du loft complet. Tu peux l'ouvrir, déplacer des objets, changer les matériaux, les lumières et la caméra directement dans Blender.
 
-C'est la version **v4** : coin dessin sous la mezzanine, bureau codeur/gaming près de la verrière, plantes retravaillées et escalier corrigé, avec les réglages manuels intégrés (bureau et chaise recentrés, coin dessin réajusté, toile déplacée, bar rentré dans son emplacement et pivoté, ville recadrée).
+C'est la version **v5** : coin dessin sous la mezzanine, bureau codeur/gaming près de la verrière, plantes retravaillées et escalier corrigé, avec les réglages manuels intégrés. Cette version reprend tes derniers changements : le chevalet et sa toile ont été retournés face caméra près du mur de dessins, le pot et les pinceaux ont suivi, et le garde-corps de la mezzanine a reçu deux barres supplémentaires.
 
-**Aperçu :** `blender/apercu.jpg` (image du rendu v4).
+**Aperçu :** `blender/apercu.jpg` (image du rendu v5).
 
 ## Ouvrir le fichier
 
@@ -14,7 +14,7 @@ C'est la version **v4** : coin dessin sous la mezzanine, bureau codeur/gaming pr
 
 Le fichier s'ouvre **en vue caméra** et en **Material Preview**. Si tu as tourné la vue et veux revenir au cadrage du rendu, appuie sur `0` du pavé numérique (ou `View > Cameras > Active Camera`).
 
-Deux points à savoir sur la v4 :
+Deux points à savoir sur la v5 :
 
 - Le meuble de bar est pivoté de 180° (porte côté bar) : la caméra voit donc son dos en bois. Dis-moi si tu préfères le remettre porte face caméra.
 - Le fond ville est un quad aligné sur l'ouverture de la verrière. Le déplacer le fait déborder ; il a été remis dans l'axe pour que la ville reste cadrée dans les vitres.
