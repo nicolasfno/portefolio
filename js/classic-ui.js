@@ -126,10 +126,12 @@ const ClassicUI = (function () {
   }
 
   function creerLigneProjet(projet, index) {
-    const ligne = creerElement('a', 'project');
-    ligne.href = projet.lien || Profile.github;
-    ligne.target = '_blank';
-    ligne.rel = 'noopener';
+    const ligne = creerElement('button', 'project');
+    ligne.type = 'button';
+    ligne.dataset.case = projet.slug;
+    ligne.setAttribute('aria-haspopup', 'dialog');
+    ligne.setAttribute('aria-controls', 'case-study');
+    ligne.setAttribute('aria-label', 'Ouvrir l\'étude de cas : ' + projet.titre);
     ligne.append(creerElement('span', 'project__index', numeroter(index)));
     const principal = creerElement('span', 'project__main');
     principal.append(creerElement('span', 'project__tag', projet.tag));
@@ -137,9 +139,12 @@ const ClassicUI = (function () {
     const texte = creerElement('span', 'project__text', projet.texte);
     const meta = creerElement('span', 'project__meta');
     meta.append(creerLangueProjet(projet));
-    const fleche = creerElement('span', 'project__arrow', '↗');
+    const ouvrir = creerElement('span', 'project__open');
+    ouvrir.append(creerElement('span', 'project__cta', 'Étude de cas'));
+    const fleche = creerElement('span', 'project__arrow', '→');
     fleche.setAttribute('aria-hidden', 'true');
-    meta.append(fleche);
+    ouvrir.append(fleche);
+    meta.append(ouvrir);
     ligne.append(principal, texte, meta);
     return ligne;
   }

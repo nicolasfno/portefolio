@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/classic.css?v=atelier6">
+  <link rel="stylesheet" href="css/classic.css?v=atelier14">
   <script src="js/preview.js"></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
       <a href="#projets">Projets</a>
       <a href="#tanaverse">Tanaverse</a>
       <a href="#parcours">Parcours</a>
+      <a href="#carnet">Carnet</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -186,11 +187,49 @@
       </div>
     </section>
 
+    <section class="section section--carnet" id="carnet">
+      <header class="section__head">
+        <div class="section__meta">
+          <span class="section__num">05</span>
+          <p class="section__kicker">Carnet</p>
+        </div>
+        <div class="section__title">
+          <h2>Un carnet qui se <em>relie tout seul.</em></h2>
+          <p class="section__intro">
+            Mes notes de cours, de veille et de projets, reliées comme dans un
+            graphe Obsidian. Clique sur un nœud pour ouvrir la note et glisse
+            les nœuds pour explorer.
+          </p>
+        </div>
+      </header>
+
+      <div class="graph-layout">
+        <div class="graph-panel">
+          <div class="graph-bar">
+            <div class="graph-legend" id="graph-legend" aria-label="Familles de notes"></div>
+            <button class="graph-reset" id="graph-reset" type="button">Recentrer</button>
+          </div>
+          <div class="graph-stage" id="graph-stage">
+            <svg class="graph-svg" id="graph-svg" role="group"
+                 aria-label="Graphe interactif des notes du carnet"></svg>
+          </div>
+          <p class="graph-hint">
+            <span aria-hidden="true">↳</span> Glisse un nœud pour le déplacer,
+            clique pour ouvrir sa note.
+          </p>
+          <div class="graph-index" id="graph-index" role="group"
+               aria-label="Index des notes du carnet"></div>
+        </div>
+        <aside class="note" id="note-panel" data-famille="projet"
+               aria-label="Note sélectionnée" aria-live="polite"></aside>
+      </div>
+    </section>
+
     <section class="section section--about" id="apropos">
       <div class="about">
         <div class="about__head">
           <div class="section__meta">
-            <span class="section__num">05</span>
+            <span class="section__num">06</span>
             <p class="section__kicker">À propos</p>
           </div>
           <h2>Le code comme terrain de jeu, <em>le dessin comme carnet.</em></h2>
@@ -222,7 +261,7 @@
     <div class="contact__inner">
       <div class="contact__head">
         <div class="section__meta section__meta--light">
-          <span class="section__num">06</span>
+          <span class="section__num">07</span>
           <p class="section__kicker">Contact</p>
         </div>
         <h2 id="contact-titre">Une idée à poser <em>sur le papier ?</em></h2>
@@ -247,6 +286,34 @@
     </div>
   </section>
 
+  <dialog class="case" id="case-study" aria-labelledby="case-titre">
+    <article class="case__sheet">
+      <button class="case__close" type="button" data-case-close
+              aria-label="Fermer l'étude de cas">×</button>
+      <div class="case__scroll">
+        <header class="case__head">
+          <p class="case__eyebrow">
+            <span id="case-num"></span>
+            <span class="case__sep" aria-hidden="true">·</span>
+            <span id="case-type"></span>
+          </p>
+          <h2 class="case__title" id="case-titre"></h2>
+          <p class="case__pitch" id="case-pitch"></p>
+        </header>
+        <div class="case__contenu" id="case-contenu"></div>
+        <footer class="case__foot">
+          <a class="case__github" id="case-github" target="_blank" rel="noopener">
+            Voir le code sur GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <button class="case__next" type="button" data-case-next>
+            <span class="case__next-label">Projet suivant</span>
+            <span class="case__next-title" id="case-next-title"></span>
+          </button>
+        </footer>
+      </div>
+    </article>
+  </dialog>
+
   <dialog class="lightbox" id="drawing-lightbox" aria-labelledby="lightbox-titre">
     <div class="lightbox__inner">
       <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fermer le dessin">×</button>
@@ -263,11 +330,13 @@
     </div>
   </dialog>
 
-  <script src="js/profile.js?v=atelier6"></script>
-  <script src="js/classic-ui.js?v=atelier6"></script>
-  <script src="js/classic-gallery.js?v=atelier6"></script>
-  <script src="js/classic-nav.js?v=atelier6"></script>
-  <script src="js/classic-reveal.js?v=atelier6"></script>
-  <script src="js/classic.js?v=atelier6"></script>
+  <script src="js/profile.js?v=atelier14"></script>
+  <script src="js/classic-ui.js?v=atelier14"></script>
+  <script src="js/classic-cases.js?v=atelier14"></script>
+  <script src="js/classic-carnet.js?v=atelier14"></script>
+  <script src="js/classic-gallery.js?v=atelier14"></script>
+  <script src="js/classic-nav.js?v=atelier14"></script>
+  <script src="js/classic-reveal.js?v=atelier14"></script>
+  <script src="js/classic.js?v=atelier14"></script>
 </body>
 </html>
