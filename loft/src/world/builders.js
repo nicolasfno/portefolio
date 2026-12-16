@@ -1,10 +1,22 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
+// Blender (x, y, z) -> three (x, z, y). Ce reflet inverse le sens des rotations :
+// un euler XYZ Blender (rx, ry, rz) devient RotY(-rz) * RotZ(-ry) * RotX(-rx).
+export function applyBlenderRotation(mesh, rot) {
+  const m = new THREE.Matrix4()
+    .makeRotationY(-rot[2])
+    .multiply(new THREE.Matrix4().makeRotationZ(-rot[1]))
+    .multiply(new THREE.Matrix4().makeRotationX(-rot[0]));
+  mesh.quaternion.setFromRotationMatrix(m);
+  return mesh;
+}
+
 export function box(parent, size, pos, mat, opts = {}) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), mat);
   mesh.position.set(pos[0], pos[1], pos[2]);
   if (opts.rot) mesh.rotation.set(opts.rot[0], opts.rot[1], opts.rot[2]);
+  if (opts.brot) applyBlenderRotation(mesh, opts.brot);
   mesh.castShadow = opts.cast !== false;
   mesh.receiveShadow = opts.receive !== false;
   if (opts.name) mesh.name = opts.name;
@@ -19,6 +31,7 @@ export function rbox(parent, size, radius, pos, mat, opts = {}) {
   );
   mesh.position.set(pos[0], pos[1], pos[2]);
   if (opts.rot) mesh.rotation.set(opts.rot[0], opts.rot[1], opts.rot[2]);
+  if (opts.brot) applyBlenderRotation(mesh, opts.brot);
   mesh.castShadow = opts.cast !== false;
   mesh.receiveShadow = opts.receive !== false;
   if (opts.name) mesh.name = opts.name;
@@ -33,6 +46,7 @@ export function cyl(parent, radiusTop, radiusBottom, height, pos, mat, opts = {}
   );
   mesh.position.set(pos[0], pos[1], pos[2]);
   if (opts.rot) mesh.rotation.set(opts.rot[0], opts.rot[1], opts.rot[2]);
+  if (opts.brot) applyBlenderRotation(mesh, opts.brot);
   mesh.castShadow = opts.cast !== false;
   mesh.receiveShadow = opts.receive !== false;
   if (opts.name) mesh.name = opts.name;
@@ -45,6 +59,7 @@ export function sphere(parent, radius, pos, mat, opts = {}) {
   mesh.position.set(pos[0], pos[1], pos[2]);
   if (opts.scale) mesh.scale.set(opts.scale[0], opts.scale[1], opts.scale[2]);
   if (opts.rot) mesh.rotation.set(opts.rot[0], opts.rot[1], opts.rot[2]);
+  if (opts.brot) applyBlenderRotation(mesh, opts.brot);
   mesh.castShadow = opts.cast !== false;
   mesh.receiveShadow = opts.receive !== false;
   parent.add(mesh);
@@ -55,6 +70,7 @@ export function plane(parent, size, pos, mat, opts = {}) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), mat);
   mesh.position.set(pos[0], pos[1], pos[2]);
   if (opts.rot) mesh.rotation.set(opts.rot[0], opts.rot[1], opts.rot[2]);
+  if (opts.brot) applyBlenderRotation(mesh, opts.brot);
   mesh.castShadow = !!opts.cast;
   mesh.receiveShadow = opts.receive !== false;
   if (opts.name) mesh.name = opts.name;

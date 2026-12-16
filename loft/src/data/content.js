@@ -238,7 +238,7 @@ export const HOTSPOT_VIEWS = {
   bureau: { position: [7.6, 5.0, 0.4], target: [2.4, 1.05, -3.25] },
   ecran: { position: [5.8, 3.6, -0.5], target: [2.55, 1.38, -3.6] },
   tiroir: { position: [7.2, 3.2, -0.4], target: [3.72, 0.45, -3.15] },
-  liege: { position: [0.4, 5.8, 1.0], target: [-3.7, 3.72, -3.85] },
+  liege: { position: [0.4, 5.8, 1.0], target: [-3.7, 3.93, -3.85] },
   apropos: { position: [0.8, 6.1, 1.2], target: [-4.15, 3.15, -3.0] },
   tanaverse: { position: [0.6, 5.8, 1.2], target: [-3.05, 3.15, -3.55] },
   contact: { position: [7.4, 5.2, 2.0], target: [3.2, 2.4, -4.0] },

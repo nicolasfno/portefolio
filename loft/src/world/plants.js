@@ -72,7 +72,7 @@ function leaf(parent, mat, length, width, pos, dir, opts = {}) {
 function pot(parent, m, x, z, r, h, mat, y0 = 0, saucer = true) {
   cyl(parent, r, r * 0.78, h, [x, y0 + h / 2, z], mat, { segments: 30 });
   cyl(parent, r * 1.04, r * 1.04, 0.03, [x, y0 + h - 0.015, z], mat, { segments: 32 });
-  cyl(parent, r * 0.9, r * 0.9, 0.012, [x, y0 + h - 0.006, z], m.soil, { segments: 24 });
+  cyl(parent, r * 0.9, r * 0.9, 0.014, [x, y0 + h - 0.007, z], m.soil, { segments: 24 });
   if (saucer) cyl(parent, r * 1.12, r * 1.12, 0.022, [x, y0 + 0.011, z], mat, { segments: 32 });
 }
 
@@ -121,7 +121,7 @@ export function makeSnake(parent, m, x, z, opts = {}) {
   const rand = rng(opts.seed || 12);
   pot(parent, m, x, z, potR, potH, m.ceramicCream, y0);
 
-  const count = 15;
+  const count = 17;
   for (let i = 0; i < count; i++) {
     const a = (i / count) * Math.PI * 2 + (rand() - 0.5) * 0.3;
     const h = (0.55 + rand() * 0.7) * scale;
@@ -132,7 +132,7 @@ export function makeSnake(parent, m, x, z, opts = {}) {
       z + Math.sin(a) * potR * 0.22
     ];
     const dir = new THREE.Vector3(Math.cos(a) * lean, 1, Math.sin(a) * lean);
-    leaf(parent, i % 3 ? m.leafMid : m.leafLight, h, (0.15 + rand() * 0.05) * scale, base, dir, {
+    leaf(parent, i % 3 ? m.leafMid : m.leafLight, h, (0.075 + rand() * 0.035) * scale, base, dir, {
       fold: 0.035, droop: 0.04, cols: 5, rows: 14, roll: (rand() - 0.5) * 0.4
     });
   }

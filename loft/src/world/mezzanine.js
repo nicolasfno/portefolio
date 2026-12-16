@@ -50,6 +50,10 @@ export function createMezzanine(scene, m) {
     box(g, [0.018, 0.018, d - 0.1], [railX, M.y + yy, cz], m.steelLight);
   }
 
+  // barres ajoutées au garde-corps de mezzanine dans le .blend v5
+  box(g, [0.055, 0.055, 1.84], [-2.5846, 3.55, -2.2263], m.steel, { name: 'rail-top-001' });
+  box(g, [0.055, 0.055, 1.84], [-2.5846, 3.55, -3.1832], m.steel, { name: 'rail-top-002' });
+
   // guirlande de petites ampoules chaudes sur la rambarde avant
   let prevBulb = null;
   const bulbs = 11;
@@ -57,7 +61,7 @@ export function createMezzanine(scene, m) {
     const t = i / (bulbs - 1);
     const x = railX0 + (railX1 - railX0) * t;
     const sag = 0.05 + Math.sin(Math.PI * t) * 0.13;
-    const p = [x, railY - 0.035 - sag, railZ + 0.045];
+    const p = [x, railY - 0.035 - sag, railZ - 0.045];
     sphere(g, 0.03, p, m.warmGlow, { seg: 10, rings: 8, cast: false });
     if (prevBulb) tubeBetween(g, prevBulb, p, 0.006, m.black, { cast: false });
     prevBulb = p;
@@ -68,8 +72,8 @@ export function createMezzanine(scene, m) {
   const steps = S.steps;
   const rise = M.y / steps;
   const run = (S.zBottom - M.zMax) / steps;
-  const sx = (S.xMin + S.xMax) / 2;
-  const sw = S.xMax - S.xMin;
+  const sx = -4.975;
+  const sw = 0.92;
   for (let i = 0; i < steps; i++) {
     const topY = (i + 1) * rise;
     const zc = S.zBottom - (i + 0.5) * run;
@@ -78,18 +82,17 @@ export function createMezzanine(scene, m) {
       m.oakDark, { name: 'stair-riser-' + i });
   }
 
-  // limon central + petit limon côté mur : marches ouvertes côté pièce
+  // deux limons acier fins, dans l'axe des marches
   const spanZ = S.zBottom - M.zMax;
   const length = Math.hypot(M.y, spanZ) + 0.06;
   const angle = Math.atan2(M.y, spanZ);
-  const midZ = (S.zBottom + M.zMax) / 2;
-  box(g, [0.16, 0.24, length], [sx, M.y / 2 - 0.14, midZ], m.steel,
-    { rot: [angle, 0, 0], name: 'stair-spine' });
-  box(g, [0.03, 0.12, length], [S.xMin + 0.04, M.y / 2 - 0.05, midZ], m.steelLight,
-    { rot: [angle, 0, 0], name: 'stair-wall-stringer' });
+  for (const x of [-5.42, -4.53]) {
+    box(g, [0.04, 0.14, length], [x, 1.185, -0.1], m.steelLight,
+      { rot: [angle, 0, 0], name: 'stair-stringer' });
+  }
 
   // garde-corps : main courante, poteaux d'about et balustres
-  const handX = S.xMax - 0.01;
+  const handX = -4.51;
   tubeBetween(g, [handX, 0.9, S.zBottom], [handX, M.y + 0.9, M.zMax],
     0.022, m.steelLight, { segments: 10 });
   box(g, [0.05, 1.0, 0.05], [handX, 0.5, S.zBottom], m.steel);
