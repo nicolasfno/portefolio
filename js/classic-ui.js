@@ -14,171 +14,185 @@ const ClassicUI = (function () {
     return element;
   }
 
-  function creerBarreFenetre() {
-    const barre = creerElement('div', 'shot-window__bar');
-    for (let index = 0; index < 3; index += 1) {
-      barre.append(creerElement('i'));
+  function creerImage(source, alt, differee) {
+    const image = creerElement('img');
+    image.src = source;
+    image.alt = alt;
+    image.decoding = 'async';
+    image.draggable = false;
+    if (differee) {
+      image.loading = 'lazy';
     }
-    return barre;
+    return image;
   }
 
-  function creerLangueApercu(projet) {
-    const langue = creerElement('span', 'shot-window__lang');
-    const pastille = creerElement('i', 'shot-window__dot');
-    pastille.style.background = projet.couleurLangue;
-    langue.append(pastille);
+  function numeroter(index) {
+    return String(index + 1).padStart(2, '0');
+  }
+
+  function trouverDessin(id) {
+    return Profile.drawings.find(function (dessin) {
+      return dessin.id === id;
+    });
+  }
+
+  function remplirNomHero() {
+    const titre = document.getElementById('hero-name');
+    const mots = Profile.name.trim().split(/\s+/);
+    titre.setAttribute('aria-label', Profile.name);
+    titre.append(creerElement('span', 'hero__name-word', mots[0]));
+    if (mots.length < 2) {
+      return;
+    }
+    titre.append(creerElement('em', 'hero__name-em', mots.slice(1).join(' ')));
+  }
+
+  function creerBoutonDessin(dessin) {
+    const bouton = creerElement('button', 'pin__open');
+    bouton.type = 'button';
+    bouton.dataset.drawing = dessin.id;
+    bouton.setAttribute('aria-label', 'Agrandir le dessin : ' + dessin.titre);
+    bouton.append(creerImage(dessin.src, dessin.alt, false));
+    return bouton;
+  }
+
+  function creerEpingle(dessin) {
+    const epingle = creerElement('figure', 'pin pin--' + dessin.id);
+    epingle.append(creerBoutonDessin(dessin));
+    epingle.append(creerElement('figcaption', 'pin__caption', dessin.titre));
+    return epingle;
+  }
+
+  function creerNoteMur() {
+    const note = creerElement('a', 'pin pin--note');
+    note.href = '#dessins';
+    note.setAttribute('aria-label', 'Voir tout le mur de dessins');
+    const texte = creerElement('span', 'pin__note-text');
+    texte.append(document.createTextNode('Tout le mur'));
+    texte.append(creerElement('br'));
+    texte.append(document.createTextNode('de dessins'));
+    note.append(texte, creerElement('span', 'pin__note-arrow', '↓'));
+    note.lastChild.setAttribute('aria-hidden', 'true');
+    return note;
+  }
+
+  function construireMurAccueil() {
+    const conteneur = document.getElementById('hero-wall');
+    Profile.heroWall.forEach(function (id) {
+      const dessin = trouverDessin(id);
+      if (!dessin) {
+        return;
+      }
+      conteneur.append(creerEpingle(dessin));
+    });
+    conteneur.append(creerNoteMur());
+  }
+
+  function creerBoutonMur(dessin) {
+    const bouton = creerElement('button', 'drawing__open');
+    bouton.type = 'button';
+    bouton.dataset.drawing = dessin.id;
+    bouton.setAttribute('aria-label', 'Agrandir le dessin : ' + dessin.titre);
+    bouton.append(creerImage(dessin.src, dessin.alt, dessin.id !== 'luciole'));
+    const zoom = creerElement('span', 'drawing__zoom', 'Agrandir');
+    zoom.setAttribute('aria-hidden', 'true');
+    bouton.append(zoom);
+    return bouton;
+  }
+
+  function creerLegendeDessin(dessin, index) {
+    const legende = creerElement('figcaption', 'drawing__caption');
+    legende.append(creerElement('span', 'drawing__index', numeroter(index)));
+    const texte = creerElement('span', 'drawing__text');
+    texte.append(creerElement('strong', 'drawing__title', dessin.titre));
+    texte.append(creerElement('span', 'drawing__legend', dessin.legende));
+    legende.append(texte);
+    return legende;
+  }
+
+  function creerDessinMur(dessin, index) {
+    const figure = creerElement('figure', 'drawing drawing--' + dessin.id);
+    const feuille = creerElement('div', 'drawing__sheet');
+    feuille.append(creerBoutonMur(dessin));
+    figure.append(feuille, creerLegendeDessin(dessin, index));
+    return figure;
+  }
+
+  function construireMur() {
+    const conteneur = document.getElementById('drawing-wall');
+    Profile.drawings.forEach(function (dessin, index) {
+      conteneur.append(creerDessinMur(dessin, index));
+    });
+  }
+
+  function creerLigneProjet(projet, index) {
+    const ligne = creerElement('a', 'project');
+    ligne.href = projet.lien || Profile.github;
+    ligne.target = '_blank';
+    ligne.rel = 'noopener';
+    ligne.append(creerElement('span', 'project__index', numeroter(index)));
+    const principal = creerElement('span', 'project__main');
+    principal.append(creerElement('span', 'project__tag', projet.tag));
+    principal.append(creerElement('span', 'project__title', projet.titre));
+    const texte = creerElement('span', 'project__text', projet.texte);
+    const meta = creerElement('span', 'project__meta');
+    meta.append(creerLangueProjet(projet));
+    const fleche = creerElement('span', 'project__arrow', '↗');
+    fleche.setAttribute('aria-hidden', 'true');
+    meta.append(fleche);
+    ligne.append(principal, texte, meta);
+    return ligne;
+  }
+
+  function creerLangueProjet(projet) {
+    const langue = creerElement('span', 'project__lang');
+    if (projet.couleurLangue) {
+      const pastille = creerElement('i', 'project__dot');
+      pastille.style.background = projet.couleurLangue;
+      pastille.setAttribute('aria-hidden', 'true');
+      langue.append(pastille);
+    }
     langue.append(document.createTextNode(projet.langue));
     return langue;
   }
 
-  function creerEnteteApercu(projet) {
-    const entete = creerElement('div', 'shot-window__head');
-    entete.append(creerElement('span', 'shot-window__title', projet.titre));
-    entete.append(creerLangueApercu(projet));
-    return entete;
-  }
-
-  function creerLignesApercu() {
-    const lignes = creerElement('div', 'shot-window__lines');
-    for (let index = 0; index < 3; index += 1) {
-      lignes.append(creerElement('i'));
-    }
-    return lignes;
-  }
-
-  function creerPiedApercu(projet) {
-    const pied = creerElement('div', 'shot-window__foot');
-    pied.append(creerElement('span', 'shot-window__domaine', projet.tag));
-    return pied;
-  }
-
-  function creerApercu(projet) {
-    const fenetre = creerElement('div', 'shot-window');
-    fenetre.append(creerBarreFenetre(), creerEnteteApercu(projet));
-    fenetre.append(creerLignesApercu(), creerPiedApercu(projet));
-    const cadre = creerElement('div', 'card__shot');
-    cadre.append(fenetre);
-    return cadre;
-  }
-
-  function classeEtiquette(projet) {
-    if (!projet.isIA) {
-      return 'tag';
-    }
-    return 'tag tag--ia';
-  }
-
-  function creerCorpsCarte(projet) {
-    const corps = creerElement('div', 'card__body');
-    corps.append(
-      creerElement('span', classeEtiquette(projet), projet.tag)
-    );
-    corps.append(creerElement('h3', '', projet.titre));
-    corps.append(creerElement('p', '', projet.texte));
-    corps.append(creerElement('span', 'card__cta', 'Voir sur GitHub →'));
-    return corps;
-  }
-
-  function creerCarte(projet) {
-    const carte = creerElement('a', 'card');
-    carte.href = projet.lien || Profile.github;
-    carte.target = '_blank';
-    carte.rel = 'noopener';
-    carte.style.setProperty('--hue', projet.hue);
-    carte.append(creerApercu(projet), creerCorpsCarte(projet));
-    return carte;
-  }
-
-  function creerColonnesApercu() {
-    const colonnes = creerElement('div', 'produit__graph');
-    for (let index = 0; index < 5; index += 1) {
-      colonnes.append(creerElement('b'));
-    }
-    return colonnes;
-  }
-
-  function creerApercuProduit(produit) {
-    const cadre = creerElement('div', 'produit__shot');
-    cadre.style.setProperty('--hue', produit.hue);
-    const fenetre = creerElement('div', 'produit__win');
-    fenetre.append(creerBarreFenetre(), creerColonnesApercu());
-    cadre.append(fenetre);
-    return cadre;
-  }
-
-  function creerCorpsProduit(produit) {
-    const corps = creerElement('div', 'produit__body');
-    corps.append(creerElement('h4', '', produit.nom));
-    corps.append(creerElement('p', 'produit__secteur', produit.secteur));
-    corps.append(creerElement('p', '', produit.description));
-    corps.append(creerElement('span', 'produit__cta', 'Voir la vitrine →'));
-    return corps;
-  }
-
-  function creerProduit(produit) {
-    const carte = creerElement('a', 'produit');
-    carte.href = Profile.tanaverse.lien;
-    carte.target = '_blank';
-    carte.rel = 'noopener';
-    carte.style.setProperty('--hue', produit.hue);
-    carte.append(creerApercuProduit(produit), creerCorpsProduit(produit));
-    return carte;
-  }
-
-  function creerStat(valeur, nom) {
-    const stat = creerElement('span', 'stat');
-    stat.append(creerElement('strong', '', valeur));
-    stat.append(creerElement('em', '', nom));
-    return stat;
-  }
-
-  function creerEtape(etape) {
-    const entree = creerElement('li', 'etape');
-    entree.append(creerElement('span', 'etape__annee', etape.annee));
-    entree.append(creerElement('h4', '', etape.titre));
-    entree.append(creerElement('p', '', etape.texte));
-    return entree;
-  }
-
-  function creerEtiquettes(competences) {
-    const rang = creerElement('div', 'chips');
-    competences.forEach(function (competence) {
-      rang.append(creerElement('span', 'chip', competence));
+  function construireProjets() {
+    const conteneur = document.getElementById('projects');
+    Profile.projects.forEach(function (projet, index) {
+      conteneur.append(creerLigneProjet(projet, index));
     });
-    return rang;
   }
 
-  function creerGroupeCompetences(groupe) {
-    const bloc = creerElement('div');
-    bloc.append(creerElement('h3', '', groupe.title));
-    bloc.append(creerEtiquettes(groupe.items));
-    return bloc;
-  }
-
-  function creerLien(lien) {
-    const entree = creerElement('li');
-    const ancre = creerElement('a', '', lien.label);
-    ancre.href = lien.url;
-    entree.append(ancre);
-    return entree;
+  function creerProduit(produit, index) {
+    const item = creerElement('li', 'product');
+    const lien = creerElement('a', 'product__link');
+    lien.href = Profile.tanaverse.lien;
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+    lien.append(creerElement('span', 'product__index', numeroter(index)));
+    const corps = creerElement('span', 'product__body');
+    corps.append(creerElement('span', 'product__sector', produit.secteur));
+    corps.append(creerElement('span', 'product__name', produit.nom));
+    corps.append(creerElement('span', 'product__desc', produit.description));
+    const fleche = creerElement('span', 'product__arrow', '↗');
+    fleche.setAttribute('aria-hidden', 'true');
+    lien.append(corps, fleche);
+    item.append(lien);
+    return item;
   }
 
   function construireProduits(conteneur, produits) {
-    produits.forEach(function (produit) {
-      conteneur.append(creerProduit(produit));
+    produits.forEach(function (produit, index) {
+      conteneur.append(creerProduit(produit, index));
     });
   }
 
-  function construireStats() {
-    const conteneur = document.getElementById('hero-stats');
-    const stats = [
-      [Profile.projects.length, 'projets publics'],
-      [Profile.skills.length, 'domaines'],
-      [Profile.tanaverse.produits.length, 'outils Tanaverse']
-    ];
-    stats.forEach(function (stat) {
-      conteneur.append(creerStat(stat[0], stat[1]));
-    });
+  function creerEtape(etape) {
+    const item = creerElement('li', 'step');
+    item.append(creerElement('span', 'step__year', etape.annee));
+    item.append(creerElement('h3', 'step__title', etape.titre));
+    item.append(creerElement('p', 'step__text', etape.texte));
+    return item;
   }
 
   function construireParcours() {
@@ -188,12 +202,77 @@ const ClassicUI = (function () {
     });
   }
 
+  function creerGroupeCompetences(groupe) {
+    const bloc = creerElement('div', 'skill-group');
+    bloc.append(creerElement('h4', 'skill-group__title', groupe.title));
+    const liste = creerElement('ul', 'skill-list');
+    groupe.items.forEach(function (competence) {
+      liste.append(creerElement('li', 'skill-list__item', competence));
+    });
+    bloc.append(liste);
+    return bloc;
+  }
+
+  function construireCompetences() {
+    const conteneur = document.getElementById('skills');
+    Profile.skills.forEach(function (groupe) {
+      conteneur.append(creerGroupeCompetences(groupe));
+    });
+  }
+
+  function estEmail(lien) {
+    return lien.kind === 'email' || lien.url.indexOf('mailto:') === 0;
+  }
+
+  function creerLienSocial(lien) {
+    const item = creerElement('li', 'contact__link-item');
+    if (lien.url === '#') {
+      const span = creerElement('span', 'contact__link contact__link--soon');
+      span.append(document.createTextNode(lien.label + ' '));
+      span.append(creerElement('em', 'contact__soon', 'bientôt'));
+      item.append(span);
+      return item;
+    }
+    const ancre = creerElement('a', 'contact__link', lien.label);
+    ancre.href = lien.url;
+    if (lien.url.indexOf('http') === 0) {
+      ancre.target = '_blank';
+      ancre.rel = 'noopener';
+    }
+    item.append(ancre);
+    return item;
+  }
+
+  function remplirEmail(liens) {
+    const email = liens.find(estEmail);
+    const cible = document.getElementById('contact-email');
+    if (!email || !cible) {
+      return;
+    }
+    cible.href = email.url;
+    cible.append(document.createTextNode(email.label));
+    const fleche = creerElement('span', 'contact__email-arrow', '↗');
+    fleche.setAttribute('aria-hidden', 'true');
+    cible.append(fleche);
+  }
+
+  function construireLiens() {
+    const conteneur = document.getElementById('links');
+    remplirEmail(Profile.links);
+    Profile.links.filter(function (lien) {
+      return !estEmail(lien);
+    }).forEach(function (lien) {
+      conteneur.append(creerLienSocial(lien));
+    });
+  }
+
   function remplirAccueil() {
     document.getElementById('hero-eyebrow').textContent = Profile.eyebrow;
-    document.getElementById('hero-name').textContent = Profile.name;
+    document.getElementById('hero-role').textContent = Profile.role;
     document.getElementById('hero-lead').textContent = Profile.lead;
     document.getElementById('about').textContent = Profile.about;
     document.getElementById('hero-github').href = Profile.github;
+    remplirNomHero();
   }
 
   function remplirTanaverse() {
@@ -205,33 +284,16 @@ const ClassicUI = (function () {
     );
     const bouton = document.getElementById('tanaverse-lien');
     bouton.href = donnees.lien;
-    bouton.textContent = donnees.bouton;
-  }
-
-  function construireProjets() {
-    const conteneur = document.getElementById('projects');
-    Profile.projects.forEach(function (projet) {
-      conteneur.append(creerCarte(projet));
-    });
-  }
-
-  function construireCompetences() {
-    const conteneur = document.getElementById('skills');
-    Profile.skills.forEach(function (groupe) {
-      conteneur.append(creerGroupeCompetences(groupe));
-    });
-  }
-
-  function construireLiens() {
-    const conteneur = document.getElementById('links');
-    Profile.links.forEach(function (lien) {
-      conteneur.append(creerLien(lien));
-    });
+    bouton.append(document.createTextNode(donnees.bouton + ' '));
+    const fleche = creerElement('span', '', '↗');
+    fleche.setAttribute('aria-hidden', 'true');
+    bouton.append(fleche);
   }
 
   function rendre() {
     remplirAccueil();
-    construireStats();
+    construireMurAccueil();
+    construireMur();
     construireProjets();
     remplirTanaverse();
     construireParcours();

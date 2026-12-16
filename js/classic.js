@@ -1,10 +1,11 @@
 /*
  * classic.js : point d'entree de la version classique.
- * Les etapes suivent l'ordre de la page : rendu, navigation, apparition.
+ * Les etapes suivent l'ordre de la page : rendu, visionneuse, navigation, apparition.
  */
 (function () {
   const ETAPES = {
     rendre: ClassicUI.rendre,
+    galerie: ClassicGallery.initialiser,
     naviguer: ClassicNav.initialiser,
     reveler: ClassicReveal.initialiser
   };
