@@ -527,6 +527,18 @@ html, body, #app {
 .panel__body .contact-mail:hover { border-color: var(--cyan); color: var(--cyan); }
 .contact-list { list-style: none; margin-left: 0 !important; }
 .contact-list li { margin-bottom: 0.45rem; }
+.contact-soon-row { display: flex; align-items: center; gap: 0.45rem; color: #958cad; }
+.contact-soon { font-size: 0.76rem; }
+.soon-tag {
+  padding: 0.12rem 0.4rem;
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  border-radius: 999px;
+  color: #c4b5fd;
+  font-size: 0.55rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 /* mur de dessins dans le panneau */
 .panel-drawings {

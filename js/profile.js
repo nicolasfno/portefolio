@@ -763,6 +763,11 @@ class Entity:
       label: 'GitHub',
       url: 'https://github.com/nicolasfno',
       kind: 'social'
+    },
+    {
+      label: 'LinkedIn',
+      url: '#',
+      kind: 'social'
     }
   ]
 };

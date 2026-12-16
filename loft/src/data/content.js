@@ -67,7 +67,8 @@ export const Profile = {
   ],
   links: [
     { label: 'nicolas.fino20@gmail.com', url: 'mailto:nicolas.fino20@gmail.com' },
-    { label: 'GitHub', url: 'https://github.com/nicolasfno' }
+    { label: 'GitHub', url: 'https://github.com/nicolasfno' },
+    { label: 'LinkedIn', url: '#' }
   ],
   drawings: [
     {
@@ -143,6 +144,10 @@ function drawingCards() {
 
 function socialLinks() {
   return Profile.links.filter((lien) => lien.url.indexOf('mailto:') !== 0).map((lien) => {
+    if (lien.url === '#') {
+      return '<li class="contact-soon-row"><span class="contact-soon">' + lien.label + '</span>' +
+        '<em class="soon-tag">bientôt</em></li>';
+    }
     return '<li><a href="' + lien.url + '" target="_blank" rel="noopener">' + lien.label + '</a></li>';
   }).join('');
 }

@@ -127,18 +127,22 @@ test('la page portfolio dessins existe avec son mur et sa visionneuse', function
   assert.ok(fs.existsSync(path.join(racine, 'css/dessins.css')));
 });
 
-test('le vrai email est partage entre les deux portfolios sans lien mort', function () {
+test('le vrai email est partage et LinkedIn reste en attente sur les deux portfolios', function () {
   const profil = chargerProfil();
   const email = profil.links.find(function (lien) {
     return lien.url.indexOf('mailto:') === 0;
   });
   assert.equal(email.url, 'mailto:nicolas.fino20@gmail.com');
   assert.equal(email.label, 'nicolas.fino20@gmail.com');
-  assert.equal(profil.links.some(function (lien) { return lien.url === '#'; }), false);
+  const linkedin = profil.links.find(function (lien) {
+    return lien.label === 'LinkedIn';
+  });
+  assert.ok(linkedin, 'LinkedIn doit rester present');
+  assert.equal(linkedin.url, '#');
   const loft = lireFichier('loft/src/data/content.js');
   assert.ok(loft.includes('nicolas.fino20@gmail.com'));
   assert.equal(loft.includes('nicolas@exemple.com'), false);
-  assert.equal(loft.includes("url: '#'"), false);
+  assert.ok(loft.includes("label: 'LinkedIn', url: '#'"));
   const fichiers = ['classic.html', 'dessins.html', 'js/profile.js', 'loft/src/data/content.js'];
   fichiers.forEach(function (fichier) {
     assert.equal(lireFichier(fichier).includes('nicolas@exemple.com'), false, fichier);
