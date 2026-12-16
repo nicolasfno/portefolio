@@ -48,9 +48,9 @@ export function createLighting(scene) {
   const barLight = point([3.42, 2.62, 3.42], 0xffb36b, 11, 5);
   const playLight = point([-5.15, 4.05, 2.35], 0xff6fe0, 6, 4.5);
   const diamondLight = point([-5.15, 3.42, 0.18], 0xff5ad8, 5, 4);
-  const artFill = point([-4.2, 2.25, -2.4], 0xffb36b, 4.5, 5);
-  const artDesk = point([-4.84, 1.28, -2.91], 0xffb36b, 4, 3.2);
-  const artTablet = point([-4.7, 1.15, -2.2], 0xc4b5fd, 2.5, 2.4);
+  const artFill = point([-4.2, 2.25, -2.4], 0xffb36b, 0.8, 5);
+  const artDesk = point([-4.84, 1.28, -2.91], 0xffb36b, 1.4, 3.2);
+  const artTablet = point([-4.7, 1.15, -2.2], 0xc4b5fd, 1.0, 2.4);
   const artBoard = point([-3.2, 1.8, -0.9], 0xffb36b, 2.5, 3.2);
   const arcadeLight = point([-0.35, 1.2, -2.75], 0xff5ad8, 4, 3.2);
 

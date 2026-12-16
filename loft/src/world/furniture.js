@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, rbox, cyl, sphere, plane, tubeBetween, atlasPlane, applyBlenderRotation } from './builders.js';
+import { box, rbox, cyl, sphere, plane, tubeBetween, applyBlenderRotation } from './builders.js';
 import { DIM } from './dims.js';
 import * as plants from './plants.js';
 
@@ -122,26 +122,26 @@ function makeDrawingWall(g, m) {
   plane(g, [1.42, 0.56], [-5.46, 4.08, 2.35], m.neonPlay, { rot: [0, Math.PI / 2, 0], receive: false, name: 'neon-play' });
   plane(g, [0.88, 0.88], [-5.46, 3.42, 0.18], m.neonDiamond, { rot: [0, Math.PI / 2, 0], receive: false, name: 'neon-diamond' });
 
-  const cols = 4;
-  const rows = 4;
-  const cells = Array.from({ length: cols * rows }, (_, i) => i);
-  const positions = [
-    [-0.68, 0.62, 0.46, 0.58, -0.10], [-0.30, 0.78, 0.42, 0.54, 0.08], [0.04, 0.6, 0.5, 0.64, 0.05],
-    [0.48, 0.7, 0.4, 0.52, -0.08], [0.84, 0.38, 0.38, 0.5, 0.12], [-0.82, 0.16, 0.42, 0.54, 0.06],
-    [-0.42, 0.28, 0.48, 0.6, -0.05], [-0.02, 0.16, 0.36, 0.46, 0.11], [0.38, 0.18, 0.44, 0.56, -0.09],
-    [0.8, -0.12, 0.4, 0.52, 0.07], [-0.72, -0.34, 0.46, 0.58, -0.12], [-0.3, -0.38, 0.38, 0.48, 0.04],
-    [0.12, -0.3, 0.5, 0.64, -0.06], [0.58, -0.46, 0.4, 0.52, 0.1], [-0.84, -0.76, 0.38, 0.48, 0.08],
-    [-0.38, -0.82, 0.44, 0.56, -0.06], [0.02, -0.74, 0.42, 0.54, 0.09], [0.44, -0.86, 0.36, 0.48, -0.1],
-    [0.82, -0.72, 0.38, 0.5, 0.05], [-0.06, 0.98, 0.36, 0.46, -0.04], [0.4, 0.98, 0.4, 0.5, 0.09],
-    [-0.74, 0.92, 0.34, 0.44, 0.1]
+  // cinq illustrations faites sur tablette, épinglées sur le mur de briques
+  const posters = [
+    { mat: m.artworks.samourai, w: 0.58, h: 1.117, worldZ: 3.06, worldY: 2.62, rot: -0.035 },
+    { mat: m.artworks.masqueOni, w: 0.54, h: 1.058, worldZ: 2.40, worldY: 2.8, rot: 0.028 },
+    { mat: m.artworks.lapin, w: 0.54, h: 1.049, worldZ: 1.71, worldY: 2.51, rot: 0.022 },
+    { mat: m.artworks.dragon, w: 0.44, h: 0.673, worldZ: 3.44, worldY: 1.57, rot: -0.04 },
+    { mat: m.artworks.chienDemon, w: 0.5, h: 0.979, worldZ: 1.09, worldY: 1.8, rot: 0.035 }
   ];
 
-  positions.forEach((p, i) => {
-    const cell = cells[(i * 5 + 3) % cells.length];
-    const card = atlasPlane(root, p[2], p[3], cell, [-p[0], p[1], 0.035 + i * 0.0012], [0, 0, p[4]], m.drawings, { cols, rows });
-    card.castShadow = false;
-    // punaise
-    sphere(root, 0.014, [-p[0], p[1] + p[3] / 2 - 0.035, 0.05 + i * 0.0012], i % 3 === 0 ? m.brass : m.neonViolet, { seg: 8, rings: 6, cast: false });
+  posters.forEach((p, i) => {
+    const frame = new THREE.Group();
+    frame.position.set(2.35 - p.worldZ, p.worldY - 2.35, 0.032 + i * 0.003);
+    frame.rotation.z = p.rot;
+    root.add(frame);
+    rbox(frame, [p.w + 0.07, p.h + 0.07, 0.016], 0.006, [0, 0, 0], m.paper);
+    plane(frame, [p.w, p.h], [0, 0, 0.011], p.mat, { cast: false, receive: false });
+    for (const sx of [-1, 1]) {
+      sphere(frame, 0.012, [sx * (p.w / 2 - 0.07), p.h / 2 + 0.018, 0.018], sx < 0 ? m.brass : m.neonViolet,
+        { seg: 8, rings: 6, cast: false });
+    }
   });
 
   // réglette d'éclairage au-dessus du mur
@@ -412,14 +412,17 @@ function makeDrawingCorner(g, m) {
   pinRoot.rotation.y = Math.PI / 2;
   g.add(pinRoot);
   const pinCards = [
-    [-2.86, 1.97, 0.24, 0.3, 2], [-2.55, 1.82, 0.22, 0.27, 7],
-    [-2.2, 2.02, 0.25, 0.3, 12], [-1.95, 1.78, 0.2, 0.26, 5]
+    [-2.7, 1.92, m.artworksPanel.samourai, 0.215, 0.414, -0.02],
+    [-2.43, 1.93, m.artworksPanel.masqueOni, 0.215, 0.421, 0.015],
+    [-2.16, 1.91, m.artworksPanel.lapin, 0.215, 0.417, -0.012],
+    [-1.89, 1.92, m.artworksPanel.chienDemon, 0.215, 0.421, 0.02]
   ];
-  pinCards.forEach(([worldZ, worldY, pw, ph, cell], i) => {
+  pinCards.forEach(([worldZ, worldY, mat, pw, ph, rot], i) => {
     const lx = -(worldZ + 2.35);
     const ly = worldY - 1.9;
-    atlasPlane(pinRoot, pw, ph, cell, [lx, ly, 0.005 + i * 0.001], [0, 0, -i * 0.03], m.drawings, { cols: 4, rows: 4 });
-    sphere(pinRoot, 0.012, [lx, ly + ph / 2 - 0.03, 0.02], i % 2 ? m.brass : m.neonViolet,
+    rbox(pinRoot, [pw + 0.024, ph + 0.024, 0.006], 0.003, [lx, ly, 0.004 + i * 0.001], m.paperKraft, { rot: [0, 0, rot] });
+    plane(pinRoot, [pw, ph], [lx, ly, 0.009 + i * 0.001], mat, { rot: [0, 0, rot], cast: false, receive: false });
+    sphere(pinRoot, 0.012, [lx, ly + ph / 2 + 0.004, 0.014 + i * 0.001], i % 2 ? m.brass : m.neonViolet,
       { seg: 8, rings: 6, cast: false });
   });
   box(g, [0.035, 0.025, 1.25], [-5.38, 2.33, -2.35], m.warmGlow, { cast: false });

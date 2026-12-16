@@ -5,7 +5,8 @@ export default defineConfig({
   publicDir: 'public',
   server: {
     port: 5173,
-    host: '127.0.0.1'
+    host: '127.0.0.1',
+    fs: { allow: ['..'] }
   },
   build: {
     outDir: '../room',

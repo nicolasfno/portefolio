@@ -1,4 +1,9 @@
 import * as THREE from 'three';
+import samouraiUrl from '../../../assets/classic/dessins/samourai.png';
+import masqueOniUrl from '../../../assets/classic/dessins/masque-oni.png';
+import lapinUrl from '../../../assets/classic/dessins/lapin.png';
+import dragonUrl from '../../../assets/classic/dessins/dragon.png';
+import chienDemonUrl from '../../../assets/classic/dessins/chien-demon.png';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -792,10 +797,45 @@ m.neonDiamond = new THREE.MeshBasicMaterial({ map: neonShapeTexture('diamond'), 
 m.neonCloud = new THREE.MeshBasicMaterial({ map: neonShapeTexture('cloud'), transparent: true, toneMapped: false, depthWrite: false, side: THREE.DoubleSide });
 m.floorCloud = new THREE.MeshBasicMaterial({ map: neonShapeTexture('cloud'), transparent: true, toneMapped: false, depthWrite: false, opacity: 0.82 });
 m.cityTex = cityTextureDusk();
-  m.drawingsTex = drawingAtlas();
-  m.drawings = new THREE.MeshStandardMaterial({ map: m.drawingsTex, roughness: 0.92, side: THREE.DoubleSide });
   m.neonLogo = new THREE.MeshBasicMaterial({ map: neonLogoTexture(), transparent: true, toneMapped: false, depthWrite: false, side: THREE.DoubleSide });
   m.painting = new THREE.MeshStandardMaterial({ map: paintingTexture(), roughness: 0.9 });
+
+  // Illustrations tablette affichées sur le mur du loft et le panneau sous la mezzanine.
+  const artLoader = new THREE.TextureLoader();
+  const loadArt = async (url) => {
+    const tex = await artLoader.loadAsync(url);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    return tex;
+  };
+  const [samouraiTex, masqueOniTex, lapinTex, dragonTex, chienDemonTex] = await Promise.all([
+    loadArt(samouraiUrl),
+    loadArt(masqueOniUrl),
+    loadArt(lapinUrl),
+    loadArt(dragonUrl),
+    loadArt(chienDemonUrl)
+  ]);
+  const artMat = (map) => new THREE.MeshStandardMaterial({
+    map,
+    roughness: 0.86,
+    metalness: 0,
+    side: THREE.DoubleSide
+  });
+  m.artworks = {
+    samourai: artMat(samouraiTex),
+    masqueOni: artMat(masqueOniTex),
+    lapin: artMat(lapinTex),
+    dragon: artMat(dragonTex),
+    chienDemon: artMat(chienDemonTex)
+  };
+  const printMat = (map) => new THREE.MeshBasicMaterial({ map, color: 0xcccccc, side: THREE.DoubleSide });
+  m.artworksPanel = {
+    samourai: printMat(samouraiTex),
+    masqueOni: printMat(masqueOniTex),
+    lapin: printMat(lapinTex),
+    dragon: printMat(dragonTex),
+    chienDemon: printMat(chienDemonTex)
+  };
 
   return m;
 }
