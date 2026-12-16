@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/classic.css?v=atelier18">
+  <link rel="stylesheet" href="css/classic.css?v=atelier19">
   <script src="js/preview.js"></script>
 </head>
 <body>
@@ -27,11 +27,11 @@
       <span class="logo__sub">portfolio</span>
     </a>
     <nav class="top__nav" aria-label="Sommaire">
-      <a href="#dessins">Dessins</a>
       <a href="#projets">Projets</a>
       <a href="#tanaverse">Tanaverse</a>
       <a href="#parcours">Parcours</a>
       <a href="#carnet">Carnet</a>
+      <a href="#dessins">Dessins</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -56,8 +56,8 @@
         <p class="hero__role" id="hero-role"></p>
         <p class="hero__lead" id="hero-lead"></p>
         <div class="hero__actions">
-          <a class="btn btn--ink" href="#dessins">Voir les dessins <span class="btn__icon" aria-hidden="true">↓</span></a>
-          <a class="btn btn--outline" href="room/index.html">Entrer dans le loft <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ink" href="#projets">Voir mes projets <span class="btn__icon" aria-hidden="true">↓</span></a>
+          <a class="btn btn--outline" href="dessins.html">Portfolio dessins <span aria-hidden="true">↗</span></a>
           <a class="link-quiet" id="hero-github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero__note">
@@ -70,26 +70,129 @@
       </div>
     </section>
 
-    <section class="section section--dessins" id="dessins">
+    <section class="section" id="projets">
       <header class="section__head">
         <div class="section__meta">
           <span class="section__num">01</span>
-          <p class="section__kicker">Carnet &amp; dessins</p>
+          <p class="section__kicker">Projets</p>
         </div>
         <div class="section__title">
-          <h2>Des idées, d'abord <em>au crayon.</em></h2>
+          <h2>Ce que je construis <em>en vrai.</em></h2>
           <p class="section__intro">
-            Avant de finir en projet ou en interface, tout commence par une
-            feuille posée sur le mur du loft. Voici les dessins qui y vivent —
-            et l'atelier qui les accueille.
+            Des outils utiles, des jeux pour apprendre, des dashboards pour
+            organiser. Quatre projets publics, à parcourir directement sur GitHub.
+          </p>
+        </div>
+      </header>
+      <div class="project-list" id="projects"></div>
+    </section>
+
+    <section class="section" id="tanaverse">
+      <header class="section__head">
+        <div class="section__meta">
+          <span class="section__num">02</span>
+          <p class="section__kicker">Tanaverse</p>
+        </div>
+        <div class="section__title">
+          <h2>Un projet collectif, <em>trois outils.</em></h2>
+        </div>
+      </header>
+      <div class="tanaverse">
+        <div class="tanaverse__intro">
+          <p class="tanaverse__texte" id="tanaverse-texte"></p>
+          <a class="btn btn--ink" id="tanaverse-lien" target="_blank" rel="noopener"></a>
+          <p class="tanaverse__note">Trois outils pensés pour le terrain, réunis derrière une même interface.</p>
+        </div>
+        <ol class="products" id="tanaverse-produits"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="parcours">
+      <header class="section__head">
+        <div class="section__meta">
+          <span class="section__num">03</span>
+          <p class="section__kicker">Parcours</p>
+        </div>
+        <div class="section__title">
+          <h2>Le chemin <em>parcouru.</em></h2>
+          <p class="section__intro">
+            Deux années d'études, des projets personnels et l'aventure Tanaverse.
           </p>
         </div>
       </header>
 
-      <div class="wall" id="drawing-wall" aria-label="Mur de dessins de l'atelier"></div>
-      <p class="wall__hint">
-        <span aria-hidden="true">↳</span> Clique sur une feuille pour la regarder de plus près.
-      </p>
+      <ol class="parcours" id="parcours-liste"></ol>
+
+      <div class="skills-block" id="competences">
+        <div class="skills-block__head">
+          <p class="section__kicker">Compétences</p>
+          <h3>Outils &amp; <em>terrains de jeu</em></h3>
+        </div>
+        <div class="skills" id="skills"></div>
+      </div>
+    </section>
+
+    <section class="section section--carnet" id="carnet">
+      <header class="section__head">
+        <div class="section__meta">
+          <span class="section__num">04</span>
+          <p class="section__kicker">Carnet</p>
+        </div>
+        <div class="section__title">
+          <h2>Un carnet qui se <em>relie tout seul.</em></h2>
+          <p class="section__intro">
+            Mes notes de cours, de veille et de projets, reliées comme dans un
+            graphe Obsidian. Clique sur un nœud pour ouvrir la note et glisse
+            les nœuds pour explorer.
+          </p>
+        </div>
+      </header>
+
+      <div class="graph-layout">
+        <div class="graph-panel">
+          <div class="graph-bar">
+            <div class="graph-legend" id="graph-legend" aria-label="Familles de notes"></div>
+            <button class="graph-reset" id="graph-reset" type="button">Recentrer</button>
+          </div>
+          <div class="graph-stage" id="graph-stage">
+            <svg class="graph-svg" id="graph-svg" role="group"
+                 aria-label="Graphe interactif des notes du carnet"></svg>
+          </div>
+          <p class="graph-hint">
+            <span aria-hidden="true">↳</span> Glisse un nœud pour le déplacer,
+            clique pour ouvrir sa note.
+          </p>
+          <div class="graph-index" id="graph-index" role="group"
+               aria-label="Index des notes du carnet"></div>
+        </div>
+        <aside class="note" id="note-panel" data-famille="projet"
+               aria-label="Note sélectionnée" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="section section--dessins" id="dessins">
+      <header class="section__head">
+        <div class="section__meta">
+          <span class="section__num">05</span>
+          <p class="section__kicker">Dessins</p>
+        </div>
+        <div class="section__title">
+          <h2>Le mur de l'atelier, <em>en aperçu.</em></h2>
+          <p class="section__intro">
+            Quelques feuilles parmi celles épinglées sur la brique du loft :
+            recherches de personnages, portraits, villes et nuanciers. Tout le
+            reste du mur vit dans le portfolio dessins.
+          </p>
+        </div>
+      </header>
+
+      <div class="mini-wall" id="mini-wall" aria-label="Sélection de dessins de l'atelier"></div>
+      <div class="mini-wall__foot">
+        <p class="wall__hint">
+          <span aria-hidden="true">↳</span> Clique sur une feuille pour la regarder de plus près.
+        </p>
+        <a class="btn btn--ink" href="dessins.html">Ouvrir le portfolio dessins <span aria-hidden="true">↗</span></a>
+      </div>
 
       <aside class="atelier" id="atelier" aria-labelledby="atelier-titre">
         <figure class="atelier__figure">
@@ -123,106 +226,6 @@
           </div>
         </div>
       </aside>
-    </section>
-
-    <section class="section" id="projets">
-      <header class="section__head">
-        <div class="section__meta">
-          <span class="section__num">02</span>
-          <p class="section__kicker">Projets</p>
-        </div>
-        <div class="section__title">
-          <h2>Ce que je construis <em>en vrai.</em></h2>
-          <p class="section__intro">
-            Des outils utiles, des jeux pour apprendre, des dashboards pour
-            organiser. Quatre projets publics, à parcourir directement sur GitHub.
-          </p>
-        </div>
-      </header>
-      <div class="project-list" id="projects"></div>
-    </section>
-
-    <section class="section" id="tanaverse">
-      <header class="section__head">
-        <div class="section__meta">
-          <span class="section__num">03</span>
-          <p class="section__kicker">Tanaverse</p>
-        </div>
-        <div class="section__title">
-          <h2>Un projet collectif, <em>trois outils.</em></h2>
-        </div>
-      </header>
-      <div class="tanaverse">
-        <div class="tanaverse__intro">
-          <p class="tanaverse__texte" id="tanaverse-texte"></p>
-          <a class="btn btn--ink" id="tanaverse-lien" target="_blank" rel="noopener"></a>
-          <p class="tanaverse__note">Trois outils pensés pour le terrain, réunis derrière une même interface.</p>
-        </div>
-        <ol class="products" id="tanaverse-produits"></ol>
-      </div>
-    </section>
-
-    <section class="section" id="parcours">
-      <header class="section__head">
-        <div class="section__meta">
-          <span class="section__num">04</span>
-          <p class="section__kicker">Parcours</p>
-        </div>
-        <div class="section__title">
-          <h2>Le chemin <em>parcouru.</em></h2>
-          <p class="section__intro">
-            Deux années d'études, des projets personnels et l'aventure Tanaverse.
-          </p>
-        </div>
-      </header>
-
-      <ol class="parcours" id="parcours-liste"></ol>
-
-      <div class="skills-block" id="competences">
-        <div class="skills-block__head">
-          <p class="section__kicker">Compétences</p>
-          <h3>Outils &amp; <em>terrains de jeu</em></h3>
-        </div>
-        <div class="skills" id="skills"></div>
-      </div>
-    </section>
-
-    <section class="section section--carnet" id="carnet">
-      <header class="section__head">
-        <div class="section__meta">
-          <span class="section__num">05</span>
-          <p class="section__kicker">Carnet</p>
-        </div>
-        <div class="section__title">
-          <h2>Un carnet qui se <em>relie tout seul.</em></h2>
-          <p class="section__intro">
-            Mes notes de cours, de veille et de projets, reliées comme dans un
-            graphe Obsidian. Clique sur un nœud pour ouvrir la note et glisse
-            les nœuds pour explorer.
-          </p>
-        </div>
-      </header>
-
-      <div class="graph-layout">
-        <div class="graph-panel">
-          <div class="graph-bar">
-            <div class="graph-legend" id="graph-legend" aria-label="Familles de notes"></div>
-            <button class="graph-reset" id="graph-reset" type="button">Recentrer</button>
-          </div>
-          <div class="graph-stage" id="graph-stage">
-            <svg class="graph-svg" id="graph-svg" role="group"
-                 aria-label="Graphe interactif des notes du carnet"></svg>
-          </div>
-          <p class="graph-hint">
-            <span aria-hidden="true">↳</span> Glisse un nœud pour le déplacer,
-            clique pour ouvrir sa note.
-          </p>
-          <div class="graph-index" id="graph-index" role="group"
-               aria-label="Index des notes du carnet"></div>
-        </div>
-        <aside class="note" id="note-panel" data-famille="projet"
-               aria-label="Note sélectionnée" aria-live="polite"></aside>
-      </div>
     </section>
 
     <section class="section section--about" id="apropos">
@@ -334,13 +337,13 @@
     </div>
   </dialog>
 
-  <script src="js/profile.js?v=atelier18"></script>
-  <script src="js/classic-ui.js?v=atelier18"></script>
-  <script src="js/classic-cases.js?v=atelier18"></script>
-  <script src="js/classic-carnet.js?v=atelier18"></script>
-  <script src="js/classic-gallery.js?v=atelier18"></script>
-  <script src="js/classic-nav.js?v=atelier18"></script>
-  <script src="js/classic-reveal.js?v=atelier18"></script>
-  <script src="js/classic.js?v=atelier18"></script>
+  <script src="js/profile.js?v=atelier19"></script>
+  <script src="js/classic-ui.js?v=atelier19"></script>
+  <script src="js/classic-cases.js?v=atelier19"></script>
+  <script src="js/classic-carnet.js?v=atelier19"></script>
+  <script src="js/classic-gallery.js?v=atelier19"></script>
+  <script src="js/classic-nav.js?v=atelier19"></script>
+  <script src="js/classic-reveal.js?v=atelier19"></script>
+  <script src="js/classic.js?v=atelier19"></script>
 </body>
 </html>

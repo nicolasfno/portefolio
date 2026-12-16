@@ -78,6 +78,7 @@ const Profile = {
     }
   ],
   heroWall: ['luciole', 'nuit', 'portrait', 'nuancier'],
+  miniWall: ['luciole', 'nuit', 'portrait-kraft', 'ville'],
   projects: [
     {
       slug: 'tanasync',

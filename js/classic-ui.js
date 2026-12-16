@@ -65,13 +65,13 @@ const ClassicUI = (function () {
 
   function creerNoteMur() {
     const note = creerElement('a', 'pin pin--note');
-    note.href = '#dessins';
-    note.setAttribute('aria-label', 'Voir tout le mur de dessins');
+    note.href = 'dessins.html';
+    note.setAttribute('aria-label', 'Ouvrir le portfolio dessins');
     const texte = creerElement('span', 'pin__note-text');
     texte.append(document.createTextNode('Tout le mur'));
     texte.append(creerElement('br'));
     texte.append(document.createTextNode('de dessins'));
-    note.append(texte, creerElement('span', 'pin__note-arrow', '↓'));
+    note.append(texte, creerElement('span', 'pin__note-arrow', '↗'));
     note.lastChild.setAttribute('aria-hidden', 'true');
     return note;
   }
@@ -88,19 +88,19 @@ const ClassicUI = (function () {
     conteneur.append(creerNoteMur());
   }
 
-  function creerBoutonMur(dessin) {
+  function creerBoutonMini(dessin) {
     const bouton = creerElement('button', 'drawing__open');
     bouton.type = 'button';
     bouton.dataset.drawing = dessin.id;
     bouton.setAttribute('aria-label', 'Agrandir le dessin : ' + dessin.titre);
-    bouton.append(creerImage(dessin.src, dessin.alt, dessin.id !== 'luciole'));
+    bouton.append(creerImage(dessin.src, dessin.alt, true));
     const zoom = creerElement('span', 'drawing__zoom', 'Agrandir');
     zoom.setAttribute('aria-hidden', 'true');
     bouton.append(zoom);
     return bouton;
   }
 
-  function creerLegendeDessin(dessin, index) {
+  function creerLegendeMini(dessin, index) {
     const legende = creerElement('figcaption', 'drawing__caption');
     legende.append(creerElement('span', 'drawing__index', numeroter(index)));
     const texte = creerElement('span', 'drawing__text');
@@ -110,18 +110,27 @@ const ClassicUI = (function () {
     return legende;
   }
 
-  function creerDessinMur(dessin, index) {
-    const figure = creerElement('figure', 'drawing drawing--' + dessin.id);
+  function creerDessinMini(dessin, index) {
+    const figure = creerElement('figure', 'drawing mini-drawing');
+    figure.dataset.dessin = dessin.id;
     const feuille = creerElement('div', 'drawing__sheet');
-    feuille.append(creerBoutonMur(dessin));
-    figure.append(feuille, creerLegendeDessin(dessin, index));
+    feuille.append(creerBoutonMini(dessin));
+    figure.append(feuille, creerLegendeMini(dessin, index));
     return figure;
   }
 
-  function construireMur() {
-    const conteneur = document.getElementById('drawing-wall');
-    Profile.drawings.forEach(function (dessin, index) {
-      conteneur.append(creerDessinMur(dessin, index));
+  function construireMiniMur() {
+    const conteneur = document.getElementById('mini-wall');
+    if (!conteneur) {
+      return;
+    }
+    const ids = Array.isArray(Profile.miniWall) ? Profile.miniWall : Profile.heroWall;
+    ids.forEach(function (id, index) {
+      const dessin = trouverDessin(id);
+      if (!dessin) {
+        return;
+      }
+      conteneur.append(creerDessinMini(dessin, index));
     });
   }
 
@@ -298,7 +307,7 @@ const ClassicUI = (function () {
   function rendre() {
     remplirAccueil();
     construireMurAccueil();
-    construireMur();
+    construireMiniMur();
     construireProjets();
     remplirTanaverse();
     construireParcours();

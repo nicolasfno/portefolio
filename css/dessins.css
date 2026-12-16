@@ -1,0 +1,451 @@
+/*
+ * dessins.css : portfolio dessins dedie.
+ * Reutilise les variables, boutons, en-tete et visionneuse de classic.css ;
+ * ajoute l'intro editoriale et le mur complet.
+ */
+.dessins-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 6vw, 5rem) var(--gutter) 0;
+}
+
+.dessins-head {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.62fr) minmax(0, 1.9fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.dessins-head__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+}
+
+.dessins-kicker {
+  color: var(--accent-deep);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.dessins-count {
+  color: var(--text-soft);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.dessins-head h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.9rem);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.dessins-head h1 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.dessins-lead {
+  max-width: 43rem;
+  margin-top: 1.35rem;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.dessins-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+  margin-top: 1.5rem;
+}
+
+.dessins-galerie {
+  padding: clamp(2.75rem, 5vw, 4.25rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.dessins-mur {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.8vw, 1.75rem);
+  row-gap: clamp(2.25rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-top: 0.75rem;
+}
+
+.oeuvre {
+  min-width: 0;
+  margin: 0;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.45s var(--ease);
+}
+
+.oeuvre:hover,
+.oeuvre:focus-within {
+  z-index: 3;
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.oeuvre__sheet {
+  position: relative;
+  padding: 8px;
+  border: 1px solid rgba(20, 12, 36, 0.1);
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 0.45s var(--ease);
+}
+
+.oeuvre:hover .oeuvre__sheet,
+.oeuvre:focus-within .oeuvre__sheet {
+  box-shadow: var(--shadow-paper-hover);
+}
+
+.oeuvre__sheet::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 2;
+  width: 68px;
+  height: 21px;
+  background: rgba(213, 194, 156, 0.74);
+  box-shadow: 0 1px 2px rgba(50, 33, 20, 0.12);
+  transform: translateX(-50%) rotate(-1.2deg);
+  pointer-events: none;
+}
+
+.oeuvre:nth-child(even) .oeuvre__sheet::before {
+  background: rgba(203, 186, 150, 0.72);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.oeuvre__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.oeuvre__open:focus-visible {
+  outline: 2px solid #6d3fe0;
+  outline-offset: 3px;
+}
+
+.oeuvre__open img {
+  width: 100%;
+  height: auto;
+}
+
+.oeuvre__zoom {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  padding: 0.35rem 0.55rem;
+  background: #1a102c;
+  color: #f3effb;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.oeuvre__open:hover .oeuvre__zoom,
+.oeuvre__open:focus-visible .oeuvre__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .oeuvre__zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.oeuvre__caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 0.2rem 0;
+}
+
+.oeuvre__index {
+  flex: none;
+  padding-top: 0.15rem;
+  color: var(--accent-deep);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.oeuvre__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.oeuvre__title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.oeuvre__legend {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.oeuvre--luciole {
+  grid-column: 1 / span 5;
+  --r: -1.6deg;
+}
+
+.oeuvre--luciole .oeuvre__sheet {
+  padding: 0;
+  background: #f6efdf;
+}
+
+.oeuvre--luciole .oeuvre__sheet::before {
+  top: -12px;
+  width: 80px;
+  background: rgba(139, 92, 246, 0.5);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.oeuvre--nuit {
+  grid-column: 7 / span 3;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  --r: 2.2deg;
+}
+
+.oeuvre--nuit .oeuvre__sheet {
+  padding: 9px;
+  background: #fbf8f0;
+}
+
+.oeuvre--portrait {
+  grid-column: 10 / span 3;
+  margin-top: 0.75rem;
+  --r: -2.6deg;
+}
+
+.oeuvre--ville {
+  grid-column: 2 / span 2;
+  margin-top: 1.25rem;
+  --r: 2.8deg;
+}
+
+.oeuvre--perspective {
+  grid-column: 5 / span 2;
+  margin-top: 3rem;
+  --r: -2deg;
+}
+
+.oeuvre--nuancier {
+  grid-column: 8 / span 2;
+  --r: 1.8deg;
+}
+
+.oeuvre--nuancier .oeuvre__sheet::before {
+  background: rgba(125, 211, 252, 0.55);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.oeuvre--portrait-kraft {
+  grid-column: 11 / span 2;
+  margin-top: 2.25rem;
+  --r: -3.2deg;
+}
+
+.dessins-suite {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.dessins-suite h2 {
+  margin: 1rem 0 1.25rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.dessins-suite h2 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.dessins-suite__copy p:last-child {
+  max-width: 36rem;
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+.dessins-suite__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.dessins-pied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 2.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.dessins-pied__note {
+  color: rgba(201, 192, 220, 0.62);
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.dessins-pied__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.dessins-pied__nav a {
+  color: rgba(201, 192, 220, 0.78);
+  transition: color 0.2s;
+}
+
+.dessins-pied__nav a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .dessins-mur {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .oeuvre--luciole {
+    grid-column: auto / span 2;
+    margin-top: 0;
+  }
+
+  .oeuvre--nuit {
+    grid-column: auto / span 1;
+    margin-top: 1.25rem;
+  }
+
+  .oeuvre--portrait,
+  .oeuvre--ville,
+  .oeuvre--perspective,
+  .oeuvre--nuancier,
+  .oeuvre--portrait-kraft {
+    grid-column: auto / span 1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .dessins-head {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .dessins-head__meta {
+    padding-top: 0;
+  }
+
+  .dessins-suite {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .dessins-page {
+    padding-top: 2.25rem;
+  }
+
+  .dessins-suite__actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 620px) {
+  .dessins-mur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem 1.25rem;
+  }
+
+  .oeuvre--luciole {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .oeuvre--nuit,
+  .oeuvre--portrait,
+  .oeuvre--ville,
+  .oeuvre--perspective,
+  .oeuvre--nuancier,
+  .oeuvre--portrait-kraft {
+    grid-column: auto / span 1;
+    margin-top: 0;
+  }
+
+  .oeuvre {
+    --r: 0deg;
+  }
+
+  .oeuvre__legend {
+    font-size: 0.74rem;
+  }
+
+  .dessins-pied {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

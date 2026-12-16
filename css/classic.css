@@ -593,7 +593,7 @@ p {
 }
 
 .pin--note:hover .pin__note-arrow {
-  transform: translateY(4px);
+  transform: translate(3px, -3px);
 }
 
 /* Structure des sections */
@@ -892,6 +892,69 @@ p {
 .wall__hint span {
   margin-right: 0.35rem;
   color: var(--accent);
+}
+
+/* Mini mur de dessins du portfolio classique */
+.mini-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+  padding-top: 0.5rem;
+}
+
+.mini-drawing {
+  --r: 0deg;
+}
+
+.mini-drawing:nth-child(1) {
+  --r: -1.5deg;
+}
+
+.mini-drawing:nth-child(2) {
+  margin-top: clamp(1.25rem, 3vw, 2.2rem);
+  --r: 2deg;
+}
+
+.mini-drawing:nth-child(3) {
+  margin-top: 0.65rem;
+  --r: -2.2deg;
+}
+
+.mini-drawing:nth-child(4) {
+  margin-top: clamp(1.5rem, 3.5vw, 2.6rem);
+  --r: 2.5deg;
+}
+
+.mini-drawing[data-dessin="luciole"] .drawing__sheet {
+  padding: 0;
+  background: #f6efdf;
+}
+
+.mini-drawing[data-dessin="luciole"] .drawing__sheet::before {
+  top: -12px;
+  width: 76px;
+  background: rgba(139, 92, 246, 0.5);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.mini-drawing[data-dessin="nuit"] .drawing__sheet {
+  padding: 9px;
+  background: #fbf8f0;
+}
+
+.mini-wall__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.mini-wall__foot .wall__hint {
+  margin: 0;
+  text-align: left;
 }
 
 /* Le loft derriere les dessins */
@@ -3492,6 +3555,44 @@ html.is-preview .pin--note {
 
   .case__code-text {
     padding: 0.85rem 0.9rem 0.85rem 0.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mini-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .mini-drawing:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .mini-drawing:nth-child(even) {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .mini-wall {
+    gap: 1.5rem 1rem;
+  }
+
+  .mini-drawing:nth-child(even) {
+    margin-top: 1rem;
+  }
+
+  .mini-drawing .drawing__title {
+    font-size: 1rem;
+  }
+
+  .mini-wall__foot {
+    align-items: flex-start;
+  }
+
+  .mini-wall__foot .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

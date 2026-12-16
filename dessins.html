@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dessins — Nicolas Fino</title>
+  <meta name="description" content="Le portfolio dessins de Nicolas Fino : tout le mur de l'atelier, des recherches de personnages aux portraits, villes et nuanciers épinglés dans le loft.">
+  <meta name="theme-color" content="#0b0714">
+  <meta property="og:title" content="Dessins — Nicolas Fino">
+  <meta property="og:description" content="Tout le mur de dessins de l'atelier : recherches, portraits, villes et nuanciers.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/classic/dessins/luciole.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0714'/%3E%3Ctext x='31' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23f3effb'%3ENF%3C/text%3E%3Ccircle cx='50' cy='43' r='4' fill='%23c4b5fd'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/classic.css?v=atelier19">
+  <link rel="stylesheet" href="css/dessins.css?v=1">
+</head>
+<body class="page-dessins">
+
+  <a class="skip-link" href="#dessins-mur">Aller aux dessins</a>
+
+  <header class="top">
+    <a class="logo" href="classic.html" aria-label="Nicolas Fino — portfolio">
+      <span class="logo__mark">NF</span><span class="logo__dot">.</span>
+      <span class="logo__sub">dessins</span>
+    </a>
+    <nav class="top__nav" aria-label="Navigation">
+      <a href="classic.html">Portfolio</a>
+      <a href="classic.html#projets">Projets</a>
+      <a href="classic.html#contact">Contact</a>
+    </nav>
+    <a class="switch-link" href="classic.html">Retour au portfolio</a>
+  </header>
+
+  <main class="dessins-page">
+
+    <header class="dessins-head">
+      <div class="dessins-head__meta">
+        <p class="dessins-kicker">Nicolas Fino — Portfolio dessins</p>
+        <p class="dessins-count" id="dessins-count"></p>
+      </div>
+      <div class="dessins-head__title">
+        <h1>Le mur de l'atelier, <em>en entier.</em></h1>
+        <p class="dessins-lead">
+          Tous les dessins épinglés dans le loft : recherches de personnages,
+          portraits au feutre, villes, nuanciers et la toile du chevalet.
+          Clique sur une feuille pour l'ouvrir en grand.
+        </p>
+        <div class="dessins-head__actions">
+          <a class="link-quiet" href="classic.html#dessins">Revoir le mini mur du portfolio <span aria-hidden="true">↙</span></a>
+          <a class="link-quiet" href="room/index.html">Entrer dans le loft 3D <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="dessins-galerie" aria-label="Tous les dessins de l'atelier">
+      <div class="dessins-mur" id="dessins-mur"></div>
+    </section>
+
+    <section class="dessins-suite" aria-labelledby="dessins-suite-titre">
+      <div class="dessins-suite__copy">
+        <p class="dessins-kicker">Derrière ces feuilles</p>
+        <h2 id="dessins-suite-titre">Elles vivent dans <em>le loft.</em></h2>
+        <p>
+          Ces dessins sont ceux du mur de briques du loft-atelier, entre le
+          coin dessin sous la mezzanine et l'escalier. Le portfolio classique
+          les montre en aperçu ; ici, tout le mur est ouvert.
+        </p>
+      </div>
+      <div class="dessins-suite__actions">
+        <a class="btn btn--ink" href="classic.html">Retour au portfolio <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline" href="room/index.html">Entrer dans le loft 3D <span aria-hidden="true">↗</span></a>
+        <a class="link-quiet" href="classic.html#contact">Me contacter <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="dessins-pied">
+    <span>© 2026 Nicolas Fino</span>
+    <span class="dessins-pied__note">Dessins épinglés dans le loft-atelier.</span>
+    <nav class="dessins-pied__nav" aria-label="Liens de pied de page">
+      <a href="classic.html">Portfolio</a>
+      <a href="classic.html#dessins">Mini mur</a>
+      <a href="classic.html#contact">Contact</a>
+    </nav>
+  </footer>
+
+  <dialog class="lightbox" id="drawing-lightbox" aria-labelledby="lightbox-titre">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fermer le dessin">×</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Dessin précédent">←</button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" id="lightbox-image" alt="">
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__count" id="lightbox-count"></span>
+          <strong class="lightbox__title" id="lightbox-titre"></strong>
+          <span class="lightbox__legend" id="lightbox-legende"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Dessin suivant">→</button>
+    </div>
+  </dialog>
+
+  <script src="js/profile.js?v=atelier19"></script>
+  <script src="js/classic-gallery.js?v=atelier19"></script>
+  <script src="js/dessins-page.js?v=1"></script>
+</body>
+</html>

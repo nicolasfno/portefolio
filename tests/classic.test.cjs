@@ -104,6 +104,29 @@ test('chaque projet propose des onglets de code adaptes a sa stack', function ()
   });
 });
 
+test('le portfolio classique expose une selection de dessins pour le mini mur', function () {
+  const profil = chargerProfil();
+  const ids = new Set(profil.drawings.map(function (dessin) { return dessin.id; }));
+  assert.ok(Array.isArray(profil.miniWall));
+  assert.ok(profil.miniWall.length >= 3 && profil.miniWall.length <= 6);
+  const vus = new Set();
+  profil.miniWall.forEach(function (id) {
+    assert.ok(ids.has(id), 'dessin du mini mur inconnu : ' + id);
+    assert.equal(vus.has(id), false, 'doublon dans le mini mur : ' + id);
+    vus.add(id);
+  });
+});
+
+test('la page portfolio dessins existe avec son mur et sa visionneuse', function () {
+  const page = lireFichier('dessins.html');
+  assert.match(page, /id="dessins-mur"/);
+  assert.match(page, /id="drawing-lightbox"/);
+  assert.match(page, /js\/dessins-page\.js/);
+  assert.match(page, /css\/dessins\.css/);
+  assert.ok(fs.existsSync(path.join(racine, 'js/dessins-page.js')));
+  assert.ok(fs.existsSync(path.join(racine, 'css/dessins.css')));
+});
+
 test('le carnet forme un graphe de notes coherent et connecte', function () {
   const profil = chargerProfil();
   const carnet = profil.carnet;
