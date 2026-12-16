@@ -72,24 +72,29 @@ export const Profile = {
   ],
   drawings: [
     {
-      titre: 'Idée 02 — Luciole',
-      src: '../assets/classic/dessins/luciole.png',
-      alt: 'Croquis de recherche de personnage : visage rond, grand chapeau et annotations.'
+      titre: 'Samouraï sous les cerisiers',
+      src: '../assets/classic/dessins/samourai.png',
+      alt: 'Illustration numérique d\'un samouraï sous un grand cerisier rose.'
     },
     {
-      titre: 'Nuit sur la ville',
-      src: '../assets/classic/dessins/nuit-sur-la-ville.png',
-      alt: 'Peinture d\'un paysage nocturne : lune jaune, montagnes sombres et lignes colorées.'
+      titre: 'Masque oni',
+      src: '../assets/classic/dessins/masque-oni.png',
+      alt: 'Illustration numérique d\'un masque de démon japonais bleu aux cornes argentées.'
     },
     {
-      titre: 'Portrait kraft',
-      src: '../assets/classic/dessins/portrait-kraft.png',
-      alt: 'Dessin au feutre d\'un personnage souriant aux yeux plissés, sur papier kraft.'
+      titre: 'Lapin aux marguerites',
+      src: '../assets/classic/dessins/lapin.png',
+      alt: 'Illustration numérique d\'un petit lapin gris et rose entre deux marguerites.'
     },
     {
-      titre: 'Nuancier',
-      src: '../assets/classic/dessins/nuancier.png',
-      alt: 'Dessin d\'une palette de couleurs : carrés cyan, orange, magenta, vert et violet.'
+      titre: 'Dragon céleste',
+      src: '../assets/classic/dessins/dragon.png',
+      alt: 'Illustration numérique d\'un dragon asiatique enroulé dans un médaillon sombre.'
+    },
+    {
+      titre: 'Chien démon',
+      src: '../assets/classic/dessins/chien-demon.png',
+      alt: 'Illustration numérique d\'une tête de chien démoniaque aux crocs acérés.'
     }
   ]
 };
@@ -206,7 +211,7 @@ export const Content = {
   },
   dessins: {
     title: 'Le mur de dessins',
-    html: '<p>Des feuilles épinglées sur la brique du loft : recherches de personnages, portraits au feutre, villes, nuanciers et la toile du chevalet.</p>' +
+    html: '<p>Illustrations et dessins de l\'atelier : samouraï, masque oni, dragon, lapin et chien démon, réalisés sur tablette.</p>' +
       '<div class="panel-drawings">' + drawingCards() + '</div>' +
       '<p class="panel-note">Tout le mur est exposé en grand dans le portfolio dessins.</p>' +
       '<div class="panel-actions">' +

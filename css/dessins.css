@@ -228,66 +228,33 @@
   line-height: 1.45;
 }
 
-.oeuvre--luciole {
-  grid-column: 1 / span 5;
+.oeuvre--samourai {
+  grid-column: 1 / span 4;
   --r: -1.6deg;
 }
 
-.oeuvre--luciole .oeuvre__sheet {
-  padding: 0;
-  background: #f6efdf;
-}
-
-.oeuvre--luciole .oeuvre__sheet::before {
-  top: -12px;
-  width: 80px;
-  background: rgba(139, 92, 246, 0.5);
-  transform: translateX(-50%) rotate(-1.5deg);
-}
-
-.oeuvre--nuit {
-  grid-column: 7 / span 3;
+.oeuvre--masque-oni {
+  grid-column: 6 / span 3;
   margin-top: clamp(1.5rem, 3vw, 3rem);
-  --r: 2.2deg;
+  --r: 2deg;
 }
 
-.oeuvre--nuit .oeuvre__sheet {
-  padding: 9px;
-  background: #fbf8f0;
-}
-
-.oeuvre--portrait {
+.oeuvre--lapin {
   grid-column: 10 / span 3;
   margin-top: 0.75rem;
-  --r: -2.6deg;
+  --r: -2.4deg;
 }
 
-.oeuvre--ville {
-  grid-column: 2 / span 2;
+.oeuvre--dragon {
+  grid-column: 2 / span 3;
   margin-top: 1.25rem;
-  --r: 2.8deg;
+  --r: 2.6deg;
 }
 
-.oeuvre--perspective {
-  grid-column: 5 / span 2;
+.oeuvre--chien-demon {
+  grid-column: 7 / span 3;
   margin-top: 3rem;
-  --r: -2deg;
-}
-
-.oeuvre--nuancier {
-  grid-column: 8 / span 2;
-  --r: 1.8deg;
-}
-
-.oeuvre--nuancier .oeuvre__sheet::before {
-  background: rgba(125, 211, 252, 0.55);
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.oeuvre--portrait-kraft {
-  grid-column: 11 / span 2;
-  margin-top: 2.25rem;
-  --r: -3.2deg;
+  --r: -2.8deg;
 }
 
 .dessins-suite {
@@ -369,21 +336,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .oeuvre--luciole {
+  .oeuvre--samourai {
     grid-column: auto / span 2;
     margin-top: 0;
   }
 
-  .oeuvre--nuit {
-    grid-column: auto / span 1;
-    margin-top: 1.25rem;
-  }
-
-  .oeuvre--portrait,
-  .oeuvre--ville,
-  .oeuvre--perspective,
-  .oeuvre--nuancier,
-  .oeuvre--portrait-kraft {
+  .oeuvre--masque-oni,
+  .oeuvre--lapin,
+  .oeuvre--dragon,
+  .oeuvre--chien-demon {
     grid-column: auto / span 1;
     margin-top: 0;
   }
@@ -421,17 +382,15 @@
     gap: 2.2rem 1.25rem;
   }
 
-  .oeuvre--luciole {
+  .oeuvre--samourai {
     grid-column: 1 / -1;
     margin-top: 0;
   }
 
-  .oeuvre--nuit,
-  .oeuvre--portrait,
-  .oeuvre--ville,
-  .oeuvre--perspective,
-  .oeuvre--nuancier,
-  .oeuvre--portrait-kraft {
+  .oeuvre--masque-oni,
+  .oeuvre--lapin,
+  .oeuvre--dragon,
+  .oeuvre--chien-demon {
     grid-column: auto / span 1;
     margin-top: 0;
   }

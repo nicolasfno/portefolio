@@ -71,7 +71,7 @@ const DessinsPage = (function () {
     });
     const compteur = document.getElementById('dessins-count');
     if (compteur) {
-      compteur.textContent = Profile.drawings.length + ' dessins épinglés';
+      compteur.textContent = Profile.drawings.length + ' dessins';
     }
     if (typeof ClassicGallery !== 'undefined') {
       ClassicGallery.initialiser();

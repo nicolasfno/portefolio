@@ -21,64 +21,52 @@ const Profile = {
          'un mur entier de feuilles épinglées.',
   drawings: [
     {
-      id: 'luciole',
-      titre: 'Idée 02 — Luciole',
-      legende: 'Recherche de personnage au crayon, annotée dans la marge.',
-      src: 'assets/classic/dessins/luciole.png',
-      alt: 'Croquis de recherche de personnage : visage rond, grand chapeau ' +
-           'et annotations manuscrites autour de la feuille.'
+      id: 'samourai',
+      titre: 'Samouraï sous les cerisiers',
+      legende: 'Illustration numérique : un ronin immobile sous un cerisier en fleurs.',
+      src: 'assets/classic/dessins/samourai.png',
+      alt: 'Illustration numérique d\'un samouraï en robe blanche et chapeau ' +
+           'de paille, la main sur son sabre, sous un grand cerisier rose dans ' +
+           'un paysage crépusculaire.'
     },
     {
-      id: 'nuit',
-      titre: 'Nuit sur la ville',
-      legende: 'La toile du chevalet, posée près de l\'escalier du loft.',
-      src: 'assets/classic/dessins/nuit-sur-la-ville.png',
-      alt: 'Peinture d\'un paysage nocturne : lune jaune, montagnes sombres ' +
-           'et lignes colorées au-dessus d\'une ville.'
+      id: 'masque-oni',
+      titre: 'Masque oni',
+      legende: 'Le démon bleu aux grandes cornes, regard rouge et kanji 鬼.',
+      src: 'assets/classic/dessins/masque-oni.png',
+      alt: 'Illustration numérique d\'un masque de démon japonais bleu aux ' +
+           'grandes cornes, aux yeux rouges et aux crocs acérés, marqué du ' +
+           'kanji 鬼 sur le front, sur fond sombre.'
     },
     {
-      id: 'portrait',
-      titre: 'Portrait sourire',
-      legende: 'Feutre noir sur papier clair. Un visage, deux points, une ligne.',
-      src: 'assets/classic/dessins/portrait-sourire.png',
-      alt: 'Dessin au feutre noir d\'un visage souriant aux yeux ronds, ' +
-           'sur une feuille beige.'
+      id: 'lapin',
+      titre: 'Lapin aux marguerites',
+      legende: 'Un petit lapin tendre entre deux marguerites, sur fond jaune pâle.',
+      src: 'assets/classic/dessins/lapin.png',
+      alt: 'Illustration numérique d\'un petit lapin gris et rose assis entre ' +
+           'deux marguerites blanches, sur fond jaune pâle.'
     },
     {
-      id: 'ville',
-      titre: 'La ville',
-      legende: 'Les immeubles de la verrière, revus au feutre.',
-      src: 'assets/classic/dessins/ville.png',
-      alt: 'Dessin au feutre de quatre immeubles de hauteurs différentes, ' +
-           'sur un papier kraft clair.'
+      id: 'dragon',
+      titre: 'Dragon céleste',
+      legende: 'Dragon serpentin et branches fleuries, dans un médaillon sombre.',
+      src: 'assets/classic/dessins/dragon.png',
+      alt: 'Illustration numérique d\'un dragon asiatique blanc et rouge ' +
+           'enroulé autour d\'un disque, entouré de nuages sombres et de ' +
+           'branches en fleurs sur fond brun.'
     },
     {
-      id: 'perspective',
-      titre: 'Perspective',
-      legende: 'Le mur, l\'escalier, la mezzanine — en quelques lignes.',
-      src: 'assets/classic/dessins/perspective.png',
-      alt: 'Croquis abstrait au feutre de lignes brisées évoquant une ' +
-           'perspective architecturale.'
-    },
-    {
-      id: 'nuancier',
-      titre: 'Nuancier',
-      legende: 'Les couleurs du loft : vert, violet, cyan, orange, magenta.',
-      src: 'assets/classic/dessins/nuancier.png',
-      alt: 'Dessin d\'une palette de couleurs : deux rangées de carrés cyan, ' +
-           'orange, magenta, vert et violet.'
-    },
-    {
-      id: 'portrait-kraft',
-      titre: 'Portrait kraft',
-      legende: 'Variante sur papier brun, pour le plaisir du trait.',
-      src: 'assets/classic/dessins/portrait-kraft.png',
-      alt: 'Dessin au feutre d\'un personnage souriant aux yeux plissés, ' +
-           'sur papier kraft.'
+      id: 'chien-demon',
+      titre: 'Chien démon',
+      legende: 'Tête de chien grimaçante, crocs et kanji, sur fond pourpre.',
+      src: 'assets/classic/dessins/chien-demon.png',
+      alt: 'Illustration numérique d\'une tête de chien gris aux yeux blancs ' +
+           'et aux crocs acérés, marquée du kanji 鬼 et d\'inscriptions ' +
+           'japonaises sur fond sombre rouge.'
     }
   ],
-  heroWall: ['luciole', 'nuit', 'portrait', 'nuancier'],
-  miniWall: ['luciole', 'nuit', 'portrait-kraft', 'ville'],
+  heroWall: ['samourai', 'masque-oni', 'lapin', 'dragon'],
+  miniWall: ['samourai', 'masque-oni', 'lapin', 'chien-demon'],
   projects: [
     {
       slug: 'tanasync',
@@ -1112,8 +1100,8 @@ Profile.carnet = {
       chapeau: 'Le crayon, l\'encre et la couleur : une autre manière de ' +
                'réfléchir, plus libre et plus instinctive.',
       corps: [
-        'Les dessins du portfolio viennent du mur de l\'atelier : recherche ' +
-        'de personnage, ville au feutre, nuanciers et portraits.',
+        'Les dessins du portfolio passent du crayon à la tablette : ' +
+        'illustrations, recherches de personnages et portraits.',
         'Le dessin n\'est pas un décor à côté du code : c\'est le même élan, ' +
         'celui de construire des idées et de les rendre visibles.'
       ],

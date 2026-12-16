@@ -500,57 +500,54 @@ p {
   text-align: center;
 }
 
-.pin--luciole {
-  top: 3%;
+.pin--samourai {
+  top: 0;
   left: 0;
   z-index: 4;
-  width: 54%;
-  padding: 0 0 9px;
-  background: #f6f0e2;
+  width: 36%;
   --r: -3.2deg;
 }
 
-.pin--luciole::before {
+.pin--samourai::before {
   top: -12px;
   width: 76px;
   background: rgba(139, 92, 246, 0.5);
 }
 
-.pin--nuit {
+.pin--masque-oni {
   top: 0;
-  right: 0;
+  right: 3%;
   z-index: 2;
-  width: 32%;
-  background: #fbf8f0;
-  --r: 3.5deg;
+  width: 27%;
+  --r: 3.4deg;
 }
 
-.pin--portrait {
-  top: 48%;
+.pin--lapin {
+  top: 52%;
   right: 6%;
   z-index: 5;
-  width: 25%;
+  width: 21%;
   padding: 7px 7px 8px;
-  --r: 5.5deg;
+  --r: 5deg;
 }
 
-.pin--portrait::before {
+.pin--lapin::before {
   top: -9px;
   width: 48px;
   height: 17px;
   transform: translateX(-50%) rotate(2deg);
 }
 
-.pin--nuancier {
-  bottom: 2%;
-  left: 5%;
+.pin--dragon {
+  bottom: 1%;
+  left: 4%;
   z-index: 6;
-  width: 23%;
+  width: 20%;
   padding: 7px 7px 8px;
-  --r: -6deg;
+  --r: -5.5deg;
 }
 
-.pin--nuancier::before {
+.pin--dragon::before {
   top: -9px;
   width: 48px;
   height: 17px;
@@ -559,13 +556,14 @@ p {
 }
 
 .pin--note {
-  right: 0;
-  bottom: 1%;
+  right: auto;
+  bottom: 4%;
+  left: 34%;
   z-index: 7;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  width: 32%;
+  width: 30%;
   padding: 1.5rem 1.05rem 1.05rem;
   border-color: rgba(130, 105, 50, 0.2);
   background: #f0dfa8;
@@ -818,66 +816,33 @@ p {
   line-height: 1.45;
 }
 
-.drawing--luciole {
-  grid-column: 1 / span 5;
+.drawing--samourai {
+  grid-column: 1 / span 4;
   --r: -1.6deg;
 }
 
-.drawing--luciole .drawing__sheet {
-  padding: 0;
-  background: #f6efdf;
-}
-
-.drawing--luciole .drawing__sheet::before {
-  top: -12px;
-  width: 80px;
-  background: rgba(139, 92, 246, 0.5);
-  transform: translateX(-50%) rotate(-1.5deg);
-}
-
-.drawing--nuit {
-  grid-column: 7 / span 3;
+.drawing--masque-oni {
+  grid-column: 6 / span 3;
   margin-top: clamp(1.5rem, 3vw, 3rem);
-  --r: 2.2deg;
+  --r: 2deg;
 }
 
-.drawing--nuit .drawing__sheet {
-  padding: 9px;
-  background: #fbf8f0;
-}
-
-.drawing--portrait {
+.drawing--lapin {
   grid-column: 10 / span 3;
   margin-top: 0.75rem;
-  --r: -2.6deg;
+  --r: -2.4deg;
 }
 
-.drawing--ville {
-  grid-column: 2 / span 2;
+.drawing--dragon {
+  grid-column: 2 / span 3;
   margin-top: 1.25rem;
-  --r: 2.8deg;
+  --r: 2.6deg;
 }
 
-.drawing--perspective {
-  grid-column: 5 / span 2;
+.drawing--chien-demon {
+  grid-column: 7 / span 3;
   margin-top: 3rem;
-  --r: -2deg;
-}
-
-.drawing--nuancier {
-  grid-column: 8 / span 2;
-  --r: 1.8deg;
-}
-
-.drawing--nuancier .drawing__sheet::before {
-  background: rgba(125, 211, 252, 0.55);
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.drawing--portrait-kraft {
-  grid-column: 11 / span 2;
-  margin-top: 2.25rem;
-  --r: -3.2deg;
+  --r: -2.8deg;
 }
 
 .wall__hint {
@@ -926,21 +891,11 @@ p {
   --r: 2.5deg;
 }
 
-.mini-drawing[data-dessin="luciole"] .drawing__sheet {
-  padding: 0;
-  background: #f6efdf;
-}
-
-.mini-drawing[data-dessin="luciole"] .drawing__sheet::before {
+.mini-drawing[data-dessin="samourai"] .drawing__sheet::before {
   top: -12px;
   width: 76px;
   background: rgba(139, 92, 246, 0.5);
   transform: translateX(-50%) rotate(-1.5deg);
-}
-
-.mini-drawing[data-dessin="nuit"] .drawing__sheet {
-  padding: 9px;
-  background: #fbf8f0;
 }
 
 .mini-wall__foot {
@@ -3116,21 +3071,15 @@ html.is-preview .pin--note {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .drawing--luciole {
+  .drawing--samourai {
     grid-column: auto / span 2;
     margin-top: 0;
   }
 
-  .drawing--nuit {
-    grid-column: auto / span 1;
-    margin-top: 1.25rem;
-  }
-
-  .drawing--portrait,
-  .drawing--ville,
-  .drawing--perspective,
-  .drawing--nuancier,
-  .drawing--portrait-kraft {
+  .drawing--masque-oni,
+  .drawing--lapin,
+  .drawing--dragon,
+  .drawing--chien-demon {
     grid-column: auto / span 1;
     margin-top: 0;
   }
@@ -3281,17 +3230,15 @@ html.is-preview .pin--note {
     gap: 2.2rem 1.25rem;
   }
 
-  .drawing--luciole {
+  .drawing--samourai {
     grid-column: 1 / -1;
     margin-top: 0;
   }
 
-  .drawing--nuit,
-  .drawing--portrait,
-  .drawing--ville,
-  .drawing--perspective,
-  .drawing--nuancier,
-  .drawing--portrait-kraft {
+  .drawing--masque-oni,
+  .drawing--lapin,
+  .drawing--dragon,
+  .drawing--chien-demon {
     grid-column: auto / span 1;
     margin-top: 0;
   }
@@ -3341,28 +3288,28 @@ html.is-preview .pin--note {
     font-size: 0.92rem;
   }
 
-  .pin--luciole {
-    top: 2%;
-    width: 53%;
+  .pin--samourai {
+    width: 34%;
   }
 
-  .pin--nuit {
-    width: 31%;
+  .pin--masque-oni {
+    width: 28%;
   }
 
-  .pin--portrait {
-    top: 43%;
+  .pin--lapin {
+    top: 52%;
     right: 5%;
-    width: 24%;
+    width: 21%;
   }
 
-  .pin--nuancier {
-    bottom: 1%;
+  .pin--dragon {
+    bottom: 0;
     left: 4%;
+    width: 18%;
   }
 
   .pin--note {
-    bottom: 0;
+    bottom: 2%;
     gap: 0.25rem;
     padding: 0.85rem 0.65rem 0.65rem;
     font-size: 1rem;
