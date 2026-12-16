@@ -51,6 +51,43 @@ test('chaque projet expose une etude de cas complete et unique', function () {
     });
     assert.ok(Array.isArray(etude.stack));
     assert.ok(etude.stack.length >= 2);
+    verifierOnglets(projet);
+  });
+});
+
+function verifierOnglets(projet) {
+  const onglets = projet.etude.onglets;
+  assert.ok(Array.isArray(onglets), 'onglets manquants pour ' + projet.titre);
+  assert.ok(onglets.length >= 2, 'au moins deux onglets de code pour ' + projet.titre);
+  const ids = new Set();
+  const langages = new Set(['html', 'css', 'js', 'python']);
+  onglets.forEach(function (onglet) {
+    assert.match(onglet.id, /^[a-z0-9-]+$/);
+    assert.equal(ids.has(onglet.id), false);
+    ids.add(onglet.id);
+    assert.ok(onglet.label.length > 1);
+    assert.ok(langages.has(onglet.langage));
+    assert.ok(onglet.fichier.length > 4);
+    assert.ok(onglet.legende.length > 20);
+    assert.ok(onglet.code.split('\n').length >= 8);
+  });
+}
+
+test('chaque projet propose des onglets de code adaptes a sa stack', function () {
+  const profil = chargerProfil();
+  const attendus = {
+    tanasync: ['html', 'css', 'python'],
+    tanatrip: ['html', 'css', 'js'],
+    'jeu-python': ['python'],
+    'jeux-bdd': ['python']
+  };
+  profil.projects.forEach(function (projet) {
+    const langages = projet.etude.onglets.map(function (onglet) {
+      return onglet.langage;
+    });
+    attendus[projet.slug].forEach(function (langage) {
+      assert.ok(langages.includes(langage), projet.slug + ' doit avoir un onglet ' + langage);
+    });
   });
 });
 
@@ -122,6 +159,51 @@ test('les utilitaires des fiches et du graphe sont purs et fiables', function ()
   assert.equal(cases.projetSuivant([projetA, projetB, projetC], 'a'), projetB);
   assert.equal(cases.projetSuivant([projetA, projetB, projetC], 'c'), projetA);
   assert.equal(cases.projetSuivant([projetA, projetB], 'inconnu'), projetA);
+
+  assert.equal(cases.nettoyerCode('\n    <a href="#">\n      Lien\n    </a>\n  '), '<a href="#">\n  Lien\n</a>');
+
+  const tokensPython = JSON.parse(JSON.stringify(
+    cases.decouperCode('def f():\n    return "ok"  # fin', 'python')
+  ));
+  const typesPython = {};
+  tokensPython.forEach(function (token) {
+    typesPython[token.texte] = token.type;
+  });
+  assert.equal(typesPython['def'], 'keyword');
+  assert.equal(typesPython['return'], 'keyword');
+  assert.equal(typesPython['"ok"'], 'string');
+  assert.equal(typesPython['# fin'], 'comment');
+
+  const tokensHtml = JSON.parse(JSON.stringify(cases.decouperCode('<a href="#x">Lien</a>', 'html')));
+  const typesHtml = {};
+  tokensHtml.forEach(function (token) {
+    typesHtml[token.texte] = token.type;
+  });
+  assert.equal(typesHtml['<a'], 'tag');
+  assert.equal(typesHtml['href'], 'attr');
+  assert.equal(typesHtml['"#x"'], 'string');
+
+  const tokensCss = JSON.parse(JSON.stringify(
+    cases.decouperCode('a { color: #fff; background: var(--paper); }', 'css')
+  ));
+  const typesCss = {};
+  tokensCss.forEach(function (token) {
+    typesCss[token.texte] = token.type;
+  });
+  assert.equal(typesCss['color'], 'property');
+  assert.equal(typesCss['#fff'], 'color');
+  assert.equal(typesCss['--paper'], 'variable');
+
+  const tokensJs = JSON.parse(JSON.stringify(
+    cases.decouperCode('const x = "ok"; // fin', 'js')
+  ));
+  const typesJs = {};
+  tokensJs.forEach(function (token) {
+    typesJs[token.texte] = token.type;
+  });
+  assert.equal(typesJs['const'], 'keyword');
+  assert.equal(typesJs['"ok"'], 'string');
+  assert.equal(typesJs['// fin'], 'comment');
 
   const carnet = chargerModule('js/classic-carnet.js', 'ClassicCarnet');
   const notes = [

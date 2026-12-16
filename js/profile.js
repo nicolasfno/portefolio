@@ -126,7 +126,106 @@ const Profile = {
                    'plannings et aux tableaux.'
           }
         ],
-        stack: ['Python', 'Django 6', 'SQLite', 'HTML / CSS', 'fpdf']
+        stack: ['Python', 'Django 6', 'SQLite', 'HTML / CSS', 'fpdf'],
+        onglets: [
+          {
+            id: 'html',
+            label: 'HTML',
+            langage: 'html',
+            fichier: 'employees/templates/employees/sidebar.html',
+            legende: 'La navigation de l\'espace employé : chaque lien pointe ' +
+                     'vers une vue Django et s\'active selon la page courante.',
+            code:
+`{% load static %}
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="{% static 'employees/logo.svg' %}" alt="Logo TanaSync" width="100" height="100">
+    <span class="sidebar-logo-text"></span>
+  </div>
+
+  <hr class="sidebar-divider">
+
+  <nav class="sidebar-nav">
+    <a href="{% url 'home_employee' %}"
+       class="nav-item {% if request.resolver_match.url_name == 'home_employee' %}active{% endif %}">
+      <img src="{% static 'employees/home.svg' %}" alt="" width="24" height="24">
+      <span>Accueil</span>
+    </a>
+    <a href="{% url 'my_pay_slips' %}"
+       class="nav-item {% if request.resolver_match.url_name == 'my_pay_slips' %}active{% endif %}">
+      <img src="{% static 'employees/liste.svg' %}" alt="" width="24" height="24">
+      <span>Mes fiches de paie</span>
+    </a>
+  </nav>
+</aside>`
+          },
+          {
+            id: 'css',
+            label: 'CSS',
+            langage: 'css',
+            fichier: 'employees/static/employees/css/base.css',
+            legende: 'Le design system de TanaSync : structure de la barre ' +
+                     'latérale et état actif des liens de navigation.',
+            code:
+`/* Sidebar */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  background: #FAE8EC;
+  color: #7D1E2E;
+  border-left-color: #7D1E2E;
+}`
+          },
+          {
+            id: 'python',
+            label: 'Python',
+            langage: 'python',
+            fichier: 'rh/models.py',
+            legende: 'Le modèle de données qui porte les demandes de congé ' +
+                     'et les fiches de paie de l\'application.',
+            code:
+`from django.db import models
+from employees.models import EmployeeProfile
+
+
+class Conge(models.Model):
+    employee_profile = models.ForeignKey(EmployeeProfile, on_delete=models.CASCADE)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    reason = models.TextField()
+    status = models.CharField(max_length=20, default='Pending')
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+
+
+class ficheDePaie(models.Model):
+    employee_profile = models.ForeignKey(EmployeeProfile, on_delete=models.CASCADE)
+    month = models.CharField(max_length=20)
+    year = models.IntegerField()
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    pdf_file = models.FileField(upload_to=user_directory_path)`
+          }
+        ]
       }
     },
     {
@@ -176,7 +275,114 @@ const Profile = {
                    'et affiches de voyage.'
           }
         ],
-        stack: ['HTML', 'CSS', 'JavaScript', 'Manifest PWA']
+        stack: ['HTML', 'CSS', 'JavaScript', 'Manifest PWA'],
+        onglets: [
+          {
+            id: 'html',
+            label: 'HTML',
+            langage: 'html',
+            fichier: 'index.html',
+            legende: 'L\'accueil du carnet : le hero vidéo, puis les cartes ' +
+                     'qui ouvrent les autres vues du voyage.',
+            code:
+`<section class="view" id="view-accueil">
+  <div class="container">
+    <div class="hero">
+      <video autoplay muted loop playsinline poster="assets/japon-poster.jpg">
+        <source src="assets/japon.mp4" type="video/mp4">
+      </video>
+      <div class="shade"></div>
+      <div class="hero-txt">
+        <div class="hero-kick">Dossier de voyage · Groupe Tana</div>
+        <h2>TanaTrip</h2>
+        <div class="hero-jp jp">日本 2026 · 三人の旅</div>
+      </div>
+    </div>
+
+    <p class="sec-title">Tout le dossier</p>
+    <div class="quick">
+      <a class="qcard" data-go="itineraire" href="#itineraire">
+        <div class="q-t">Itinéraire</div>
+        <div class="q-d">10 jours · 6 villes</div>
+      </a>
+      <a class="qcard" data-go="photos" href="#photos">
+        <div class="q-t">Photos</div>
+        <div class="q-d">Album partagé</div>
+      </a>
+    </div>
+  </div>
+</section>`
+          },
+          {
+            id: 'css',
+            label: 'CSS',
+            langage: 'css',
+            fichier: 'index.html · <style>',
+            legende: 'Les variables du carnet et le fondu d\'apparition des ' +
+                     'vues, directement dans la page.',
+            code:
+`:root {
+  --ink: #181410;
+  --paper: #ece2ca;
+  --red: #b3121b;
+  --gold: #8a6d1f;
+  --night: #0a0c14;
+  --pad-bottom: 84px;
+}
+
+.stage {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+}
+
+.view {
+  display: none;
+  animation: viewin 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes viewin {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}`
+          },
+          {
+            id: 'js',
+            label: 'JavaScript',
+            langage: 'js',
+            fichier: 'index.html · <script>',
+            legende: 'Une navigation par hash, sans framework : chaque lien ' +
+                     'active sa vue et remonte en haut de page.',
+            code:
+`(function () {
+  var DEFAULT = "accueil";
+  var views = ["accueil", "itineraire", "billets", "photos", "carte", "playlist"];
+
+  function show(id) {
+    if (views.indexOf(id) === -1) id = DEFAULT;
+    views.forEach(function (v) {
+      var el = document.getElementById("view-" + v);
+      if (el) el.classList.toggle("active", v === id);
+    });
+    document.querySelectorAll("[data-go]").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-go") === id);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace("#", "");
+    show(h || DEFAULT);
+  }
+
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();`
+          }
+        ]
       }
     },
     {
@@ -226,7 +432,100 @@ const Profile = {
                    'choix de l\'équipe, tours de combat, inventaire et game over.'
           }
         ],
-        stack: ['Python', 'POO', 'MongoDB', 'Rich']
+        stack: ['Python', 'POO', 'MongoDB', 'Rich'],
+        onglets: [
+          {
+            id: 'python',
+            label: 'Python',
+            langage: 'python',
+            fichier: 'game.py',
+            legende: 'La boucle de partie : sauvegarde dans MongoDB puis ' +
+                     'rechargement d\'une équipe, de son inventaire et de son score.',
+            code:
+`class Game:
+    def __init__(self, mongo_url: str):
+        self.mongoClient = pymongo.MongoClient(mongo_url)
+        self.db = self.mongoClient["game_db"]
+        self.player = None
+        self.vague = None
+
+    def SaveGame(self) -> None:
+        if self.player is None:
+            return
+        doc = {
+            "player_name": self.player.name,
+            "score": self.player.score,
+            "equipe": [
+                self._team_member_to_doc(c) for c in self.player.team
+            ],
+            "monsters": [
+                self._monster_to_doc(m) for m in self.vague.monsters
+            ],
+            "inventaire": [item.name for item in self.player.inventory],
+        }
+        self.db["saves"].insert_one(doc)`
+          },
+          {
+            id: 'poo',
+            label: 'POO',
+            langage: 'python',
+            fichier: 'entities.py',
+            legende: 'La classe abstraite Entity et ses règles communes : ' +
+                     'dégâts, soins et attaque, avant les spécialisations.',
+            code:
+`class Entity(ABC):
+    def __init__(self, name, hp, maxHp, attack, defense):
+        if maxHp < 0:
+            raise ValueError("maxHp doit être positif ou nul.")
+        self.name = name
+        self.maxHp = maxHp
+        self.hp = min(max(hp, 0), maxHp)
+        self.attack = attack
+        self.defense = defense
+
+    def IsAlive(self) -> bool:
+        return self.hp > 0
+
+    def TakeDamage(self, amount: int) -> None:
+        self.hp = max(0, self.hp - max(0, amount))
+
+    def Attack(self, target: Entity) -> int:
+        damage = max(1, self.attack - target.defense)
+        target.TakeDamage(damage)
+        return damage
+
+    @abstractmethod
+    def PlayTurn(self) -> object:
+        raise NotImplementedError`
+          },
+          {
+            id: 'donnees',
+            label: 'Données',
+            langage: 'python',
+            fichier: 'model.py',
+            legende: 'La dataclass qui décrit une sauvegarde complète avant ' +
+                     'de l\'écrire dans la collection MongoDB.',
+            code:
+`@dataclass
+class SaveDB:
+    player_name: str
+    score: int
+    equipe: List[CharacterSaveDB]
+    monsters: List[MonsterSaveDB]
+    inventaire: List["Item"]
+    vague_actuel: int = 1
+
+    def __dict__(self):
+        return {
+            "player_name": self.player_name,
+            "score": self.score,
+            "equipe": [char.__dict__() for char in self.equipe],
+            "monsters": [mon.__dict__() for mon in self.monsters],
+            "inventaire": [item.name for item in self.inventaire],
+            "vague_actuel": self.vague_actuel,
+        }`
+          }
+        ]
       }
     },
     {
@@ -277,7 +576,88 @@ const Profile = {
                    'du classement.'
           }
         ],
-        stack: ['Python', 'MongoDB', 'Modélisation', 'Console']
+        stack: ['Python', 'MongoDB', 'Modélisation', 'Console'],
+        onglets: [
+          {
+            id: 'python',
+            label: 'Python',
+            langage: 'python',
+            fichier: 'game.py',
+            legende: 'La boucle de combat : calcul des dégâts, tours de ' +
+                     'l\'équipe et riposte du monstre.',
+            code:
+`def calculer_degats(attaquant, defenseur):
+    val = max(1, attaquant.attack - defenseur.defense)
+    return val
+
+
+def vivants(equipe):
+    return [p for p in equipe if p.hp > 0]
+
+
+def tour(equipe, monstre):
+    for perso in vivants(equipe):
+        degats = calculer_degats(perso, monstre)
+        monstre.hp -= degats
+        print(f"  {perso.name} inflige {degats} degats a {monstre.name}")
+        if monstre.hp <= 0:
+            return True
+
+    # Riposte du monstre s'il est toujours en vie.
+    cible = random.choice(vivants(equipe))
+    degats = calculer_degats(monstre, cible)
+    cible.hp -= degats
+    return False`
+          },
+          {
+            id: 'requetes',
+            label: 'Requêtes',
+            langage: 'python',
+            fichier: 'utils.py',
+            legende: 'MongoDB côté pratique : lire les personnages, tirer un ' +
+                     'monstre au hasard et classer les scores.',
+            code:
+`def get_chars():
+    docs = db[COL_CHARACTERS].find()
+    out = []
+    for d in docs:
+        out.append(_mk_ent(d, "character"))
+    return out
+
+
+def pick_monster():
+    lst = list(db[COL_MONSTERS].aggregate([{"$sample": {"size": 1}}]))
+    d = lst[0]
+    return _mk_ent(d, "monster")
+
+
+def save_score(username, waves):
+    db[COL_SCORES].insert_one({"username": username, "waves": waves})
+
+
+def get_top():
+    res = db[COL_SCORES].find().sort("waves", -1).limit(TOP_N)
+    return list(res)`
+          },
+          {
+            id: 'modele',
+            label: 'Modèle',
+            langage: 'python',
+            fichier: 'models.py',
+            legende: 'La base du jeu : une entité unique, que le type ' +
+                     'identifie comme personnage ou comme monstre.',
+            code:
+`# Ce fichier contient des classes et fonctions de base pour le jeu.
+class Entity:
+    def __init__(self, name, attack, defense, hp, type_entite):
+        self.name = name
+        self.attack = attack
+        self.defense = defense
+        self.hp = hp
+        # type_entite sert surtout a savoir d'ou vient l'entite.
+        self.type_entite = type_entite  # "character" ou "monster"`
+          }
+        ]
       }
     }
   ],
