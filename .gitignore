@@ -1,5 +1,15 @@
 .superpowers/
 node_modules/
 dist/
-blender/*.blend1
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite3
+*.db
+*.blend1
+.DS_Store
+Thumbs.db
 blender/renders/*.png
