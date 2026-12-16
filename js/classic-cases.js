@@ -288,7 +288,7 @@ const ClassicCases = (function () {
     return bloc;
   }
 
-  function creerBlocsApercu(projet) {
+  function creerBlocsFiche(projet) {
     const etude = projet.etude;
     return [
       creerSchema(etude.schema),
@@ -297,6 +297,34 @@ const ClassicCases = (function () {
       creerPoints(etude.points),
       creerStack(etude.stack)
     ];
+  }
+
+  /* Onglet Apercu : visuel du projet */
+  function creerVueApercu(projet) {
+    const apercu = projet.etude.apercu;
+    const figure = creerElement('figure', 'case__preview');
+    const lien = creerElement('a', 'case__preview-open');
+    lien.href = apercu.src;
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+    lien.setAttribute('aria-label', 'Ouvrir l\'aperçu en grand : ' + projet.titre);
+    const image = creerElement('img', 'case__preview-image');
+    image.src = apercu.src;
+    image.alt = apercu.alt;
+    image.width = 1200;
+    image.height = 750;
+    image.decoding = 'async';
+    lien.append(image);
+    const loupe = creerElement('span', 'case__preview-zoom', 'Agrandir ↗');
+    loupe.setAttribute('aria-hidden', 'true');
+    lien.append(loupe);
+    const legende = creerElement('figcaption', 'case__preview-caption');
+    const texte = creerElement('span', 'case__preview-text');
+    texte.append(creerElement('strong', 'case__preview-title', apercu.legende));
+    texte.append(creerElement('span', 'case__preview-source', apercu.source));
+    legende.append(texte);
+    figure.append(lien, legende);
+    return figure;
   }
 
   /* Onglet code */
@@ -370,7 +398,11 @@ const ClassicCases = (function () {
       return;
     }
     if (onglet.genre === 'apercu') {
-      contenu.replaceChildren.apply(contenu, creerBlocsApercu(projetAffiche));
+      contenu.replaceChildren(creerVueApercu(projetAffiche));
+      return;
+    }
+    if (onglet.genre === 'fiche') {
+      contenu.replaceChildren.apply(contenu, creerBlocsFiche(projetAffiche));
       return;
     }
     contenu.replaceChildren(creerVueCode(onglet));
@@ -469,19 +501,19 @@ const ClassicCases = (function () {
     titre.textContent = projet.titre;
     pitch.textContent = etude.accroche;
     github.href = projet.lien || Profile.github;
-    onglets = [{ id: 'apercu', label: 'Aperçu', genre: 'apercu' }].concat(
-      (etude.onglets || []).map(function (onglet) {
-        return {
-          id: onglet.id,
-          label: onglet.label,
-          langage: onglet.langage,
-          fichier: onglet.fichier,
-          legende: onglet.legende,
-          code: onglet.code,
-          genre: 'code'
-        };
-      })
-    );
+    const ongletsCode = (etude.onglets || []).map(function (onglet) {
+      return {
+        id: onglet.id,
+        label: onglet.label,
+        langage: onglet.langage,
+        fichier: onglet.fichier,
+        legende: onglet.legende,
+        code: onglet.code,
+        genre: 'code'
+      };
+    });
+    onglets = [{ id: 'apercu', label: 'Aperçu', genre: 'apercu' }]
+      .concat(ongletsCode, [{ id: 'fiche', label: 'Fiche', genre: 'fiche' }]);
     ongletActif = 0;
     annulerTransition();
     construireFiltres();

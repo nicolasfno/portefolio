@@ -94,6 +94,14 @@ const Profile = {
         accroche: 'Une application de gestion RH en Django : chacun gère ' +
                   'ses congés et ses fiches de paie, les RH valident et ' +
                   'suivent l\'équipe.',
+        apercu: {
+          src: 'assets/classic/apercus/tanasync.jpg',
+          alt: 'Tableau de bord TanaSync : barre latérale avec le logo et ' +
+               'la navigation, barre du haut avec le profil de Jean Dupont, ' +
+               'cartes de congés et calendrier.',
+          legende: 'Espace employé — tableau de bord TanaSync',
+          source: 'Capture de l\'application lancée depuis le dépôt'
+        },
         schema: {
           legende: 'Du salarié aux RH',
           etapes: ['Demande de congé', 'Validation RH', 'Planning & paie']
@@ -243,6 +251,14 @@ class ficheDePaie(models.Model):
         accroche: 'Un carnet de voyage numérique pour le Japon 2026 : ' +
                   'itinéraire, billets, photos, carte et playlist réunis ' +
                   'dans une seule page.',
+        apercu: {
+          src: 'assets/classic/apercus/tanatrip.jpg',
+          alt: 'Page d\'accueil de TanaTrip : barre latérale sombre, hero ' +
+               'sur le mont Fuji, compte à rebours J-30 et cartes ' +
+               'Itinéraire, Billets, Photos et Playlist.',
+          legende: 'Accueil — le carnet de voyage TanaTrip',
+          source: 'Capture du site lancé depuis le dépôt'
+        },
         schema: {
           legende: 'Un voyage, plusieurs vues',
           etapes: ['Itinéraire', 'Billets', 'Photos', 'Carte & playlist']
@@ -400,6 +416,14 @@ class ficheDePaie(models.Model):
         accroche: 'Un RPG en console : une équipe de trois personnages, ' +
                   'des vagues de monstres, de l\'équipement, des sauvegardes ' +
                   'et un classement.',
+        apercu: {
+          src: 'assets/classic/apercus/jeu-python.jpg',
+          alt: 'Aperçu de l\'écran console Rich du jeu : panneaux Tour du ' +
+               'personnage, Choix d\'action et Ennemis, avec l\'équipe et ' +
+               'les statistiques.',
+          legende: 'Tour de jeu — interface console Rich',
+          source: 'Reconstitution de l\'écran d\'après les vues Rich du dépôt'
+        },
         schema: {
           legende: 'La boucle de jeu',
           etapes: ['Créer son équipe', 'Combattre les vagues',
@@ -542,6 +566,14 @@ class SaveDB:
         annee: '2026',
         accroche: 'Un RPG en console pour manipuler une base de données : ' +
                   'équipe, vagues de monstres, dégâts et classement.',
+        apercu: {
+          src: 'assets/classic/apercus/jeux-bdd.jpg',
+          alt: 'Aperçu de la console du RPG MongoDB : menu principal, ' +
+               'équipe de trois personnages, combat contre un Gobelin et ' +
+               'top 3 des scores.',
+          legende: 'Partie en console — menu, combat et classement',
+          source: 'Reconstitution de l\'écran d\'après les sorties du jeu'
+        },
         schema: {
           legende: 'Du choix au classement',
           etapes: ['Choisir son équipe', 'Combattre les vagues',

@@ -73,6 +73,19 @@ function verifierOnglets(projet) {
   });
 }
 
+test('chaque projet fournit un apercu visuel avec un fichier existant', function () {
+  const profil = chargerProfil();
+  profil.projects.forEach(function (projet) {
+    const apercu = projet.etude.apercu;
+    assert.ok(apercu, 'apercu manquant pour ' + projet.titre);
+    assert.match(apercu.src, /^assets\/classic\/apercus\/[a-z0-9-]+\.(jpg|png)$/);
+    assert.ok(fs.existsSync(path.join(racine, apercu.src)), 'fichier introuvable : ' + apercu.src);
+    assert.ok(apercu.alt.length > 30);
+    assert.ok(apercu.legende.length > 5);
+    assert.ok(apercu.source.length > 5);
+  });
+});
+
 test('chaque projet propose des onglets de code adaptes a sa stack', function () {
   const profil = chargerProfil();
   const attendus = {

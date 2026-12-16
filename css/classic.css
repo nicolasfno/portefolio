@@ -2435,6 +2435,104 @@ html.has-case body {
   margin-top: 0;
 }
 
+/* Onglet Apercu : visuel du projet */
+.case__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+}
+
+.case__preview-open {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(36, 26, 53, 0.18);
+  border-radius: 2px;
+  background: #171022;
+  box-shadow: 0 22px 40px -26px rgba(20, 12, 36, 0.55);
+  cursor: zoom-in;
+}
+
+.case__preview-open:focus-visible {
+  outline: 2px solid #6d3fe0;
+  outline-offset: 3px;
+}
+
+.case__preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease);
+}
+
+.case__preview-open:hover .case__preview-image {
+  transform: scale(1.015);
+}
+
+.case__preview-zoom {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  background: rgba(23, 16, 34, 0.88);
+  color: #f3effb;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.case__preview-open:hover .case__preview-zoom,
+.case__preview-open:focus-visible .case__preview-zoom {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .case__preview-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.case__preview-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.1rem 0.15rem 0;
+}
+
+.case__preview-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.case__preview-title {
+  color: #241a35;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.case__preview-source {
+  color: #7b708d;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
 /* Onglets code : mini-editeur dans la fiche */
 .case__code {
   display: flex;
