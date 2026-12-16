@@ -755,18 +755,13 @@ class Entity:
   ],
   links: [
     {
-      label: 'nicolas@exemple.com',
-      url: 'mailto:nicolas@exemple.com',
+      label: 'nicolas.fino20@gmail.com',
+      url: 'mailto:nicolas.fino20@gmail.com',
       kind: 'email'
     },
     {
       label: 'GitHub',
       url: 'https://github.com/nicolasfno',
-      kind: 'social'
-    },
-    {
-      label: 'LinkedIn',
-      url: '#',
       kind: 'social'
     }
   ]

@@ -7,12 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=Sora:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-BoN3shcD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DHpYVRmo.css">
+  <script type="module" crossorigin src="./assets/index-CV8NPmgU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BR3BUi1z.css">
 </head>
 <body>
   <div id="app">
-    <canvas id="scene"></canvas>
+    <canvas id="scene" role="img" aria-label="Loft-atelier 3D isométrique interactif : utilise les pastilles pour explorer les lieux."></canvas>
     <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
@@ -20,11 +20,12 @@
       <a class="brand" href="../index.html" aria-label="Retour au portfolio">NF<span>.</span></a>
       <div class="hud__right">
         <span class="hud__tag">Loft-atelier · vue isométrique</span>
+        <button class="hud__reset" id="loft-reset" type="button" aria-label="Revenir à la vue d'ensemble">Vue d'ensemble</button>
         <a class="hud__back" href="../index.html">Retour au portfolio</a>
       </div>
     </header>
 
-    <div class="hint">Glisse pour tourner · molette pour zoomer</div>
+    <div class="hint">Glisse pour tourner · molette ou pince pour zoomer</div>
     <div class="loader" id="loader">
       <span class="loader__mark">NF.</span>
       <span class="loader__text">Le loft se prépare…</span>

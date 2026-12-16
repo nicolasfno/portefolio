@@ -127,6 +127,53 @@ test('la page portfolio dessins existe avec son mur et sa visionneuse', function
   assert.ok(fs.existsSync(path.join(racine, 'css/dessins.css')));
 });
 
+test('le vrai email est partage entre les deux portfolios sans lien mort', function () {
+  const profil = chargerProfil();
+  const email = profil.links.find(function (lien) {
+    return lien.url.indexOf('mailto:') === 0;
+  });
+  assert.equal(email.url, 'mailto:nicolas.fino20@gmail.com');
+  assert.equal(email.label, 'nicolas.fino20@gmail.com');
+  assert.equal(profil.links.some(function (lien) { return lien.url === '#'; }), false);
+  const loft = lireFichier('loft/src/data/content.js');
+  assert.ok(loft.includes('nicolas.fino20@gmail.com'));
+  assert.equal(loft.includes('nicolas@exemple.com'), false);
+  assert.equal(loft.includes("url: '#'"), false);
+  const fichiers = ['classic.html', 'dessins.html', 'js/profile.js', 'loft/src/data/content.js'];
+  fichiers.forEach(function (fichier) {
+    assert.equal(lireFichier(fichier).includes('nicolas@exemple.com'), false, fichier);
+  });
+});
+
+test('les anciens fichiers inutilises de la chambre classique sont retires', function () {
+  const obsoletes = [
+    'room-classic.html',
+    'room.html',
+    'models',
+    'css/style.css',
+    'css/effects.css',
+    'js/room.js',
+    'js/room-content.js',
+    'js/scene.js',
+    'js/booster.js',
+    'js/app.js',
+    'js/loader.js',
+    'js/panels.js',
+    'js/drawers.js',
+    'js/interactions.js',
+    'js/textures.js',
+    'js/camera-controller.js',
+    'assets/loft/blender-loft-v3.jpg',
+    'assets/loft/blender-loft-v4-small.jpg',
+    'blender/apercu-small.jpg',
+    'assets/loft/blender-loft-v2.jpg',
+    'assets/loft/blender-loft-v1.jpg'
+  ];
+  obsoletes.forEach(function (chemin) {
+    assert.equal(fs.existsSync(path.join(racine, chemin)), false, 'toujours present : ' + chemin);
+  });
+});
+
 test('le carnet forme un graphe de notes coherent et connecte', function () {
   const profil = chargerProfil();
   const carnet = profil.carnet;

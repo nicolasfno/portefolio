@@ -1,42 +1,58 @@
 export const Profile = {
   github: 'https://github.com/nicolasfno',
-  email: 'nicolas@exemple.com',
+  email: 'nicolas.fino20@gmail.com',
   eyebrow: 'Étudiant à SupdeVinci · 2e année',
   name: 'Nicolas Fino',
-  lead: 'Je me dirige vers le développement full stack, et je me forme à la data et à l\'IA en parallèle.',
-  about: 'Je suis Nicolas, étudiant en deuxième année à SupdeVinci. Je me spécialise vers le développement full stack, et je me forme à la data et à l\'IA en parallèle, à travers des projets et de la veille.',
+  lead: 'Je me dirige vers le développement full stack et je me forme à la data et à l\'IA en parallèle. À côté du clavier, il y a toujours un carnet de dessin, et quelques idées qui finissent épinglées sur les murs du loft.',
+  about: 'Je suis Nicolas, étudiant en deuxième année à SupdeVinci. Je me spécialise vers le développement full stack et je me forme à la data et à l\'IA à travers des projets et de la veille. Le dessin m\'accompagne à côté du code : c\'est mon autre façon de construire des idées, plus libre et plus instinctive. Le loft 3D du portfolio rassemble les deux univers : un coin dessin sous la mezzanine, un bureau face à la ville, une borne d\'arcade et un mur entier de feuilles épinglées.',
   projects: [
     {
+      slug: 'tanasync',
       titre: 'TanaSync',
       tag: 'Tanaverse',
       texte: 'Outil RH du Tanaverse : congés, onboarding et suivi de la performance des équipes.',
       langue: 'Python',
-      lien: 'https://github.com/nicolasfno/TanaSync'
+      couleurLangue: '#3572A5',
+      lien: 'https://github.com/nicolasfno/TanaSync',
+      fiche: '../classic.html#projet-tanasync',
+      apercu: '../assets/classic/apercus/tanasync.jpg'
     },
     {
+      slug: 'tanatrip',
       titre: 'TanaTrip',
-      tag: 'Dashboard',
-      texte: 'Dashboard du voyage Japon 2026 : budget, itinéraire et organisation du groupe Tana.',
+      tag: 'Carnet web',
+      texte: 'Carnet de voyage Japon 2026 du groupe Tana : itinéraire, billets, photos, carte et playlist.',
       langue: 'HTML',
-      lien: 'https://github.com/nicolasfno/TanaTrip'
+      couleurLangue: '#e34c26',
+      lien: 'https://github.com/nicolasfno/TanaTrip',
+      fiche: '../classic.html#projet-tanatrip',
+      apercu: '../assets/classic/apercus/tanatrip.jpg'
     },
     {
+      slug: 'jeu-python',
       titre: 'Jeu Python',
-      tag: 'Python',
+      tag: 'Jeu',
       texte: 'Jeu en Python : boucle de jeu, interactions et logique de progression.',
       langue: 'Python',
-      lien: 'https://github.com/nicolasfno/jeuPython'
+      couleurLangue: '#3572A5',
+      lien: 'https://github.com/nicolasfno/jeuPython',
+      fiche: '../classic.html#projet-jeu-python',
+      apercu: '../assets/classic/apercus/jeu-python.jpg'
     },
     {
+      slug: 'jeux-bdd',
       titre: 'Jeux base de données',
       tag: 'Base de données',
-      texte: 'Jeux autour des bases de données : requêtes SQL et modèle relationnel.',
+      texte: 'Jeux autour des bases de données : modèle, requêtes et classement, en Python et MongoDB.',
       langue: 'Python',
-      lien: 'https://github.com/nicolasfno/jeux_base_de_donnees'
+      couleurLangue: '#3572A5',
+      lien: 'https://github.com/nicolasfno/jeux_base_de_donnees',
+      fiche: '../classic.html#projet-jeux-bdd',
+      apercu: '../assets/classic/apercus/jeux-bdd.jpg'
     }
   ],
   tanaverse: {
-    texte: 'Avec le groupe Tana, je participe au développement de Tanaverse, la plateforme SaaS qui regroupe trois outils pour l\'agriculture, le sport et les ressources humaines.',
+    texte: 'Avec le groupe Tana, je participe au développement de Tanaverse, la plateforme qui réunit trois outils pour l\'agriculture, le sport et les ressources humaines.',
     bouton: 'Découvrir la vitrine',
     lien: 'https://app.tanaverse.fr/#',
     produits: [
@@ -50,9 +66,30 @@ export const Profile = {
     { title: 'Data & IA : en apprentissage', items: ['Pandas / NumPy', 'Machine Learning', 'Visualisation de données'] }
   ],
   links: [
-    { label: 'nicolas@exemple.com', url: 'mailto:nicolas@exemple.com' },
-    { label: 'GitHub', url: 'https://github.com/nicolasfno' },
-    { label: 'LinkedIn', url: '#' }
+    { label: 'nicolas.fino20@gmail.com', url: 'mailto:nicolas.fino20@gmail.com' },
+    { label: 'GitHub', url: 'https://github.com/nicolasfno' }
+  ],
+  drawings: [
+    {
+      titre: 'Idée 02 — Luciole',
+      src: '../assets/classic/dessins/luciole.png',
+      alt: 'Croquis de recherche de personnage : visage rond, grand chapeau et annotations.'
+    },
+    {
+      titre: 'Nuit sur la ville',
+      src: '../assets/classic/dessins/nuit-sur-la-ville.png',
+      alt: 'Peinture d\'un paysage nocturne : lune jaune, montagnes sombres et lignes colorées.'
+    },
+    {
+      titre: 'Portrait kraft',
+      src: '../assets/classic/dessins/portrait-kraft.png',
+      alt: 'Dessin au feutre d\'un personnage souriant aux yeux plissés, sur papier kraft.'
+    },
+    {
+      titre: 'Nuancier',
+      src: '../assets/classic/dessins/nuancier.png',
+      alt: 'Dessin d\'une palette de couleurs : carrés cyan, orange, magenta, vert et violet.'
+    }
   ]
 };
 
@@ -62,16 +99,26 @@ function list(items) {
 
 function projectLinks() {
   return Profile.projects.map((p) => {
-    return '<li><a href="' + p.lien + '" target="_blank" rel="noopener">' +
-      p.titre + '</a> — ' + p.tag + '</li>';
+    return '<li><a href="' + p.fiche + '">' + p.titre + '</a> — ' + p.tag + '</li>';
   }).join('');
 }
 
 function projectCards() {
   return Profile.projects.map((p) => {
-    return '<a class="project-card" href="' + p.lien + '" target="_blank" rel="noopener">' +
-      '<strong>' + p.titre + '</strong><span>' + p.texte + '</span>' +
-      '<em>' + p.tag + ' · ' + p.langue + '</em></a>';
+    return '<article class="project-card">' +
+      '<a class="project-card__thumb" href="' + p.fiche + '" aria-label="Ouvrir la fiche ' + p.titre + '">' +
+        '<img src="' + p.apercu + '" alt="Aperçu du projet ' + p.titre + '" loading="lazy" decoding="async">' +
+      '</a>' +
+      '<div class="project-card__main">' +
+        '<span class="project-card__meta">' + p.tag + ' · ' + p.langue + '</span>' +
+        '<strong class="project-card__title">' + p.titre + '</strong>' +
+        '<span class="project-card__text">' + p.texte + '</span>' +
+      '</div>' +
+      '<div class="project-card__links">' +
+        '<a href="' + p.fiche + '">Ouvrir la fiche ↗</a>' +
+        '<a href="' + p.lien + '" target="_blank" rel="noopener">GitHub ↗</a>' +
+      '</div>' +
+    '</article>';
   }).join('');
 }
 
@@ -85,59 +132,87 @@ function languageBars() {
   }).join('');
 }
 
+function drawingCards() {
+  return Profile.drawings.map((dessin) => {
+    return '<a class="panel-drawing" href="../dessins.html" aria-label="Voir ' + dessin.titre + ' dans le portfolio dessins">' +
+      '<img src="' + dessin.src + '" alt="' + dessin.alt + '" loading="lazy" decoding="async">' +
+      '<span>' + dessin.titre + '</span>' +
+    '</a>';
+  }).join('');
+}
+
+function socialLinks() {
+  return Profile.links.filter((lien) => lien.url.indexOf('mailto:') !== 0).map((lien) => {
+    return '<li><a href="' + lien.url + '" target="_blank" rel="noopener">' + lien.label + '</a></li>';
+  }).join('');
+}
+
 const skillItems = Profile.skills.reduce((all, group) => all.concat(group.items), []);
 
 export const Content = {
   bureau: {
-    title: 'Booster de projets',
-    html: '<p>Mes projets publics, posés sur le bureau comme des cartes :</p>' +
+    title: 'Projets — booster de fiches',
+    html: '<p>Mes projets publics, posés sur le bureau. Chaque carte ouvre l\'étude de cas complète : aperçu visuel, code et fiche.</p>' +
       '<div class="project-grid">' + projectCards() + '</div>'
   },
   ecran: {
     title: 'Bilan récent',
-    html: '<p>' + Profile.projects.length + ' projets publics et ' + skillItems.length +
-      ' compétences à mon actif.</p>' + languageBars()
+    html: '<div class="panel-stats">' +
+      '<div><strong>' + Profile.projects.length + '</strong><span>projets publics</span></div>' +
+      '<div><strong>' + Profile.skills.length + '</strong><span>domaines</span></div>' +
+      '<div><strong>' + Profile.tanaverse.produits.length + '</strong><span>outils Tanaverse</span></div>' +
+      '</div>' +
+      '<p>Répartition des projets par langage principal :</p>' + languageBars() +
+      '<a class="panel-btn" href="../classic.html#competences">Voir les compétences ↗</a>'
   },
   tiroir: {
     title: 'Passeport',
-    html: '<p>Mes compétences acquises, et celles en cours d\'apprentissage :</p>' + list(skillItems)
+    html: '<p>Mes compétences acquises, et celles en cours d\'apprentissage :</p>' + list(skillItems) +
+      '<a class="panel-btn" href="../classic.html#parcours">Voir le parcours ↗</a>'
   },
   liege: {
     title: 'Tableau de collection',
-    html: '<p>Mes projets, épinglés au tableau :</p><ul>' + projectLinks() + '</ul>'
+    html: '<p>Mes projets, épinglés au tableau. Chaque titre ouvre sa fiche complète :</p>' + '<ul>' + projectLinks() + '</ul>' +
+      '<a class="panel-btn" href="../classic.html#projets">Ouvrir les études de cas ↗</a>'
   },
   tanaverse: {
     title: 'Tanaverse',
     html: '<p>' + Profile.tanaverse.texte + '</p>' +
       list(Profile.tanaverse.produits.map((p) => p.nom + ' : ' + p.secteur)) +
       '<a class="panel-btn" href="' + Profile.tanaverse.lien + '" target="_blank" rel="noopener">' +
-      Profile.tanaverse.bouton + '</a>'
+      Profile.tanaverse.bouton + ' ↗</a>'
   },
   apropos: {
     title: 'À propos',
-    html: '<p>' + Profile.about + '</p>'
+    html: '<p>' + Profile.about + '</p>' +
+      '<div class="panel-actions">' +
+        '<a class="panel-btn" href="../classic.html">Ouvrir le portfolio classique ↗</a>' +
+        '<a class="panel-btn panel-btn--ghost" href="../dessins.html">Voir tous les dessins ↗</a>' +
+      '</div>'
   },
   contact: {
     title: 'Contact',
-    html: '<p>Un projet, une idée, une envie de collaborer ?</p>' +
-      '<ul class="contact-list">' + Profile.links.map((l) =>
-        '<li><a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a></li>'
-      ).join('') + '</ul>'
+    html: '<p>Un projet, une idée, une envie de collaborer ? Le plus simple reste un message.</p>' +
+      '<a class="contact-mail" href="mailto:' + Profile.email + '">' + Profile.email + '</a>' +
+      '<ul class="contact-list">' + socialLinks() + '</ul>' +
+      '<div class="panel-actions">' +
+        '<a class="panel-btn panel-btn--ghost" href="../classic.html#contact">Page contact du portfolio ↗</a>' +
+      '</div>'
   },
   dessins: {
-    title: 'Créations personnelles',
-    html: '<p>Le mur de dessins : croquis, encres, essais de couleur et recherches graphiques ' +
-      'punaisés pêle-mêle au-dessus de l\'établi.</p>' +
-      '<p class="panel-note">Les scans des vrais dessins de Nicolas remplaceront ces planches ' +
-      'provisoires sans changer la scène.</p>'
+    title: 'Le mur de dessins',
+    html: '<p>Des feuilles épinglées sur la brique du loft : recherches de personnages, portraits au feutre, villes, nuanciers et la toile du chevalet.</p>' +
+      '<div class="panel-drawings">' + drawingCards() + '</div>' +
+      '<p class="panel-note">Tout le mur est exposé en grand dans le portfolio dessins.</p>' +
+      '<div class="panel-actions">' +
+        '<a class="panel-btn" href="../dessins.html">Ouvrir le portfolio dessins ↗</a>' +
+        '<a class="panel-btn panel-btn--ghost" href="../classic.html#dessins">Voir le mini mur ↗</a>' +
+      '</div>'
   },
   gaming: {
     title: 'Coin codeur · Gaming',
-    html: '<p>Face à la verrière : le poste de code et de jeu, avec le PC, le casque, ' +
-      'la manette, le micro et les deux écrans. C\'est là que je code, que je teste mes jeux ' +
-      'et que je déconnecte.</p>' +
-      '<p class="panel-note">La borne d\'arcade est juste à côté du bureau, contre la verrière. ' +
-      'Allume-la pour jouer et débloquer les projets.</p>' +
+    html: '<p>Face à la verrière : le poste de code et de jeu, avec le PC, le casque, la manette, le micro et les deux écrans. C\'est là que je code, que je teste mes jeux et que je déconnecte.</p>' +
+      '<p class="panel-note">La borne d\'arcade est juste à côté du bureau, contre la verrière. Clique sur la machine dans la scène ou lance le jeu ici : tes scores débloquent les projets.</p>' +
       '<button class="panel-btn panel-btn--arcade" type="button" data-arcade-open>▶ Jouer sur la borne</button>'
   }
 };

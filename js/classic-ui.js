@@ -240,13 +240,6 @@ const ClassicUI = (function () {
 
   function creerLienSocial(lien) {
     const item = creerElement('li', 'contact__link-item');
-    if (lien.url === '#') {
-      const span = creerElement('span', 'contact__link contact__link--soon');
-      span.append(document.createTextNode(lien.label + ' '));
-      span.append(creerElement('em', 'contact__soon', 'bientôt'));
-      item.append(span);
-      return item;
-    }
     const ancre = creerElement('a', 'contact__link', lien.label);
     ancre.href = lien.url;
     if (lien.url.indexOf('http') === 0) {
