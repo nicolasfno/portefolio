@@ -676,15 +676,6 @@ p {
 }
 
 /* Mur de dessins */
-.wall {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 1.8vw, 1.75rem);
-  row-gap: clamp(2.25rem, 4vw, 3.5rem);
-  align-items: start;
-  padding-top: 0.75rem;
-}
-
 .drawing {
   min-width: 0;
   margin: 0;
@@ -814,35 +805,6 @@ p {
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.45;
-}
-
-.drawing--samourai {
-  grid-column: 1 / span 4;
-  --r: -1.6deg;
-}
-
-.drawing--masque-oni {
-  grid-column: 6 / span 3;
-  margin-top: clamp(1.5rem, 3vw, 3rem);
-  --r: 2deg;
-}
-
-.drawing--lapin {
-  grid-column: 10 / span 3;
-  margin-top: 0.75rem;
-  --r: -2.4deg;
-}
-
-.drawing--dragon {
-  grid-column: 2 / span 3;
-  margin-top: 1.25rem;
-  --r: 2.6deg;
-}
-
-.drawing--chien-demon {
-  grid-column: 7 / span 3;
-  margin-top: 3rem;
-  --r: -2.8deg;
 }
 
 .wall__hint {
@@ -3066,25 +3028,6 @@ html.is-preview .pin--note {
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .wall {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .drawing--samourai {
-    grid-column: auto / span 2;
-    margin-top: 0;
-  }
-
-  .drawing--masque-oni,
-  .drawing--lapin,
-  .drawing--dragon,
-  .drawing--chien-demon {
-    grid-column: auto / span 1;
-    margin-top: 0;
-  }
-}
-
 @media (max-width: 980px) {
   .hero {
     grid-template-columns: 1fr;
@@ -3225,24 +3168,6 @@ html.is-preview .pin--note {
 }
 
 @media (max-width: 620px) {
-  .wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.2rem 1.25rem;
-  }
-
-  .drawing--samourai {
-    grid-column: 1 / -1;
-    margin-top: 0;
-  }
-
-  .drawing--masque-oni,
-  .drawing--lapin,
-  .drawing--dragon,
-  .drawing--chien-demon {
-    grid-column: auto / span 1;
-    margin-top: 0;
-  }
-
   .drawing {
     --r: 0deg;
   }

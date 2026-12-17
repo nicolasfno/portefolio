@@ -94,28 +94,3 @@ export function tubeBetween(parent, a, b, radius, mat, opts = {}) {
   parent.add(mesh);
   return mesh;
 }
-
-export function atlasPlane(parent, width, height, cell, pos, rot, mat, atlas) {
-  const geo = new THREE.PlaneGeometry(width, height);
-  const cols = atlas.cols || 4;
-  const rows = atlas.rows || 4;
-  const col = cell % cols;
-  const row = Math.floor(cell / cols) % rows;
-  const u0 = col / cols;
-  const u1 = (col + 1) / cols;
-  const v1 = 1 - row / rows;
-  const v0 = 1 - (row + 1) / rows;
-  const uv = geo.attributes.uv;
-  uv.setXY(0, u0, v0);
-  uv.setXY(1, u1, v0);
-  uv.setXY(2, u0, v1);
-  uv.setXY(3, u1, v1);
-  uv.needsUpdate = true;
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(pos[0], pos[1], pos[2]);
-  mesh.rotation.set(rot[0], rot[1], rot[2]);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  return mesh;
-}
