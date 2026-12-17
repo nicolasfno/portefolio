@@ -1,40 +1,10 @@
 /*
- * classic-cases.js : fiches projets en panneau lateral.
- * Ouvre une etude de cas au clic, sans quitter la page, avec un hash
- * partageable (#projet-tanasync) et des onglets Apercu / code en fondu.
+ * classic-cases.js : fiches projets en panneau latéral.
+ * Gère la modale, les onglets, le hash partageable et le presse-papiers.
+ * Le rendu des vues est délégué à CaseRendu et la coloration à CodeHighlight.
  */
 const ClassicCases = (function () {
-  const REGLES_CODE = {
-    html: [
-      ['comment', /<!--[\s\S]*?-->/y],
-      ['template', /\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}/y],
-      ['tag', /<\/?[a-zA-Z][\w-]*/y],
-      ['string', /"[^"\n]*"|'[^'\n]*'/y],
-      ['attr', /[a-zA-Z_:][\w:.-]*(?==)/y]
-    ],
-    css: [
-      ['comment', /\/\*[\s\S]*?\*\//y],
-      ['string', /"[^"\n]*"|'[^'\n]*'/y],
-      ['at', /@[a-z-]+/y],
-      ['variable', /--[a-zA-Z0-9-]+/y],
-      ['color', /#[0-9a-fA-F]{3,8}\b/y],
-      ['property', /[a-z-]+(?=\s*:)/y],
-      ['number', /\b\d+(?:\.\d+)?(?:px|rem|em|s|ms|%|vh|dvh|vw|fr)?\b/y]
-    ],
-    python: [
-      ['comment', /#[^\n]*/y],
-      ['string', /"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y],
-      ['decorator', /@[A-Za-z_][\w.]*/y],
-      ['keyword', /\b(?:def|class|return|if|elif|else|for|while|in|not|and|or|import|from|as|None|True|False|raise|try|except|with|lambda|is|pass|break|continue|self)\b/y],
-      ['number', /\b\d+(?:\.\d+)?\b/y]
-    ],
-    js: [
-      ['comment', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y],
-      ['string', /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/y],
-      ['keyword', /\b(?:const|let|var|function|return|if|else|for|while|document|window|true|false|null|undefined|new|of|in)\b/y],
-      ['number', /\b\d+(?:\.\d+)?\b/y]
-    ]
-  };
+  const { creerElement, numeroter } = DomHelpers;
 
   let boite = null;
   let zone = null;
@@ -57,21 +27,6 @@ const ClassicCases = (function () {
   let ongletActif = 0;
   let minuterie = null;
 
-  function numeroter(index) {
-    return String(index + 1).padStart(2, '0');
-  }
-
-  function creerElement(balise, classe, texte) {
-    const element = document.createElement(balise);
-    if (classe) {
-      element.className = classe;
-    }
-    if (texte !== undefined) {
-      element.textContent = texte;
-    }
-    return element;
-  }
-
   function mouvementReduit() {
     return window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,70 +48,7 @@ const ClassicCases = (function () {
     return projets[(index + 1) % projets.length];
   }
 
-  /* Code : nettoyage et decoupage en tokens colores */
-  function nettoyerCode(code) {
-    const lignes = String(code).replace(/\r\n/g, '\n').split('\n');
-    while (lignes.length && !lignes[0].trim()) {
-      lignes.shift();
-    }
-    while (lignes.length && !lignes[lignes.length - 1].trim()) {
-      lignes.pop();
-    }
-    const retraits = lignes.filter(function (ligne) {
-      return ligne.trim();
-    }).map(function (ligne) {
-      return ligne.match(/^ */)[0].length;
-    });
-    const minimum = retraits.length ? Math.min.apply(null, retraits) : 0;
-    return lignes.map(function (ligne) {
-      return ligne.slice(minimum);
-    }).join('\n');
-  }
-
-  function ajouterToken(liste, type, texte) {
-    if (type === 'plain' && liste.length && liste[liste.length - 1].type === 'plain') {
-      liste[liste.length - 1].texte += texte;
-      return;
-    }
-    liste.push({ type: type, texte: texte });
-  }
-
-  function decouperCode(code, langage) {
-    const texte = String(code);
-    const regles = REGLES_CODE[langage] || [];
-    const tokens = [];
-    let position = 0;
-    while (position < texte.length) {
-      let trouve = null;
-      for (let index = 0; index < regles.length; index += 1) {
-        const regle = regles[index];
-        regle[1].lastIndex = position;
-        const resultat = regle[1].exec(texte);
-        if (resultat && resultat.index === position && resultat[0].length) {
-          trouve = { type: regle[0], texte: resultat[0] };
-          break;
-        }
-      }
-      if (trouve) {
-        ajouterToken(tokens, trouve.type, trouve.texte);
-        position += trouve.texte.length;
-        continue;
-      }
-      ajouterToken(tokens, 'plain', texte[position]);
-      position += 1;
-    }
-    return tokens;
-  }
-
-  function numerosLignes(code) {
-    const total = code.split('\n').length;
-    const lignes = [];
-    for (let index = 1; index <= total; index += 1) {
-      lignes.push(String(index));
-    }
-    return lignes.join('\n');
-  }
-
+  /* Presse-papiers */
   function copierSecours(texte) {
     const zoneCopie = creerElement('textarea');
     zoneCopie.value = texte;
@@ -204,166 +96,21 @@ const ClassicCases = (function () {
   }
 
   /* Hash partageable */
-  function estHashProjet(hash) {
-    return /^#projet-[a-z0-9-]+$/.test(hash || '');
-  }
-
-  function hashSansProjet() {
-    if (estHashProjet(window.location.hash)) {
-      return '';
-    }
-    return window.location.hash;
-  }
-
-  function adresseAvecHash(hash) {
-    return window.location.pathname + window.location.search + hash;
-  }
-
   function ecrireHashProjet(slug) {
-    window.history.replaceState(null, '', adresseAvecHash('#projet-' + slug));
+    const adresse = CaseRoute.adresseAvecHash(
+      window.location.pathname, window.location.search, '#projet-' + slug
+    );
+    window.history.replaceState(null, '', adresse);
   }
 
   function retirerHashProjet() {
-    if (!estHashProjet(window.location.hash)) {
+    if (!CaseRoute.estHashProjet(window.location.hash)) {
       return;
     }
-    window.history.replaceState(null, '', adresseAvecHash(hashFond));
-  }
-
-  /* Apercu : la fiche projet */
-  function creerSchema(schema) {
-    const bloc = creerElement('section', 'case__flow');
-    bloc.append(creerElement(
-      'p',
-      'case__label',
-      'En un coup d\'œil — ' + schema.legende
-    ));
-    const liste = creerElement('ol', 'case__steps');
-    schema.etapes.forEach(function (etape, index) {
-      const item = creerElement('li', 'case__step');
-      item.append(creerElement('span', 'case__step-num', numeroter(index)));
-      item.append(document.createTextNode(etape));
-      liste.append(item);
-    });
-    bloc.append(liste);
-    return bloc;
-  }
-
-  function creerBlocTexte(titreBloc, texte) {
-    const bloc = creerElement('section', 'case__block');
-    bloc.append(creerElement('h3', 'case__block-title', titreBloc));
-    bloc.append(creerElement('p', 'case__text', texte));
-    return bloc;
-  }
-
-  function creerPoint(point, index) {
-    const item = creerElement('li', 'case__point');
-    item.append(creerElement('span', 'case__point-num', numeroter(index)));
-    const corps = creerElement('div', 'case__point-body');
-    corps.append(creerElement('h4', 'case__point-title', point.titre));
-    corps.append(creerElement('p', 'case__text', point.texte));
-    item.append(corps);
-    return item;
-  }
-
-  function creerPoints(points) {
-    const bloc = creerElement('section', 'case__block');
-    bloc.append(creerElement('h3', 'case__block-title', 'Ce qui a été construit'));
-    const liste = creerElement('ol', 'case__points');
-    points.forEach(function (point, index) {
-      liste.append(creerPoint(point, index));
-    });
-    bloc.append(liste);
-    return bloc;
-  }
-
-  function creerStack(stack) {
-    const bloc = creerElement('section', 'case__block');
-    bloc.append(creerElement('h3', 'case__block-title', 'Outils & technologies'));
-    const liste = creerElement('ul', 'case__stack');
-    stack.forEach(function (outil) {
-      liste.append(creerElement('li', 'case__tool', outil));
-    });
-    bloc.append(liste);
-    return bloc;
-  }
-
-  function creerBlocsFiche(projet) {
-    const etude = projet.etude;
-    return [
-      creerSchema(etude.schema),
-      creerBlocTexte('Contexte', etude.contexte),
-      creerBlocTexte('Mon rôle', etude.role),
-      creerPoints(etude.points),
-      creerStack(etude.stack)
-    ];
-  }
-
-  /* Onglet Apercu : visuel du projet */
-  function creerVueApercu(projet) {
-    const apercu = projet.etude.apercu;
-    const figure = creerElement('figure', 'case__preview');
-    const lien = creerElement('a', 'case__preview-open');
-    lien.href = apercu.src;
-    lien.target = '_blank';
-    lien.rel = 'noopener';
-    lien.setAttribute('aria-label', 'Ouvrir l\'aperçu en grand : ' + projet.titre);
-    const image = creerElement('img', 'case__preview-image');
-    image.src = apercu.src;
-    image.alt = apercu.alt;
-    image.width = 1200;
-    image.height = 750;
-    image.decoding = 'async';
-    lien.append(image);
-    const loupe = creerElement('span', 'case__preview-zoom', 'Agrandir ↗');
-    loupe.setAttribute('aria-hidden', 'true');
-    lien.append(loupe);
-    const legende = creerElement('figcaption', 'case__preview-caption');
-    const texte = creerElement('span', 'case__preview-text');
-    texte.append(creerElement('strong', 'case__preview-title', apercu.legende));
-    texte.append(creerElement('span', 'case__preview-source', apercu.source));
-    legende.append(texte);
-    figure.append(lien, legende);
-    return figure;
-  }
-
-  /* Onglet code */
-  function creerVueCode(onglet) {
-    const code = nettoyerCode(onglet.code);
-    const bloc = creerElement('div', 'case__code');
-    const entete = creerElement('div', 'case__code-head');
-    const infos = creerElement('div', 'case__code-infos');
-    const badge = creerElement('span', 'case__code-lang', onglet.label);
-    badge.dataset.langage = onglet.langage || '';
-    const fichier = creerElement('span', 'case__code-file', onglet.fichier);
-    infos.append(badge, fichier);
-    const bouton = creerElement('button', 'case__copy', 'Copier');
-    bouton.type = 'button';
-    bouton.setAttribute('aria-label', 'Copier le code de ' + onglet.fichier);
-    bouton.addEventListener('click', function () {
-      copierTexte(code, bouton);
-    });
-    entete.append(infos, bouton);
-    bloc.append(entete);
-    if (onglet.legende) {
-      bloc.append(creerElement('p', 'case__code-note', onglet.legende));
-    }
-    const pre = creerElement('pre', 'case__pre');
-    pre.tabIndex = 0;
-    pre.setAttribute('aria-label', 'Code ' + onglet.label + ' — ' + onglet.fichier);
-    const numeros = creerElement('span', 'case__line-numbers', numerosLignes(code));
-    numeros.setAttribute('aria-hidden', 'true');
-    const zoneCode = creerElement('code', 'case__code-text');
-    decouperCode(code, onglet.langage).forEach(function (token) {
-      if (token.type === 'plain') {
-        zoneCode.append(document.createTextNode(token.texte));
-        return;
-      }
-      zoneCode.append(creerElement('span', 'tok tok--' + token.type, token.texte));
-    });
-    pre.append(numeros, zoneCode);
-    bloc.append(pre);
-    return bloc;
+    const adresse = CaseRoute.adresseAvecHash(
+      window.location.pathname, window.location.search, hashFond
+    );
+    window.history.replaceState(null, '', adresse);
   }
 
   /* Onglets et transition en fondu */
@@ -398,14 +145,14 @@ const ClassicCases = (function () {
       return;
     }
     if (onglet.genre === 'apercu') {
-      contenu.replaceChildren(creerVueApercu(projetAffiche));
+      contenu.replaceChildren(CaseRendu.creerVueApercu(projetAffiche));
       return;
     }
     if (onglet.genre === 'fiche') {
-      contenu.replaceChildren.apply(contenu, creerBlocsFiche(projetAffiche));
+      contenu.replaceChildren.apply(contenu, CaseRendu.creerBlocsFiche(projetAffiche));
       return;
     }
-    contenu.replaceChildren(creerVueCode(onglet));
+    contenu.replaceChildren(CaseRendu.creerVueCode(onglet, copierTexte));
   }
 
   function selectionnerOnglet(index, donnerFocus) {
@@ -438,7 +185,7 @@ const ClassicCases = (function () {
       if (!vue) {
         return;
       }
-      // Force le navigateur a peindre l'etat efface avant de reveler le nouveau contenu.
+      // Force le navigateur à peindre l'état effacé avant de révéler le nouveau contenu.
       void vue.offsetWidth;
       vue.classList.remove('is-fading-out');
     }, 150);
@@ -491,16 +238,7 @@ const ClassicCases = (function () {
     });
   }
 
-  function remplir(projet) {
-    const etude = projet.etude;
-    const index = Profile.projects.indexOf(projet);
-    projetAffiche = projet;
-    numero.textContent = 'Étude de cas ' + numeroter(index) +
-      ' / ' + numeroter(Profile.projects.length - 1);
-    type.textContent = etude.type + ' · ' + etude.annee;
-    titre.textContent = projet.titre;
-    pitch.textContent = etude.accroche;
-    github.href = projet.lien || Profile.github;
+  function construireOnglets(etude) {
     const ongletsCode = (etude.onglets || []).map(function (onglet) {
       return {
         id: onglet.id,
@@ -512,8 +250,21 @@ const ClassicCases = (function () {
         genre: 'code'
       };
     });
-    onglets = [{ id: 'apercu', label: 'Aperçu', genre: 'apercu' }]
+    return [{ id: 'apercu', label: 'Aperçu', genre: 'apercu' }]
       .concat(ongletsCode, [{ id: 'fiche', label: 'Fiche', genre: 'fiche' }]);
+  }
+
+  function remplir(projet) {
+    const etude = projet.etude;
+    const index = Profile.projects.indexOf(projet);
+    projetAffiche = projet;
+    numero.textContent = 'Étude de cas ' + numeroter(index) +
+      ' / ' + numeroter(Profile.projects.length - 1);
+    type.textContent = etude.type + ' · ' + etude.annee;
+    titre.textContent = projet.titre;
+    pitch.textContent = etude.accroche;
+    github.href = projet.lien || Profile.github;
+    onglets = construireOnglets(etude);
     ongletActif = 0;
     annulerTransition();
     construireFiltres();
@@ -530,7 +281,7 @@ const ClassicCases = (function () {
       return;
     }
     if (!boite.open) {
-      hashFond = hashSansProjet();
+      hashFond = CaseRoute.hashSansProjet(window.location.hash);
       declencheur = bouton || document.activeElement;
     }
     projetCourant = projet;
@@ -592,19 +343,16 @@ const ClassicCases = (function () {
   }
 
   function ouvrirDepuisHash() {
-    if (!estHashProjet(window.location.hash)) {
-      return;
-    }
-    const slug = window.location.hash.slice('#projet-'.length);
-    if (trouverProjet(slug)) {
+    const slug = CaseRoute.slugDepuisHash(window.location.hash);
+    if (slug && trouverProjet(slug)) {
       ouvrir(slug);
     }
   }
 
   function surChangementHash() {
     const hash = window.location.hash;
-    if (estHashProjet(hash)) {
-      const slug = hash.slice('#projet-'.length);
+    const slug = CaseRoute.slugDepuisHash(hash);
+    if (slug) {
       if (!boite.open && trouverProjet(slug)) {
         ouvrir(slug);
       }
@@ -653,7 +401,7 @@ const ClassicCases = (function () {
     ouvrir: ouvrir,
     fermer: fermer,
     projetSuivant: projetSuivant,
-    nettoyerCode: nettoyerCode,
-    decouperCode: decouperCode
+    nettoyerCode: CodeHighlight.nettoyerCode,
+    decouperCode: CodeHighlight.decouperCode
   };
 })();

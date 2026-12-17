@@ -16,9 +16,13 @@ function chargerProfil() {
   return contexte.__profil;
 }
 
-function chargerModule(relatif, nomGlobal) {
+function chargerModule(relatif, nomGlobal, dependances) {
   const contexte = { window: {}, document: {}, console: console };
-  const code = lireFichier(relatif) + '\n;globalThis.__module = ' + nomGlobal + ';';
+  let code = '';
+  (dependances || []).forEach(function (dependance) {
+    code += lireFichier(dependance) + '\n';
+  });
+  code += lireFichier(relatif) + '\n;globalThis.__module = ' + nomGlobal + ';';
   vm.runInNewContext(code, contexte);
   return contexte.__module;
 }
@@ -251,7 +255,9 @@ test('les utilitaires des fiches et du graphe sont purs et fiables', function ()
   assert.ok(fs.existsSync(path.join(racine, 'js/classic-cases.js')));
   assert.ok(fs.existsSync(path.join(racine, 'js/classic-carnet.js')));
 
-  const cases = chargerModule('js/classic-cases.js', 'ClassicCases');
+  const cases = chargerModule('js/classic-cases.js', 'ClassicCases', [
+    'js/dom-helpers.js', 'js/code-highlight.js', 'js/case-route.js', 'js/case-rendu.js'
+  ]);
   assert.equal(cases.projetSuivant([projetA, projetB, projetC], 'a'), projetB);
   assert.equal(cases.projetSuivant([projetA, projetB, projetC], 'c'), projetA);
   assert.equal(cases.projetSuivant([projetA, projetB], 'inconnu'), projetA);
@@ -301,7 +307,9 @@ test('les utilitaires des fiches et du graphe sont purs et fiables', function ()
   assert.equal(typesJs['"ok"'], 'string');
   assert.equal(typesJs['// fin'], 'comment');
 
-  const carnet = chargerModule('js/classic-carnet.js', 'ClassicCarnet');
+  const carnet = chargerModule('js/classic-carnet.js', 'ClassicCarnet', [
+    'js/dom-helpers.js', 'js/carnet-graphe.js', 'js/carnet-rendu.js'
+  ]);
   const notes = [
     { id: 'a', connexions: ['b', 'inconnu'] },
     { id: 'b', connexions: ['a', 'c'] },

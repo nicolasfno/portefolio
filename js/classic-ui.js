@@ -3,32 +3,7 @@
  * Le texte ne vit pas ici : il vient de Profile, dans profile.js.
  */
 const ClassicUI = (function () {
-  function creerElement(balise, classe, texte) {
-    const element = document.createElement(balise);
-    if (classe) {
-      element.className = classe;
-    }
-    if (texte !== undefined) {
-      element.textContent = texte;
-    }
-    return element;
-  }
-
-  function creerImage(source, alt, differee) {
-    const image = creerElement('img');
-    image.src = source;
-    image.alt = alt;
-    image.decoding = 'async';
-    image.draggable = false;
-    if (differee) {
-      image.loading = 'lazy';
-    }
-    return image;
-  }
-
-  function numeroter(index) {
-    return String(index + 1).padStart(2, '0');
-  }
+  const { creerElement, creerImage, numeroter } = DomHelpers;
 
   function trouverDessin(id) {
     return Profile.drawings.find(function (dessin) {
