@@ -1,10 +1,3 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createMaterials } from './world/materials.js';
 import { createShell } from './world/shell.js';
 import { createMezzanine } from './world/mezzanine.js';
@@ -12,54 +5,24 @@ import { createFurniture } from './world/furniture.js';
 import { createLighting } from './world/lighting.js';
 import { createLoftUI } from './ui/loft-ui.js';
 import { createArcade } from './ui/arcade.js';
+import { brancherDeclencheursArcade } from './ui/arcade-trigger.js';
+import {
+  createRenderer,
+  createScene,
+  createCameraAndControls,
+  createPostProcessing
+} from './renderer.js';
 import { Content, HOTSPOT_LABELS, HOTSPOT_VIEWS, OVERVIEW } from './data/content.js';
 
 const canvas = document.getElementById('scene');
 const loader = document.getElementById('loader');
 const hint = document.querySelector('.hint');
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  powerPreference: 'high-performance'
-});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight, false);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+const renderer = createRenderer(canvas);
+const scene = createScene(renderer);
+const { camera, controls } = createCameraAndControls(canvas);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x08050c);
-scene.fog = new THREE.FogExp2(0x08050c, 0.008);
-
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 90);
-camera.position.set(12.1, 10.8, 14.8);
-
-const controls = new OrbitControls(camera, canvas);
-controls.target.set(0.1, 1.55, -0.4);
-controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-controls.enablePan = false;
-controls.minDistance = 4;
-controls.maxDistance = 32;
-controls.minPolarAngle = 0.55;
-controls.maxPolarAngle = 1.42;
-controls.minAzimuthAngle = 0.28;
-controls.maxAzimuthAngle = 1.2;
-controls.update();
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.28;
-pmrem.dispose();
-
-let materials;
-let lighting;
-let furniture;
-let composer;
+let composer = null;
 let lastTime = performance.now();
 
 function onResize() {
@@ -75,30 +38,17 @@ function onResize() {
   }
 }
 
-async function init() {
-  materials = await createMaterials(renderer);
-  createShell(scene, materials);
-  createMezzanine(scene, materials);
-  furniture = createFurniture(scene, materials);
-  lighting = createLighting(scene);
+function afficherErreur(error) {
+  window.__loftError = error && error.stack ? error.stack : String(error);
+  if (loader) {
+    const texte = loader.querySelector('.loader__text');
+    if (texte) {
+      texte.textContent = 'Erreur : ' + (error && error.message ? error.message : error);
+    }
+  }
+}
 
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  composer = new EffectComposer(renderer);
-  composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  composer.setSize(w, h);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.36, 0.62, 0.82));
-  composer.addPass(new OutputPass());
-
-  window.addEventListener('resize', onResize);
-
-  canvas.addEventListener('pointerdown', () => {
-    if (hint) hint.classList.add('is-hidden');
-  }, { once: true });
-
-  const arcade = createArcade();
-
+function creerInterface(arcade, furniture) {
   const closePanelIfOpen = () => {
     const panelEl = document.getElementById('loft-panel');
     if (panelEl && panelEl.classList.contains('is-open')) ui.closePanel(false);
@@ -120,38 +70,33 @@ async function init() {
     }
   });
 
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-arcade-open]');
-    if (!trigger) return;
-    closePanelIfOpen();
-    arcade.open();
+  brancherDeclencheursArcade({
+    canvas,
+    scene,
+    camera,
+    arcade,
+    fermerPanneau: closePanelIfOpen
   });
 
-  // clic direct sur la borne dans la scène 3D
-  const arcadeCabinet = scene.getObjectByName('arcade-cabinet');
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  let pressX = 0;
-  let pressY = 0;
-  let pressTime = 0;
-  canvas.addEventListener('pointerdown', (event) => {
-    pressX = event.clientX;
-    pressY = event.clientY;
-    pressTime = performance.now();
-  });
-  canvas.addEventListener('pointerup', (event) => {
-    if (!arcadeCabinet || arcade.isOpen()) return;
-    if (performance.now() - pressTime > 450) return;
-    if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 6) return;
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(arcadeCabinet.children, true);
-    if (!hits.length) return;
-    closePanelIfOpen();
-    arcade.open();
-  });
+  return ui;
+}
+
+async function init() {
+  const materials = await createMaterials(renderer);
+  createShell(scene, materials);
+  createMezzanine(scene, materials);
+  const furniture = createFurniture(scene, materials);
+  const lighting = createLighting(scene);
+
+  composer = createPostProcessing(renderer, scene, camera);
+  window.addEventListener('resize', onResize);
+
+  if (hint) {
+    canvas.addEventListener('pointerdown', () => hint.classList.add('is-hidden'), { once: true });
+  }
+
+  const arcade = createArcade();
+  const ui = creerInterface(arcade, furniture);
 
   window.__loft = {
     scene,
@@ -167,7 +112,7 @@ async function init() {
     }
   };
 
-  // premiere image puis retrait du loader
+  // première image puis retrait du loader
   renderer.compile(scene, camera);
   composer.render();
   requestAnimationFrame(() => {
@@ -177,7 +122,6 @@ async function init() {
   function frame(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-
     if (!arcade.isOpen()) {
       controls.update();
       ui.update();
@@ -190,8 +134,5 @@ async function init() {
 
 init().catch((error) => {
   console.error(error);
-  window.__loftError = error && error.stack ? error.stack : String(error);
-  if (loader) {
-    loader.querySelector('.loader__text').textContent = 'Erreur : ' + (error && error.message ? error.message : error);
-  }
+  afficherErreur(error);
 });
