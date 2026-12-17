@@ -676,7 +676,8 @@ p {
 }
 
 /* Mur de dessins */
-.drawing {
+.drawing,
+.oeuvre {
   min-width: 0;
   margin: 0;
   transform: rotate(var(--r, 0deg));
@@ -684,12 +685,15 @@ p {
 }
 
 .drawing:hover,
-.drawing:focus-within {
+.drawing:focus-within,
+.oeuvre:hover,
+.oeuvre:focus-within {
   z-index: 3;
   transform: rotate(0deg) translateY(-5px);
 }
 
-.drawing__sheet {
+.drawing__sheet,
+.oeuvre__sheet {
   position: relative;
   padding: 8px;
   border: 1px solid rgba(20, 12, 36, 0.1);
@@ -699,11 +703,14 @@ p {
 }
 
 .drawing:hover .drawing__sheet,
-.drawing:focus-within .drawing__sheet {
+.drawing:focus-within .drawing__sheet,
+.oeuvre:hover .oeuvre__sheet,
+.oeuvre:focus-within .oeuvre__sheet {
   box-shadow: var(--shadow-paper-hover);
 }
 
-.drawing__sheet::before {
+.drawing__sheet::before,
+.oeuvre__sheet::before {
   content: "";
   position: absolute;
   top: -11px;
@@ -717,12 +724,14 @@ p {
   pointer-events: none;
 }
 
-.drawing:nth-child(even) .drawing__sheet::before {
+.drawing:nth-child(even) .drawing__sheet::before,
+.oeuvre:nth-child(even) .oeuvre__sheet::before {
   background: rgba(203, 186, 150, 0.72);
   transform: translateX(-50%) rotate(2deg);
 }
 
-.drawing__open {
+.drawing__open,
+.oeuvre__open {
   position: relative;
   display: block;
   width: 100%;
@@ -733,12 +742,14 @@ p {
   cursor: zoom-in;
 }
 
-.drawing__open img {
+.drawing__open img,
+.oeuvre__open img {
   width: 100%;
   height: auto;
 }
 
-.drawing__zoom {
+.drawing__zoom,
+.oeuvre__zoom {
   position: absolute;
   right: 0.55rem;
   bottom: 0.55rem;
@@ -757,7 +768,9 @@ p {
 }
 
 .drawing__open:hover .drawing__zoom,
-.drawing__open:focus-visible .drawing__zoom {
+.drawing__open:focus-visible .drawing__zoom,
+.oeuvre__open:hover .oeuvre__zoom,
+.oeuvre__open:focus-visible .oeuvre__zoom {
   opacity: 1;
   transform: none;
 }
@@ -767,14 +780,21 @@ p {
   outline-color: #6d3fe0;
 }
 
-.drawing__caption {
+.oeuvre__open:focus-visible {
+  outline: 2px solid #6d3fe0;
+  outline-offset: 3px;
+}
+
+.drawing__caption,
+.oeuvre__caption {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
   padding: 0.85rem 0.2rem 0;
 }
 
-.drawing__index {
+.drawing__index,
+.oeuvre__index {
   flex: none;
   padding-top: 0.15rem;
   color: var(--accent-deep);
@@ -785,14 +805,16 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-.drawing__text {
+.drawing__text,
+.oeuvre__text {
   display: flex;
   flex-direction: column;
   gap: 0.18rem;
   min-width: 0;
 }
 
-.drawing__title {
+.drawing__title,
+.oeuvre__title {
   color: var(--text);
   font-family: var(--font-display);
   font-size: 1.08rem;
@@ -801,10 +823,23 @@ p {
   letter-spacing: -0.015em;
 }
 
-.drawing__legend {
+.drawing__legend,
+.oeuvre__legend {
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.45;
+}
+
+.oeuvre__zoom {
+  font-family: var(--font-body);
+}
+
+.oeuvre__title {
+  font-size: 1.12rem;
+}
+
+.oeuvre__legend {
+  font-size: 0.8rem;
 }
 
 .wall__hint {

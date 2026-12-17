@@ -12,7 +12,8 @@ import {
   createCameraAndControls,
   createPostProcessing
 } from './renderer.js';
-import { Content, HOTSPOT_LABELS, HOTSPOT_VIEWS, OVERVIEW } from './data/content.js';
+import { Content } from './ui/panel-content.js';
+import { HOTSPOT_LABELS, HOTSPOT_VIEWS, OVERVIEW } from './data/content.js';
 
 const canvas = document.getElementById('scene');
 const loader = document.getElementById('loader');
